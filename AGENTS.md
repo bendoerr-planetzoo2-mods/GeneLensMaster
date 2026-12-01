@@ -6,7 +6,7 @@ Read this first. Updated: 2026-12-01.
 
 1.1. Gene Lens is a Planet Zoo 2 mod that shows animal genetics where the game hides them. It loads through BEAST.
 
-1.2. Sister repos: `bendoerr/BEAST` (the loader and its plan, `docs/PLAN.md`), `bendoerr/HistoryColorsFix`.
+1.2. Sister repos: `bendoerr/BEAST` (the loader and its spec, `docs/2026-12-01 Initial Spec.md`), `bendoerr/HistoryColorsFix`.
 
 1.3. Background and proven game facts: the `pz2-modding` skill in `bendoerr/planet-zoo-2-mods` (`.claude/skills/pz2-modding/`), and its Modding Kit (`kit/PZ2ModdingKit/GUIDE.md`).
 
