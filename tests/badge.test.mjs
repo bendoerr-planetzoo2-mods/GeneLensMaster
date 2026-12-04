@@ -38,12 +38,22 @@ test('readAnimal takes what the scores need from the row', () => {
     assert.equal(a.id, 'animal_7');
     assert.equal(a.price, 2000);
     assert.deepEqual(a.genes, { size: 0.9, longevity: 0.81, fertility: 0.8, immunity: 0.8 });
-    const b = readAnimal(row('market', { ...WOLF, auctionPrice: '1,500', 'genetics/size/value': 75 }));
+    const b = readAnimal(row('market', { ...WOLF, auctionPrice: '1,500' }));
     assert.equal(b.price, 1500, 'a price as display text');
-    assert.equal(b.genes.size, 0.75, 'a gene as 0..100');
     const c = readAnimal(row('storage', { id: 'x' }));
     assert.equal(c.price, undefined);
     assert.deepEqual(c.genes, { size: undefined, longevity: undefined, fertility: undefined, immunity: undefined });
+});
+
+test('genes are read on the game\'s 0..1 scale only: 0 and 1 kept, anything outside unknown, its bar off (GeneLens#1 review)', () => {
+    const a = readAnimal(row('storage', { ...WOLF, 'genetics/size/value': 1, 'genetics/longevity/value': 0,
+        'genetics/fertility/value': 1.5, 'genetics/immunity/value': -0.1 }));
+    assert.deepEqual(a.genes, { size: 1, longevity: 0, fertility: undefined, immunity: undefined });
+    const b = readAnimal(row('storage', { ...WOLF, 'genetics/size/value': 75 }));
+    assert.equal(b.genes.size, undefined, 'a 0..100 value is not rescaled');
+    assert.equal(badgeData(b, 'storage').g, 80, 'the score leaves the unknown gene out: (0.81 + 0.8 + 0.8) / 3');
+    const el = buildBadge(doc, b, 'storage');
+    assert.deepEqual(el.all('GeneLens_bar').map(x => x.className), ['GeneLens_bar off', 'GeneLens_bar', 'GeneLens_bar', 'GeneLens_bar']);
 });
 
 test('the badge: score in its tier, four bars, B; V on Trading only', () => {
