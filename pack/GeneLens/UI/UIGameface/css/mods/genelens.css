@@ -1,0 +1,70 @@
+/* Gene Lens's score badge. The look is PZ2QoL's score badge (fork commit 4b1a3b4; credited in
+   ACKNOWLEDGMENTS.md). BEAST's row helper places the badge on the row, inside its .BEAST_rowBadges box,
+   so the badge itself isn't positioned. Gameface needs display set on every element. */
+
+:root {
+  --genelens-ink: #725B4A;
+  --genelens-ink-faint: rgba(114, 91, 74, 0.45);
+  --genelens-line: rgba(114, 91, 74, 0.14);
+  --genelens-card: #FFF9EE;
+  --genelens-great: #4E8B4F;
+  --genelens-good: #4C7A9E;
+  --genelens-fair: #C9932E;
+  --genelens-poor: #BF5A50;
+  --genelens-teal: #4F8A86;
+}
+
+.GeneLens_badge, .GeneLens_badge * {
+  display: flex;
+}
+.GeneLens_badge {
+  flex-direction: row;
+  align-items: center;
+  height: 1.25rem;
+  padding: 0 0.45rem 0 0.15rem;
+  border-radius: 0.65rem;
+  background-color: var(--genelens-card);
+  border: 0.08rem solid var(--genelens-line);
+  box-shadow: 0 0.1rem 0.35rem rgba(60, 45, 30, 0.22);
+  color: var(--genelens-ink);
+  font-size: 0.74rem;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.GeneLens_score {
+  align-items: center;
+  justify-content: center;
+  min-width: 1.6rem;
+  height: 1rem;
+  margin-right: 0.35rem;
+  padding: 0 0.25rem;
+  border-radius: 0.5rem;
+  font-weight: bold;
+  color: #FFFFFF;
+  background-color: var(--genelens-ink-faint);
+}
+.GeneLens_badge.tier_great .GeneLens_score { background-color: var(--genelens-great); }
+.GeneLens_badge.tier_good .GeneLens_score { background-color: var(--genelens-good); }
+.GeneLens_badge.tier_fair .GeneLens_score { background-color: var(--genelens-fair); }
+.GeneLens_badge.tier_poor .GeneLens_score { background-color: var(--genelens-poor); }
+
+.GeneLens_bars { flex-direction: row; align-items: flex-end; height: 0.85rem; margin-right: 0.1rem; }
+.GeneLens_bar {
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 0.3rem;
+  height: 0.85rem;
+  margin-right: 0.1rem;
+  border-radius: 0.1rem;
+  background-color: rgba(114, 91, 74, 0.12);
+}
+.GeneLens_bar.off { background-color: rgba(114, 91, 74, 0.05); }
+.GeneLens_barFill { width: 100%; border-radius: 0.1rem; background-color: var(--genelens-ink-faint); }
+.GeneLens_barFill.tier_great { background-color: var(--genelens-great); }
+.GeneLens_barFill.tier_good { background-color: var(--genelens-good); }
+.GeneLens_barFill.tier_fair { background-color: var(--genelens-fair); }
+.GeneLens_barFill.tier_poor { background-color: var(--genelens-poor); }
+
+.GeneLens_stat { flex-direction: row; align-items: center; margin-left: 0.4rem; }
+.GeneLens_key { margin-right: 0.15rem; color: var(--genelens-ink-faint); font-weight: bold; }
+.GeneLens_stat.value { color: var(--genelens-teal); font-weight: bold; }
