@@ -1,12 +1,12 @@
 # Agent guide: Gene Lens
 
-Read this first. Updated: 2026-12-01.
+Read this first. Updated: 2026-12-03.
 
 ## 1. Bottom line
 
 1.1. Gene Lens is a Planet Zoo 2 mod that shows animal genetics where the game hides them. It loads through BEAST.
 
-1.2. Sister repos: `bendoerr/BEAST` (the loader and its spec, `docs/2026-12-01 Initial Spec.md`), `bendoerr/HistoryColorsFix`.
+1.2. Sister repo: `bendoerr/BEAST` (the loader, its spec `docs/2026-12-01 Initial Spec.md` and its phase 1 plan `docs/2026-12-03 Phase 1 plan.md`). Gene Lens 0.1 is the plan's step 12.
 
 1.3. Background and proven game facts: the `pz2-modding` skill in `bendoerr/planet-zoo-2-mods` (`.claude/skills/pz2-modding/`), and its Modding Kit (`kit/PZ2ModdingKit/GUIDE.md`).
 
@@ -34,3 +34,20 @@ Read this first. Updated: 2026-12-01.
 | Mods folder | `<install>\Win64\ovldata` |
 | cobra-tools and its Python | `C:\Users\Rowl\Projects\Helix\cache\tools` (`cobra-tools`, `venv`) |
 | Backups of removed mods | `C:\Users\Rowl\Projects\Helix\cache\removed-mods` |
+
+## 4. Commands
+
+| Task | Command (from this repo's root unless said) |
+|---|---|
+| Build the pack (BEAST plan 3.16: BEAST's builder, run by path; name the BEAST commit in the PR) | from a BEAST checkout: `C:\Users\Rowl\Projects\Helix\cache\tools\venv\Scripts\python.exe tools\build_pack.py --cobra-tools C:\Users\Rowl\Projects\Helix\cache\tools\cobra-tools --python <same python> --src <GeneLens>\pack\GeneLens --out <scratch>` |
+| Test (Node 22+) | `node --test tests/` |
+| Compare the scores with PZ2QoL's own code | set `PZ2QOL` to a clone of `bendoerr/planet-zoo-2-mods`, then `node --test tests/` |
+
+## 5. Layout
+
+| Path | What |
+|---|---|
+| `pack/GeneLens/Main/database.genelensluadatabase.lua` | Registers with BEAST (`AddBEASTMod`) |
+| `pack/GeneLens/UI/UIGameface/js/mods/genelens/` | `scores.js` (pure), `badge.js` (the row's animal and the element), `badges.js` (BEAST's row helper) |
+| `pack/GeneLens/UI/UIGameface/css/mods/genelens.css` | The badge's look |
+| `tests/` | Node tests |

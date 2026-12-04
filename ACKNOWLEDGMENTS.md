@@ -2,8 +2,9 @@
 
 | Who | What | How Gene Lens uses it |
 |---|---|---|
-| Mike's Studios | Mike's QoL Toolbox for Planet Zoo 2 (PZ2QoL) | The gene badges on Trading and Storage rows started in PZ2QoL, as did the way they attach to the game's rows. Gene Lens's first code is taken from or rewritten after PZ2QoL. |
+| Mike's Studios | Mike's QoL Toolbox for Planet Zoo 2 (PZ2QoL) | The gene badges on Trading and Storage rows started in PZ2QoL, as did the way they attach to the game's rows. Gene Lens's first code is taken from or rewritten after PZ2QoL: the scores (`scores.js`), the badge's parts and look (`badges.js`, `pz2qol.css`), fork `bendoerr/planet-zoo-2-mods` commit 4b1a3b4. |
 | Mike's Studios | Planet Zoo 2 Modding Kit (MIT, © 2026 Mike's Studios) | Build tools and the modding guide. Files copied from the kit keep its MIT notice. |
+| Ben Doerr | [BEAST](https://github.com/bendoerr/BEAST) | Loads Gene Lens onto the game's pages; its row helper keeps the badge on the game's rows. |
 | OpenNaja and contributors | cobra-tools | Reading and building the game's archives (OVL files). |
 
 Planet Zoo 2 is a game by Frontier Developments. Gene Lens is unofficial and not affiliated with Frontier.
