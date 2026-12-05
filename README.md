@@ -13,7 +13,7 @@ Status: 0.2.0 in development, not released yet.
 | | | - four gene bars; |
 | | | - **B**, the breeder score, weighted towards fertility; |
 | | | - on Trading, **V**, gene score per 1,000 cash or per 100 CC. |
-| 0.2 | Trading tab | Once the whole list has been read: a star on the best value for money (gene score 60 or more, the highest V), and the rows below a chosen gene score faded. Choose it with the **Gene Lens: dim** chip, bottom right on the hub page (off, 50, 60, 70, 80, 90); it is kept with your profile |
+| 0.2 | Trading tab | Once the whole list has been read: a star on the best value for money (gene score 60 or more, the highest V), and the rows below a chosen gene score faded. Choose it with the **Gene Lens: dim** chip, bottom right while Trading shows animals (off, 50, 60, 70, 80, 90); it is kept with your profile |
 | Later | More screens | Added as they are found |
 
 The scores are PZ2QoL's, so the numbers match its badges.

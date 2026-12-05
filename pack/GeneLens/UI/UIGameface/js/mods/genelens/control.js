@@ -1,4 +1,4 @@
-// Gene Lens 0.2's dim control: a small chip, bottom right on the hub page, "Gene Lens: dim below 60". A click steps
+// Gene Lens 0.2's dim control: a small chip, bottom right while Trading shows animals (wire.js), "Gene Lens: dim below 60". A click steps
 // through DIM_STEPS (Off, 50 ... 90). No game imports (the document is passed in), so Node tests it. A later
 // version may move it into the Trading toolbar, as PZ2QoL's market bar has it.
 import { DIM_STEPS, nextDim } from './lens.js';

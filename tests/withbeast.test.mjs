@@ -3,7 +3,7 @@
 // later, and a row element knows only its slot. Checks the star follows its animal, nothing is marked before the
 // list is complete, and the dim is a row class kept through a sort.
 // Needs a BEAST checkout: BEAST=<path> (default ../BEAST beside this repo); skipped without one.
-// Run from the repo root:  node --test tests/
+// Run from the repo root:  node --test "tests/*.test.mjs"
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
