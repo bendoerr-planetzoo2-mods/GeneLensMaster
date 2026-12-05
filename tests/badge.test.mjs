@@ -1,5 +1,5 @@
 // Gene Lens's badge: the animal read from BEAST's row (row.get, row.getAt), and the element it builds.
-// Run from the repo root:  node --test tests/
+// Run from the repo root:  node --test "tests/*.test.mjs"
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { badgeData, buildBadge, readAnimal } from '../pack/GeneLens/UI/UIGameface/js/mods/genelens/badge.js';
