@@ -40,7 +40,7 @@ Read this first. Updated: 2026-12-03.
 | Task | Command (from this repo's root unless said) |
 |---|---|
 | Build the pack (BEAST plan 3.16: BEAST's builder, run by path; name the BEAST commit in the PR) | from a BEAST checkout: `C:\Users\Rowl\Projects\Helix\cache\tools\venv\Scripts\python.exe tools\build_pack.py --cobra-tools C:\Users\Rowl\Projects\Helix\cache\tools\cobra-tools --python <same python> --src <GeneLens>\pack\GeneLens --out <scratch>` |
-| Test (Node 22+) | `node --test tests/` |
+| Test (Node 22+) | `node --test tests/` (`withbeast.test.mjs` runs on a BEAST checkout: `BEAST=<path>`, default `../BEAST`) |
 | Compare the scores with PZ2QoL's own code | set `PZ2QOL` to a clone of `bendoerr/planet-zoo-2-mods`, then `node --test tests/` |
 
 ## 5. Layout
@@ -48,6 +48,6 @@ Read this first. Updated: 2026-12-03.
 | Path | What |
 |---|---|
 | `pack/GeneLens/Main/database.genelensluadatabase.lua` | Registers with BEAST (`AddBEASTMod`) |
-| `pack/GeneLens/UI/UIGameface/js/mods/genelens/` | `scores.js` (pure), `badge.js` (the row's animal and the element), `badges.js` (BEAST's row helper) |
+| `pack/GeneLens/UI/UIGameface/js/mods/genelens/` | `scores.js` (pure), `badge.js` (the row's animal and the element), `lens.js` (0.2: the best value and the dim, pure), `control.js` (the dim chip), `wire.js` (the wiring, BEAST's modules passed in), `badges.js` (the page entry: imports BEAST's modules) |
 | `pack/GeneLens/UI/UIGameface/css/mods/genelens.css` | The badge's look |
 | `tests/` | Node tests |

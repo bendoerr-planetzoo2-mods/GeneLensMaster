@@ -1,7 +1,7 @@
 // Gene Lens's badge: the animal read from a row, and the element. No game imports (the document is passed
 // in), so Node tests it. The look is PZ2QoL's score badge at fork commit 4b1a3b4 (credited in
-// ACKNOWLEDGMENTS.md), less the strand marks and market picks (they need PZ2QoL's herd data) and the
-// page's "best value" star (it compares rows; a later step).
+// ACKNOWLEDGMENTS.md), less the strand marks and market picks (they need PZ2QoL's herd data). 0.2: the
+// list's "best value" star (lens.js picks the row).
 import { breederScore, geneScore, relevantGenes, scoreTier, valueIndex } from './scores.js';
 
 export const GENES = [
@@ -10,6 +10,10 @@ export const GENES = [
     { id: 'fertility', label: 'Fertility' },
     { id: 'immunity', label: 'Immunity' },
 ];
+
+// what readAnimal reads, so BEAST's data layer reads it with the row (BEAST spec 4.7, `fields`)
+export const FIELDS = ['id', 'isShoal', 'isExhibit', 'auctionPrice', 'auctionIsConservationCredits',
+    ...GENES.map(g => `genetics/${g.id}/value`)];
 
 // a number from the game's row, which may come as display text ("1,250")
 function toNumber(v) {
@@ -62,12 +66,14 @@ export function badgeData(a, screen) {
     return { g, b, v, tier: scoreTier(g), relevant: relevantGenes(a) };
 }
 
-// the element BEAST's helper keeps on the row: score, four gene bars, B (breeder), V (value, Trading only)
-export function buildBadge(doc, a, screen) {
+// the element BEAST's helper keeps on the row: score, four gene bars, B (breeder), V (value, Trading only),
+// and a star on the list's best value (isBest; Trading only)
+export function buildBadge(doc, a, screen, isBest = false) {
     const d = badgeData(a, screen);
     const tips = [`Gene score ${fmt(d.g)} (average of ${d.relevant.join(', ') || 'no genes'})`, `Breeder score ${fmt(d.b)} (fertility-weighted)`];
     if (d.v != null) tips.push(`Value ${d.v}: gene score per ${a.isCC ? '100 CC' : '1,000 cash'}`);
-    const badge = el(doc, `GeneLens_badge ${tierOf(d.g)} ${screen}`);
+    if (isBest) tips.push('Best value on this page');
+    const badge = el(doc, `GeneLens_badge ${tierOf(d.g)} ${screen}${isBest ? ' best' : ''}`);
     badge.title = tips.join('\n');
     badge.appendChild(el(doc, 'GeneLens_score', fmt(d.g)));
     const bars = el(doc, 'GeneLens_bars');
@@ -89,5 +95,6 @@ export function buildBadge(doc, a, screen) {
     };
     badge.appendChild(stat('B', fmt(d.b)));
     if (d.v != null) badge.appendChild(stat('V', String(d.v), 'value'));
+    if (isBest) badge.appendChild(el(doc, 'GeneLens_star', '★'));
     return badge;
 }

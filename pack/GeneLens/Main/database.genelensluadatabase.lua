@@ -1,14 +1,20 @@
 -----------------------------------------------------------------------
---  Database.GeneLensLuaDatabase: Gene Lens 0.1.0.
---  Shows animal genetics where the game hides them. Step 1: a score
---  badge on every Trading and Storage row, through BEAST's row helper.
---  Needs BEAST 0.1 or a newer 0.x (BEAST spec 4.1, 4.9).
+--  Database.GeneLensLuaDatabase: Gene Lens 0.2.0.
+--  Shows animal genetics where the game hides them: a score badge on
+--  every Trading and Storage row, through BEAST's row helper; on Trading,
+--  the list's best value starred and a dim below a chosen score (0.2).
+--  Needs BEAST 0.1 with phase 2's data layer and store (BEAST spec 4.1,
+--  4.9, 4.12, 4.17).
+--
+--  Its one stored setting, the dim ({ dimBelow }), is a slot in the
+--  player profile through BEAST's store, written from the hub page.
 --
 --  The game runs this file without catching errors (BEAST spec 2.55):
 --  every global is a local taken before module(...) (2.56), and the
 --  top level only builds tables.
---  Writes nothing to saves. Uninstall: delete Win64\ovldata\GeneLens
---  while the game is closed.
+--  Writes nothing to saves but that slot (tData.BEAST.GeneLens). Uninstall:
+--  delete Win64\ovldata\GeneLens while the game is closed; the slot stays
+--  in the profile, unread (BEAST spec 4.12j).
 -----------------------------------------------------------------------
 local global = _G
 local pcall  = global.pcall
@@ -21,8 +27,10 @@ local BEASTEntry = {
 	AddBEASTMod = function(fnAdd)
 		fnAdd({
 			name = "GeneLens",
-			version = "0.1.0",
+			version = "0.2.0",
 			needsBEAST = "0.1",
+			-- the dim setting, from the hub page (start(mod) in badges.js)
+			store = { budget = 100, version = 1 },
 			overlay = "GeneLens/UI/GeneLensUI",
 			hub = { css = { "css/mods/genelens.css" }, scripts = { "js/mods/genelens/badges.js" } },
 		})
