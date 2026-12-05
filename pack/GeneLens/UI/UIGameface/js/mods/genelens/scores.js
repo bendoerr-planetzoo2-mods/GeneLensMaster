@@ -1,6 +1,7 @@
 // Gene Lens's scores. Pure: no game imports, so it runs under Node tests.
 // Ported from PZ2QoL scores.js at fork commit 4b1a3b4 (credited in ACKNOWLEDGMENTS.md): the gene score,
-// the breeder score, the value index and the tiers, unchanged, so the badges show the same numbers.
+// the breeder score, the value index, the tiers and (0.2) the best-value candidate, unchanged, so the badges
+// show the same numbers.
 //
 // An "animal" here is a plain object: { id, isShoal, isExhibit, price, isCC, genes: { size, longevity,
 // fertility, immunity } }. Gene values are 0..1 as the game sends them; missing genes are undefined.
@@ -57,6 +58,14 @@ export function valueIndex(a) {
     }
     const units = a.isCC ? a.price / 100 : a.price / 1000;
     return Math.round(score / units * 10) / 10;
+}
+
+// The ★ "best value" only goes to animals that are worth having at all.
+export const BEST_VALUE_MIN_SCORE = 60;
+
+export function isBestValueCandidate(a) {
+    const g = geneScore(a);
+    return g != null && g >= BEST_VALUE_MIN_SCORE && valueIndex(a) != null;
 }
 
 export function scoreTier(score) {

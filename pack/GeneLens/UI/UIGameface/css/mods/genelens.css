@@ -68,3 +68,27 @@
 .GeneLens_stat { flex-direction: row; align-items: center; margin-left: 0.4rem; }
 .GeneLens_key { margin-right: 0.15rem; color: var(--genelens-ink-faint); font-weight: bold; }
 .GeneLens_stat.value { color: var(--genelens-teal); font-weight: bold; }
+
+/* 0.2: the list's best value (PZ2QoL's star and gold edge), the dim (a row class BEAST keeps on the row),
+   and the dim control, bottom right on the hub page. */
+.GeneLens_star { margin-left: 0.3rem; color: #E29741; font-size: 0.85rem; }
+.GeneLens_badge.best {
+  border-color: #E29741;
+  box-shadow: 0 0 0 0.12rem rgba(226, 151, 65, 0.45), 0 0.1rem 0.35rem rgba(60, 45, 30, 0.22);
+}
+.MarketAnimalListItem_root.GeneLens_dim { opacity: 0.4; }
+.GeneLens_control {
+  display: flex;
+  position: fixed;
+  right: 1rem;
+  bottom: 6.5rem;
+  z-index: 9999;
+  padding: 0.3rem 0.6rem;
+  border-radius: 0.65rem;
+  background-color: var(--genelens-card);
+  border: 0.08rem solid var(--genelens-line);
+  box-shadow: 0 0.1rem 0.35rem rgba(60, 45, 30, 0.22);
+  color: var(--genelens-ink);
+  font-size: 0.85rem;
+  font-weight: bold;
+}

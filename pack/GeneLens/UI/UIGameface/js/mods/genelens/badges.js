@@ -1,16 +1,14 @@
-// Gene Lens 0.1.0 on BEAST's hub page: a score badge on every Trading and Storage row, through BEAST's
-// row helper (BEAST spec 4.7), which keeps it on the row through the game's redraws and calls render()
-// only when the row's animal changes.
-import { addRowBadge } from '/js/beast/rows.js';
+// Gene Lens 0.2.0 on BEAST's hub page (loaded by BEAST's beast.js): a score badge on every Trading and Storage
+// row through BEAST's row helper (BEAST spec 4.7); on Trading, the list's best value starred and a dim below a
+// chosen score, once BEAST's data layer has read the whole list (BEAST phase 2 plan step 10). The wiring is in
+// wire.js, which Node tests. rows.js is imported whole, so a BEAST without refreshRowBadges still loads Gene Lens.
+import * as rows from '/js/beast/rows.js';
+import * as data from '/js/beast/data.js';
 import { report } from '/js/beast/beast.js';
-import { buildBadge, readAnimal } from './badge.js';
+import { wireGeneLens } from './wire.js';
 
-const ok = addRowBadge({
-    mod: 'GeneLens',
-    id: 'score',
-    screens: ['market', 'storage'],
-    order: 10,
-    render: row => buildBadge(document, readAnimal(row), row.screen),
-});
+const lens = wireGeneLens({ rows, data, report, document });
 
-report('GeneLens', 'info', ok ? 'score badges on Trading and Storage rows' : 'the score badge was not registered');
+export function start(mod) {
+    lens.start(mod);
+}

@@ -1,14 +1,14 @@
 // Gene Lens's scores against PZ2QoL's: the fixtures of PZ2QoL's tests/scores.test.mjs (fork commit 4b1a3b4)
 // for the functions Gene Lens ports, and, when PZ2QOL points at a clone of the fork, the same answers as
 // PZ2QoL's own scores.js over a grid of animals.
-// Run from the repo root:  node --test tests/
-//   PZ2QOL=<fork clone> node --test tests/      (adds the comparison with PZ2QoL's code)
+// Run from the repo root:  node --test "tests/*.test.mjs"
+//   PZ2QOL=<fork clone> node --test "tests/*.test.mjs"     (adds the comparison with PZ2QoL's code)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { breederScore, geneScore, relevantGenes, scoreTier, valueIndex } from '../pack/GeneLens/UI/UIGameface/js/mods/genelens/scores.js';
+import { breederScore, geneScore, isBestValueCandidate, relevantGenes, scoreTier, valueIndex } from '../pack/GeneLens/UI/UIGameface/js/mods/genelens/scores.js';
 
 const animal = (id, over = {}) => Object.assign({
     id, isShoal: false, isExhibit: false, price: 1000, isCC: false,
@@ -40,6 +40,12 @@ test('valueIndex per 1k cash and per 100 CC (PZ2QoL fixture)', () => {
     assert.equal(valueIndex(animal('d', { price: undefined })), null);
 });
 
+test('isBestValueCandidate: a gene score of 60 or more and a value index (the PZ2QoL rule)', () => {
+    assert.equal(isBestValueCandidate(animal('a', { genes: { size: 0.6, longevity: 0.6, fertility: 0.6, immunity: 0.6 } })), true);
+    assert.equal(isBestValueCandidate(animal('b', { genes: { size: 0.59, longevity: 0.59, fertility: 0.59, immunity: 0.59 } })), false);
+    assert.equal(isBestValueCandidate(animal('c', { price: 0, genes: { size: 1, longevity: 1, fertility: 1, immunity: 1 } })), false);
+});
+
 test('scoreTier thresholds (PZ2QoL fixture)', () => {
     assert.equal(scoreTier(null), 'none');
     assert.equal(scoreTier(80), 'great');
@@ -63,6 +69,7 @@ test('the same answers as PZ2QoL\'s scores.js over a grid of animals', { skip: !
                     assert.equal(breederScore(a), q.breederScore(a));
                     assert.equal(valueIndex(a), q.valueIndex(a));
                     assert.equal(scoreTier(geneScore(a)), q.scoreTier(q.geneScore(a)));
+                    assert.equal(isBestValueCandidate(a), q.isBestValueCandidate(a));
                     n += 1;
                 }
             }
