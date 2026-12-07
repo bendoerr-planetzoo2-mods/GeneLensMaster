@@ -39,7 +39,7 @@ Read this first. Updated: 2026-12-07.
 
 | Task | Command (from this repo's root unless said) |
 |---|---|
-| Build the pack (BEAST plan 3.16: BEAST's builder, run by path; name the BEAST commit in the PR) | from a BEAST checkout: `C:\Users\Rowl\Projects\Helix\cache\tools\venv\Scripts\python.exe tools\build_pack.py --cobra-tools C:\Users\Rowl\Projects\Helix\cache\tools\cobra-tools --python <same python> --src <GeneLens>\pack\GeneLensMaster --out <scratch>` |
+| Build the pack (BEAST plan 3.16: BEAST's builder, run by path; name the BEAST commit in the PR) | from a BEAST checkout: `C:\Users\Rowl\Projects\Helix\cache\tools\venv\Scripts\python.exe tools\build_pack.py --cobra-tools C:\Users\Rowl\Projects\Helix\cache\tools\cobra-tools --python <same python> --src <GeneLensMaster>\pack\GeneLensMaster --out <scratch>` |
 | Test (Node 22+) | `node --test "tests/*.test.mjs"` (`withbeast.test.mjs` runs on a BEAST checkout: `BEAST=<path>`, default `../BEAST`) |
 | Compare the scores with PZ2QoL's own code | set `PZ2QOL` to a clone of `bendoerr/planet-zoo-2-mods`, then `node --test "tests/*.test.mjs"` |
 
