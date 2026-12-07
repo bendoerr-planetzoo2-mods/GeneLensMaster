@@ -1,4 +1,4 @@
-// Gene Lens's badge: the animal read from a row, and the element. No game imports (the document is passed
+// Gene Lens Master's badge: the animal read from a row, and the element. No game imports (the document is passed
 // in), so Node tests it. The look is PZ2QoL's score badge at fork commit 4b1a3b4 (credited in
 // ACKNOWLEDGMENTS.md), less the strand marks and market picks (they need PZ2QoL's herd data). 0.2: the
 // list's "best value" star (lens.js picks the row).
@@ -73,28 +73,28 @@ export function buildBadge(doc, a, screen, isBest = false) {
     const tips = [`Gene score ${fmt(d.g)} (average of ${d.relevant.join(', ') || 'no genes'})`, `Breeder score ${fmt(d.b)} (fertility-weighted)`];
     if (d.v != null) tips.push(`Value ${d.v}: gene score per ${a.isCC ? '100 CC' : '1,000 cash'}`);
     if (isBest) tips.push('Best value on this page');
-    const badge = el(doc, `GeneLens_badge ${tierOf(d.g)} ${screen}${isBest ? ' best' : ''}`);
+    const badge = el(doc, `GeneLensMaster_badge ${tierOf(d.g)} ${screen}${isBest ? ' best' : ''}`);
     badge.title = tips.join('\n');
-    badge.appendChild(el(doc, 'GeneLens_score', fmt(d.g)));
-    const bars = el(doc, 'GeneLens_bars');
+    badge.appendChild(el(doc, 'GeneLensMaster_score', fmt(d.g)));
+    const bars = el(doc, 'GeneLensMaster_bars');
     for (const gdef of GENES) {
         const v = a.genes ? a.genes[gdef.id] : undefined;
         const on = d.relevant.includes(gdef.id) && typeof v === 'number';
-        const bar = el(doc, `GeneLens_bar${on ? '' : ' off'}`);
-        const fill = el(doc, `GeneLens_barFill${on ? ` ${tierOf(v * 100)}` : ''}`);
+        const bar = el(doc, `GeneLensMaster_bar${on ? '' : ' off'}`);
+        const fill = el(doc, `GeneLensMaster_barFill${on ? ` ${tierOf(v * 100)}` : ''}`);
         fill.style.height = `${on ? Math.max(8, Math.round(v * 100)) : 0}%`;
         bar.appendChild(fill);
         bars.appendChild(bar);
     }
     badge.appendChild(bars);
     const stat = (key, value, extra) => {
-        const s = el(doc, `GeneLens_stat${extra ? ` ${extra}` : ''}`);
-        s.appendChild(el(doc, 'GeneLens_key', key));
-        s.appendChild(el(doc, 'GeneLens_val', value));
+        const s = el(doc, `GeneLensMaster_stat${extra ? ` ${extra}` : ''}`);
+        s.appendChild(el(doc, 'GeneLensMaster_key', key));
+        s.appendChild(el(doc, 'GeneLensMaster_val', value));
         return s;
     };
     badge.appendChild(stat('B', fmt(d.b)));
     if (d.v != null) badge.appendChild(stat('V', String(d.v), 'value'));
-    if (isBest) badge.appendChild(el(doc, 'GeneLens_star', '★'));
+    if (isBest) badge.appendChild(el(doc, 'GeneLensMaster_star', '★'));
     return badge;
 }
