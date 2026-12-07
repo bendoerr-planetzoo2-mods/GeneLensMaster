@@ -1,4 +1,4 @@
-// Gene Lens's scores. Pure: no game imports, so it runs under Node tests.
+// Gene Lens Master's scores. Pure: no game imports, so it runs under Node tests.
 // Ported from PZ2QoL scores.js at fork commit 4b1a3b4 (credited in ACKNOWLEDGMENTS.md): the gene score,
 // the breeder score, the value index, the tiers and (0.2) the best-value candidate, unchanged, so the badges
 // show the same numbers.

@@ -1,4 +1,4 @@
-/* Gene Lens's score badge. The look is PZ2QoL's score badge (fork commit 4b1a3b4; credited in
+/* Gene Lens Master's score badge. The look is PZ2QoL's score badge (fork commit 4b1a3b4; credited in
    ACKNOWLEDGMENTS.md). BEAST's row helper places the badge on the row, inside its .BEAST_rowBadges box,
    so the badge itself isn't positioned. Gameface needs display set on every element. */
 
@@ -14,10 +14,10 @@
   --genelens-teal: #4F8A86;
 }
 
-.GeneLens_badge, .GeneLens_badge * {
+.GeneLensMaster_badge, .GeneLensMaster_badge * {
   display: flex;
 }
-.GeneLens_badge {
+.GeneLensMaster_badge {
   flex-direction: row;
   align-items: center;
   height: 1.25rem;
@@ -31,7 +31,7 @@
   pointer-events: none;
   white-space: nowrap;
 }
-.GeneLens_score {
+.GeneLensMaster_score {
   align-items: center;
   justify-content: center;
   min-width: 1.6rem;
@@ -43,13 +43,13 @@
   color: #FFFFFF;
   background-color: var(--genelens-ink-faint);
 }
-.GeneLens_badge.tier_great .GeneLens_score { background-color: var(--genelens-great); }
-.GeneLens_badge.tier_good .GeneLens_score { background-color: var(--genelens-good); }
-.GeneLens_badge.tier_fair .GeneLens_score { background-color: var(--genelens-fair); }
-.GeneLens_badge.tier_poor .GeneLens_score { background-color: var(--genelens-poor); }
+.GeneLensMaster_badge.tier_great .GeneLensMaster_score { background-color: var(--genelens-great); }
+.GeneLensMaster_badge.tier_good .GeneLensMaster_score { background-color: var(--genelens-good); }
+.GeneLensMaster_badge.tier_fair .GeneLensMaster_score { background-color: var(--genelens-fair); }
+.GeneLensMaster_badge.tier_poor .GeneLensMaster_score { background-color: var(--genelens-poor); }
 
-.GeneLens_bars { flex-direction: row; align-items: flex-end; height: 0.85rem; margin-right: 0.1rem; }
-.GeneLens_bar {
+.GeneLensMaster_bars { flex-direction: row; align-items: flex-end; height: 0.85rem; margin-right: 0.1rem; }
+.GeneLensMaster_bar {
   flex-direction: column;
   justify-content: flex-end;
   width: 0.3rem;
@@ -58,26 +58,26 @@
   border-radius: 0.1rem;
   background-color: rgba(114, 91, 74, 0.12);
 }
-.GeneLens_bar.off { background-color: rgba(114, 91, 74, 0.05); }
-.GeneLens_barFill { width: 100%; border-radius: 0.1rem; background-color: var(--genelens-ink-faint); }
-.GeneLens_barFill.tier_great { background-color: var(--genelens-great); }
-.GeneLens_barFill.tier_good { background-color: var(--genelens-good); }
-.GeneLens_barFill.tier_fair { background-color: var(--genelens-fair); }
-.GeneLens_barFill.tier_poor { background-color: var(--genelens-poor); }
+.GeneLensMaster_bar.off { background-color: rgba(114, 91, 74, 0.05); }
+.GeneLensMaster_barFill { width: 100%; border-radius: 0.1rem; background-color: var(--genelens-ink-faint); }
+.GeneLensMaster_barFill.tier_great { background-color: var(--genelens-great); }
+.GeneLensMaster_barFill.tier_good { background-color: var(--genelens-good); }
+.GeneLensMaster_barFill.tier_fair { background-color: var(--genelens-fair); }
+.GeneLensMaster_barFill.tier_poor { background-color: var(--genelens-poor); }
 
-.GeneLens_stat { flex-direction: row; align-items: center; margin-left: 0.4rem; }
-.GeneLens_key { margin-right: 0.15rem; color: var(--genelens-ink-faint); font-weight: bold; }
-.GeneLens_stat.value { color: var(--genelens-teal); font-weight: bold; }
+.GeneLensMaster_stat { flex-direction: row; align-items: center; margin-left: 0.4rem; }
+.GeneLensMaster_key { margin-right: 0.15rem; color: var(--genelens-ink-faint); font-weight: bold; }
+.GeneLensMaster_stat.value { color: var(--genelens-teal); font-weight: bold; }
 
 /* 0.2: the list's best value (PZ2QoL's star and gold edge), the dim (a row class BEAST keeps on the row),
    and the dim control, bottom right on the hub page. */
-.GeneLens_star { margin-left: 0.3rem; color: #E29741; font-size: 0.85rem; }
-.GeneLens_badge.best {
+.GeneLensMaster_star { margin-left: 0.3rem; color: #E29741; font-size: 0.85rem; }
+.GeneLensMaster_badge.best {
   border-color: #E29741;
   box-shadow: 0 0 0 0.12rem rgba(226, 151, 65, 0.45), 0 0.1rem 0.35rem rgba(60, 45, 30, 0.22);
 }
-.MarketAnimalListItem_root.GeneLens_dim { opacity: 0.4; }
-.GeneLens_control {
+.MarketAnimalListItem_root.GeneLensMaster_dim { opacity: 0.4; }
+.GeneLensMaster_control {
   display: flex;
   position: fixed;
   right: 1rem;

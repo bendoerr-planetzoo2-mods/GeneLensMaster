@@ -1,4 +1,4 @@
-// Gene Lens 0.2's wiring (wire.js) on BEAST's own data layer and row helper (datacore.js, rowcore.js), over a fake
+// Gene Lens Master's wiring (wire.js) on BEAST's own data layer and row helper (datacore.js, rowcore.js), over a fake
 // Trading list that behaves as BEAST's step 6 survey found: a sort removes every row, the adds come about a second
 // later, and a row element knows only its slot. Checks the star follows its animal, nothing is marked before the
 // list is complete, and the dim is a row class kept through a sort.
@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { wireGeneLens } from '../pack/GeneLens/UI/UIGameface/js/mods/genelens/wire.js';
+import { wireGeneLens } from '../pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/wire.js';
 
 const beast = resolve(process.env.BEAST || join(process.cwd(), '..', 'BEAST'));
 const js = join(beast, 'packs', 'BEAST', 'UI', 'UIGameface', 'js', 'beast');
@@ -134,10 +134,10 @@ async function world(n) {
                 for (const iv of intervals) if (t >= iv.next) { iv.next = t + iv.ms; iv.fn(); }
             }
         },
-        badge(el) { return el.find('GeneLens_badge'); },
-        name(el) { const b = el.find('GeneLens_badge'); return b ? b.find('GeneLens_score').textContent : null; },
-        best(el) { const b = el.find('GeneLens_badge'); return !!(b && b.className.split(' ').includes('best')); },
-        dim(el) { return el.classList.contains('GeneLens_dim'); },
+        badge(el) { return el.find('GeneLensMaster_badge'); },
+        name(el) { const b = el.find('GeneLensMaster_badge'); return b ? b.find('GeneLensMaster_score').textContent : null; },
+        best(el) { const b = el.find('GeneLensMaster_badge'); return !!(b && b.className.split(' ').includes('best')); },
+        dim(el) { return el.classList.contains('GeneLensMaster_dim'); },
     };
 }
 

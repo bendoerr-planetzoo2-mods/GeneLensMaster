@@ -1,10 +1,10 @@
-// Gene Lens 0.2's wiring (wire.js) with fake BEAST modules: the dim control shown only while Trading has rows,
+// Gene Lens Master's wiring (wire.js) with fake BEAST modules: the dim control shown only while Trading has rows,
 // and the setting's writes to the page store (a click before the slot loads, two quick clicks with the first
 // refused; Kitten on GeneLens#2).
 // Run from the repo root:  node --test "tests/*.test.mjs"
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { wireGeneLens } from '../pack/GeneLens/UI/UIGameface/js/mods/genelens/wire.js';
+import { wireGeneLens } from '../pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/wire.js';
 
 class El {
     constructor() { this.childNodes = []; this.className = ''; this.textContent = ''; this.style = {}; this.title = ''; this.listeners = {}; }
@@ -50,13 +50,13 @@ test('the stored setting loads; a click writes the next step', async () => {
     const f = fake();
     f.wired.start({ store: f.store });
     f.load({ dimBelow: 60 });
-    assert.equal(f.chip().textContent, 'Gene Lens: dim below 60');
+    assert.equal(f.chip().textContent, 'Gene Lens Master: dim below 60');
     assert.equal(f.wired.lens.state.dimBelow, 60);
     f.chip().click();
     assert.deepEqual(f.writes.map(w => w.v), [{ dimBelow: 70 }]);
     f.writes[0].resolve(true);
     await settle();
-    assert.equal(f.chip().textContent, 'Gene Lens: dim below 70');
+    assert.equal(f.chip().textContent, 'Gene Lens Master: dim below 70');
 });
 
 test('a click before the slot loads is kept, and written once it has; no jump back (Kitten on GeneLens#2)', async () => {
@@ -64,9 +64,9 @@ test('a click before the slot loads is kept, and written once it has; no jump ba
     f.wired.start({ store: f.store });
     f.chip().click();
     assert.equal(f.writes.length, 0, 'not written before the slot loads');
-    assert.equal(f.chip().textContent, 'Gene Lens: dim below 50');
+    assert.equal(f.chip().textContent, 'Gene Lens Master: dim below 50');
     f.load({ dimBelow: 80 });
-    assert.equal(f.chip().textContent, 'Gene Lens: dim below 50', 'the click wins over the stored value');
+    assert.equal(f.chip().textContent, 'Gene Lens Master: dim below 50', 'the click wins over the stored value');
     assert.deepEqual(f.writes.map(w => w.v), [{ dimBelow: 50 }]);
     assert.equal(f.reports.filter(r => r.startsWith('warn')).length, 0);
 });
@@ -80,10 +80,10 @@ test('two quick clicks, the first refused: no roll-back while the newer write is
     assert.deepEqual(f.writes.map(w => w.v), [{ dimBelow: 60 }, { dimBelow: 70 }]);
     f.writes[0].reject(new Error('over budget'));
     await settle();
-    assert.equal(f.chip().textContent, 'Gene Lens: dim below 70', 'the newer write is still out: no roll-back');
+    assert.equal(f.chip().textContent, 'Gene Lens Master: dim below 70', 'the newer write is still out: no roll-back');
     assert.equal(f.reports.filter(r => r.startsWith('warn')).length, 1);
     f.writes[1].reject(new Error('not loaded'));
     await settle();
-    assert.equal(f.chip().textContent, 'Gene Lens: dim below 50', 'the newest refused: the stored value back');
+    assert.equal(f.chip().textContent, 'Gene Lens Master: dim below 50', 'the newest refused: the stored value back');
     assert.equal(f.wired.lens.state.dimBelow, 50);
 });

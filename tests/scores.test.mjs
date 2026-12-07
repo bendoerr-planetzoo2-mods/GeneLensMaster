@@ -1,4 +1,4 @@
-// Gene Lens's scores against PZ2QoL's: the fixtures of PZ2QoL's tests/scores.test.mjs (fork commit 4b1a3b4)
+// Gene Lens Master's scores against PZ2QoL's: the fixtures of PZ2QoL's tests/scores.test.mjs (fork commit 4b1a3b4)
 // for the functions Gene Lens ports, and, when PZ2QOL points at a clone of the fork, the same answers as
 // PZ2QoL's own scores.js over a grid of animals.
 // Run from the repo root:  node --test "tests/*.test.mjs"
@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { breederScore, geneScore, isBestValueCandidate, relevantGenes, scoreTier, valueIndex } from '../pack/GeneLens/UI/UIGameface/js/mods/genelens/scores.js';
+import { breederScore, geneScore, isBestValueCandidate, relevantGenes, scoreTier, valueIndex } from '../pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/scores.js';
 
 const animal = (id, over = {}) => Object.assign({
     id, isShoal: false, isExhibit: false, price: 1000, isCC: false,
