@@ -1,11 +1,11 @@
-// Gene Lens 0.2's page-wide parts (lens.js), the star on the badge (badge.js) and the dim control (control.js):
+// Gene Lens Master's page-wide parts (lens.js), the star on the badge (badge.js) and the dim control (control.js):
 // the best value and the dim only on a complete list, from the data layer's records (BEAST phase 2 plan step 10).
 // Run from the repo root:  node --test "tests/*.test.mjs"
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { DIM_CLASS, DIM_STEPS, bestKeyOf, createLens, dimOf, nextDim } from '../pack/GeneLens/UI/UIGameface/js/mods/genelens/lens.js';
-import { FIELDS, buildBadge, readAnimal } from '../pack/GeneLens/UI/UIGameface/js/mods/genelens/badge.js';
-import { createControl, dimLabel } from '../pack/GeneLens/UI/UIGameface/js/mods/genelens/control.js';
+import { DIM_CLASS, DIM_STEPS, bestKeyOf, createLens, dimOf, nextDim } from '../pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/lens.js';
+import { FIELDS, buildBadge, readAnimal } from '../pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/badge.js';
+import { createControl, dimLabel } from '../pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/control.js';
 
 class El {
     constructor() { this.childNodes = []; this.className = ''; this.textContent = ''; this.style = {}; this.title = ''; this.listeners = {}; }
@@ -110,11 +110,11 @@ test('the setting as stored, and its steps', () => {
 test('the star: a best class, a star and a tooltip line on Trading', () => {
     const a = readAnimal(asRow('market', LIST[1]));
     const b = buildBadge(doc, a, 'market', true);
-    assert.equal(b.className, 'GeneLens_badge tier_good market best');
-    assert.equal(b.find('GeneLens_star').textContent, '★');
+    assert.equal(b.className, 'GeneLensMaster_badge tier_good market best');
+    assert.equal(b.find('GeneLensMaster_star').textContent, '★');
     assert.match(b.title, /Best value on this page/);
     const plain = buildBadge(doc, a, 'market');
-    assert.equal(plain.find('GeneLens_star'), null);
+    assert.equal(plain.find('GeneLensMaster_star'), null);
     assert.doesNotMatch(plain.title, /Best value/);
 });
 
@@ -127,12 +127,12 @@ test('FIELDS: everything readAnimal reads, for the data layer', () => {
 test('the control: its label, and a click steps to the next setting', () => {
     const picked = [];
     const c = createControl(doc, n => picked.push(n));
-    assert.equal(c.el.textContent, 'Gene Lens: dim off');
+    assert.equal(c.el.textContent, 'Gene Lens Master: dim off');
     c.el.click();
     assert.deepEqual(picked, [50]);
     c.show(60);
     assert.equal(c.el.textContent, dimLabel(60));
-    assert.equal(dimLabel(60), 'Gene Lens: dim below 60');
+    assert.equal(dimLabel(60), 'Gene Lens Master: dim below 60');
     c.el.click();
     assert.deepEqual(picked, [50, 70]);
     c.show(90);

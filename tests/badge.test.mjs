@@ -1,8 +1,8 @@
-// Gene Lens's badge: the animal read from BEAST's row (row.get, row.getAt), and the element it builds.
+// Gene Lens Master's badge: the animal read from BEAST's row (row.get, row.getAt), and the element it builds.
 // Run from the repo root:  node --test "tests/*.test.mjs"
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { badgeData, buildBadge, readAnimal } from '../pack/GeneLens/UI/UIGameface/js/mods/genelens/badge.js';
+import { badgeData, buildBadge, readAnimal } from '../pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/badge.js';
 
 class El {
     constructor() { this.childNodes = []; this.className = ''; this.textContent = ''; this.style = {}; this.title = ''; }
@@ -53,7 +53,7 @@ test('genes are read on the game\'s 0..1 scale only: 0 and 1 kept, anything outs
     assert.equal(b.genes.size, undefined, 'a 0..100 value is not rescaled');
     assert.equal(badgeData(b, 'storage').g, 80, 'the score leaves the unknown gene out: (0.81 + 0.8 + 0.8) / 3');
     const el = buildBadge(doc, b, 'storage');
-    assert.deepEqual(el.all('GeneLens_bar').map(x => x.className), ['GeneLens_bar off', 'GeneLens_bar', 'GeneLens_bar', 'GeneLens_bar']);
+    assert.deepEqual(el.all('GeneLensMaster_bar').map(x => x.className), ['GeneLensMaster_bar off', 'GeneLensMaster_bar', 'GeneLensMaster_bar', 'GeneLensMaster_bar']);
 });
 
 test('the badge: score in its tier, four bars, B; V on Trading only', () => {
@@ -61,20 +61,20 @@ test('the badge: score in its tier, four bars, B; V on Trading only', () => {
     const d = badgeData(a, 'market');
     assert.deepEqual([d.g, d.b, d.v, d.tier], [83, 80, 41.5, 'great']);
     const m = buildBadge(doc, a, 'market');
-    assert.equal(m.className, 'GeneLens_badge tier_great market');
-    assert.equal(m.find('GeneLens_score').textContent, '83');
-    assert.equal(m.all('GeneLens_bar').length, 4);
-    assert.equal(m.all('GeneLens_barFill')[0].style.height, '90%');
-    assert.deepEqual(m.all('GeneLens_val').map(e => e.textContent), ['80', '41.5']);
+    assert.equal(m.className, 'GeneLensMaster_badge tier_great market');
+    assert.equal(m.find('GeneLensMaster_score').textContent, '83');
+    assert.equal(m.all('GeneLensMaster_bar').length, 4);
+    assert.equal(m.all('GeneLensMaster_barFill')[0].style.height, '90%');
+    assert.deepEqual(m.all('GeneLensMaster_val').map(e => e.textContent), ['80', '41.5']);
     assert.match(m.title, /Gene score 83 .*\nBreeder score 80 .*\nValue 41.5: gene score per 1,000 cash/);
     const s = buildBadge(doc, a, 'storage');
-    assert.deepEqual(s.all('GeneLens_val').map(e => e.textContent), ['80'], 'no value index on Storage');
+    assert.deepEqual(s.all('GeneLensMaster_val').map(e => e.textContent), ['80'], 'no value index on Storage');
 });
 
 test('exhibit and shoal animals: bars off where the game shows a dash', () => {
     const ex = buildBadge(doc, readAnimal(row('storage', { ...WOLF, isExhibit: true })), 'storage');
-    assert.deepEqual(ex.all('GeneLens_bar').map(b => b.className), ['GeneLens_bar off', 'GeneLens_bar', 'GeneLens_bar', 'GeneLens_bar off']);
+    assert.deepEqual(ex.all('GeneLensMaster_bar').map(b => b.className), ['GeneLensMaster_bar off', 'GeneLensMaster_bar', 'GeneLensMaster_bar', 'GeneLensMaster_bar off']);
     const shoal = buildBadge(doc, readAnimal(row('storage', { ...WOLF, isShoal: true })), 'storage');
-    assert.equal(shoal.className, 'GeneLens_badge tier_none storage');
-    assert.equal(shoal.find('GeneLens_score').textContent, '–');
+    assert.equal(shoal.className, 'GeneLensMaster_badge tier_none storage');
+    assert.equal(shoal.find('GeneLensMaster_score').textContent, '–');
 });

@@ -1,4 +1,4 @@
-// Gene Lens 0.2's page-wide parts: the Trading list's best value (the star) and the dim, both worked out only on
+// Gene Lens Master's page-wide parts: the Trading list's best value (the star) and the dim, both worked out only on
 // a complete list from BEAST's data layer (BEAST phase 2 plan step 10, D3), and the dim's setting. No game
 // imports, so Node tests it. The rules are PZ2QoL's (fork commit 4b1a3b4, `badges.js` bestValueId and the market
 // bar's "Dim below"; credited in ACKNOWLEDGMENTS.md): the star goes to the candidate with the highest value index
@@ -7,7 +7,7 @@ import { geneScore, isBestValueCandidate, valueIndex } from './scores.js';
 import { readAnimal } from './badge.js';
 
 export const DIM_STEPS = [0, 50, 60, 70, 80, 90];   // 0 = off; PZ2QoL's steps
-export const DIM_CLASS = 'GeneLens_dim';
+export const DIM_CLASS = 'GeneLensMaster_dim';
 export const SCREEN = 'market';                      // the star and the dim are Trading's
 
 // a data layer record as a BEAST row: its values only

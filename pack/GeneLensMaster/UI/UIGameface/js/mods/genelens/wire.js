@@ -1,4 +1,4 @@
-// Gene Lens 0.2's wiring on the hub page, with BEAST's modules passed in (badges.js passes the real ones), so Node
+// Gene Lens Master's wiring on the hub page, with BEAST's modules passed in (badges.js passes the real ones), so Node
 // tests run it on BEAST's own data layer and row helper:
 // - the score badge on Trading and Storage rows, its values read by the data layer (`fields`);
 // - on Trading, the star on the list's best value and the dim, worked out on a complete list (lens.js); the dim is
@@ -11,7 +11,7 @@ import { FIELDS, buildBadge, readAnimal } from './badge.js';
 import { SCREEN, createLens, dimOf } from './lens.js';
 import { createControl } from './control.js';
 
-export const MOD = 'GeneLens';
+export const MOD = 'GeneLensMaster';
 
 // env: { rows: BEAST's rows.js (addRowBadge, refreshRowBadges?), data: its data.js (subscribe, rows),
 //        report(mod, level, text), document }. Returns { lens, control, start(mod) }

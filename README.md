@@ -1,4 +1,4 @@
-# Gene Lens
+# Gene Lens Master
 
 A Planet Zoo 2 mod that shows animal genetics where the game hides them.
 
@@ -13,19 +13,19 @@ Status: 0.2.0 in development, not released yet.
 | | | - four gene bars; |
 | | | - **B**, the breeder score, weighted towards fertility; |
 | | | - on Trading, **V**, gene score per 1,000 cash or per 100 CC. |
-| 0.2 | Trading tab | Once the whole list has been read: a star on the best value for money (gene score 60 or more, the highest V), and the rows below a chosen gene score faded. Choose it with the **Gene Lens: dim** chip, bottom right while Trading shows animals (off, 50, 60, 70, 80, 90); it is kept with your profile |
+| 0.2 | Trading tab | Once the whole list has been read: a star on the best value for money (gene score 60 or more, the highest V), and the rows below a chosen gene score faded. Choose it with the **Gene Lens Master: dim** chip, bottom right while Trading shows animals (off, 50, 60, 70, 80, 90); it is kept with your profile |
 | Later | More screens | Added as they are found |
 
 The scores are PZ2QoL's, so the numbers match its badges.
 
 ## Install
 
-1. **Needs BEAST 0.1 with its phase 2 data layer and store** ([BEAST](https://github.com/bendoerr/BEAST) `main`). BEAST loads Gene Lens onto the game's pages beside other mods. Install BEAST first: one `BEAST` folder in `<Planet Zoo 2>\Win64\ovldata`.
-2. Put the `GeneLens` folder in `<Planet Zoo 2>\Win64\ovldata`, while the game is closed.
+1. **Needs BEAST 0.1 with its phase 2 data layer and store** ([BEAST](https://github.com/bendoerr/BEAST) `main`). BEAST loads Gene Lens Master onto the game's pages beside other mods. Install BEAST first: one `BEAST` folder in `<Planet Zoo 2>\Win64\ovldata`.
+2. Put the `GeneLensMaster` folder in `<Planet Zoo 2>\Win64\ovldata`, while the game is closed.
 
-To uninstall, delete the `GeneLens` folder while the game is closed. Gene Lens writes nothing to your saves. It keeps its one setting, the dim, in your player profile through BEAST's store; that slot stays there, unread, after an uninstall.
+To uninstall, delete the `GeneLensMaster` folder while the game is closed. Gene Lens Master writes nothing to your saves. It keeps its one setting, the dim, in your player profile through BEAST's store; that slot stays there, unread, after an uninstall.
 
-Gene Lens doesn't run beside mods that swap the Trading page themselves, such as PZ2QoL (it has its own score badges): BEAST's mods are off on that page.
+Gene Lens Master doesn't run beside mods that swap the Trading page themselves, such as PZ2QoL (it has its own score badges): BEAST's mods are off on that page.
 
 ## Licence
 
