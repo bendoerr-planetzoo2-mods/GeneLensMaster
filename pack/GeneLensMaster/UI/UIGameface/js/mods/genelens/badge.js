@@ -51,11 +51,13 @@ function tierOf(score) {
     return `tier_${scoreTier(score)}`;
 }
 
-function el(doc, className, text) {
-    const e = doc.createElement('div');
-    e.className = className;
-    if (text != null) e.textContent = String(text);
-    return e;
+const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
+const esc = s => String(s).replace(/[&<>"]/g, c => ESC[c]);
+
+// one element's HTML. The badge's inside is set with one innerHTML: about 80 separate element calls cost a row
+// up to 4.6 ms in the game (BEAST S25), against a pass budget of 2 ms
+function tag(className, inner = '', style = '') {
+    return `<div class="${className}"${style ? ` style="${style}"` : ''}>${inner}</div>`;
 }
 
 // what the badge shows, for tests and for its tooltip
@@ -73,28 +75,23 @@ export function buildBadge(doc, a, screen, isBest = false) {
     const tips = [`Gene score ${fmt(d.g)} (average of ${d.relevant.join(', ') || 'no genes'})`, `Breeder score ${fmt(d.b)} (fertility-weighted)`];
     if (d.v != null) tips.push(`Value ${d.v}: gene score per ${a.isCC ? '100 CC' : '1,000 cash'}`);
     if (isBest) tips.push('Best value on this page');
-    const badge = el(doc, `GeneLensMaster_badge ${tierOf(d.g)} ${screen}${isBest ? ' best' : ''}`);
+    const badge = doc.createElement('div');
+    badge.className = `GeneLensMaster_badge ${tierOf(d.g)} ${screen}${isBest ? ' best' : ''}`;
     badge.title = tips.join('\n');
-    badge.appendChild(el(doc, 'GeneLensMaster_score', fmt(d.g)));
-    const bars = el(doc, 'GeneLensMaster_bars');
+    let bars = '';
     for (const gdef of GENES) {
         const v = a.genes ? a.genes[gdef.id] : undefined;
         const on = d.relevant.includes(gdef.id) && typeof v === 'number';
-        const bar = el(doc, `GeneLensMaster_bar${on ? '' : ' off'}`);
-        const fill = el(doc, `GeneLensMaster_barFill${on ? ` ${tierOf(v * 100)}` : ''}`);
-        fill.style.height = `${on ? Math.max(8, Math.round(v * 100)) : 0}%`;
-        bar.appendChild(fill);
-        bars.appendChild(bar);
+        const fill = tag(`GeneLensMaster_barFill${on ? ` ${tierOf(v * 100)}` : ''}`, '',
+            `height:${on ? Math.max(8, Math.round(v * 100)) : 0}%`);
+        bars += tag(`GeneLensMaster_bar${on ? '' : ' off'}`, fill);
     }
-    badge.appendChild(bars);
-    const stat = (key, value, extra) => {
-        const s = el(doc, `GeneLensMaster_stat${extra ? ` ${extra}` : ''}`);
-        s.appendChild(el(doc, 'GeneLensMaster_key', key));
-        s.appendChild(el(doc, 'GeneLensMaster_val', value));
-        return s;
-    };
-    badge.appendChild(stat('B', fmt(d.b)));
-    if (d.v != null) badge.appendChild(stat('V', String(d.v), 'value'));
-    if (isBest) badge.appendChild(el(doc, 'GeneLensMaster_star', '★'));
+    const stat = (key, value, extra) => tag(`GeneLensMaster_stat${extra ? ` ${extra}` : ''}`,
+        tag('GeneLensMaster_key', esc(key)) + tag('GeneLensMaster_val', esc(value)));
+    badge.innerHTML = tag('GeneLensMaster_score', esc(fmt(d.g)))
+        + tag('GeneLensMaster_bars', bars)
+        + stat('B', fmt(d.b))
+        + (d.v != null ? stat('V', String(d.v), 'value') : '')
+        + (isBest ? tag('GeneLensMaster_star', '★') : '');
     return badge;
 }

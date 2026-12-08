@@ -3,9 +3,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { badgeData, buildBadge, readAnimal } from '../pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/badge.js';
+import { parseInto } from './html.mjs';
 
 class El {
     constructor() { this.childNodes = []; this.className = ''; this.textContent = ''; this.style = {}; this.title = ''; }
+    set innerHTML(h) { this.childNodes = []; parseInto(this, h, cls => { const e = new El(); e.className = cls; return e; }); }
     appendChild(c) { this.childNodes.push(c); return c; }
     find(cls) {
         if (this.className.split(' ').includes(cls)) return this;

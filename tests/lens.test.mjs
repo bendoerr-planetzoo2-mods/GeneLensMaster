@@ -6,9 +6,11 @@ import assert from 'node:assert/strict';
 import { DIM_CLASS, DIM_STEPS, bestKeyOf, createLens, dimOf, nextDim } from '../pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/lens.js';
 import { FIELDS, buildBadge, readAnimal } from '../pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/badge.js';
 import { createControl, dimLabel } from '../pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/control.js';
+import { parseInto } from './html.mjs';
 
 class El {
     constructor() { this.childNodes = []; this.className = ''; this.textContent = ''; this.style = {}; this.title = ''; this.listeners = {}; }
+    set innerHTML(h) { this.childNodes = []; parseInto(this, h, cls => { const e = new El(); e.className = cls; return e; }); }
     appendChild(c) { this.childNodes.push(c); return c; }
     addEventListener(n, fn) { this.listeners[n] = fn; }
     click() { this.listeners.click(); }

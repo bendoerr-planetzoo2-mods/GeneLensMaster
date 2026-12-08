@@ -10,6 +10,7 @@ import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { wireGeneLens } from '../pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/wire.js';
+import { parseInto } from './html.mjs';
 
 const beast = resolve(process.env.BEAST || join(process.cwd(), '..', 'BEAST'));
 const js = join(beast, 'packs', 'BEAST', 'UI', 'UIGameface', 'js', 'beast');
@@ -33,6 +34,7 @@ class El {
             remove: c => { self.className = self.className.split(' ').filter(x => x && x !== c).join(' '); },
         };
     }
+    set innerHTML(h) { this.childNodes = []; parseInto(this, h, cls => new El(cls)); }
     getBoundingClientRect() { return { left: 0, top: 0, width: 0, height: 0 }; }
     addEventListener(n, fn) { this.listeners[n] = fn; }
     appendChild(c) { if (c.parentNode) c.parentNode.removeChild(c); c.parentNode = this; this.childNodes.push(c); return c; }
