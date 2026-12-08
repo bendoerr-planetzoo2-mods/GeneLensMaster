@@ -2,6 +2,7 @@
 // Run from the repo root:  node --test "tests/*.test.mjs"
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { badgeData, buildBadge, readAnimal } from '../pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/badge.js';
 
 class El {
@@ -77,4 +78,22 @@ test('exhibit and shoal animals: bars off where the game shows a dash', () => {
     const shoal = buildBadge(doc, readAnimal(row('storage', { ...WOLF, isShoal: true })), 'storage');
     assert.equal(shoal.className, 'GeneLensMaster_badge tier_none storage');
     assert.equal(shoal.find('GeneLensMaster_score').textContent, '–');
+});
+
+// genelens.css names the badge's classes for display: flex (no `.GeneLensMaster_badge *`, BEAST S25), so every class
+// buildBadge makes must be in that rule, or its element lays out without display (Lilith, Old Man on #6)
+test('every class the badge builds is in the stylesheet\'s display rule', () => {
+    const css = readFileSync(new URL('../pack/GeneLensMaster/UI/UIGameface/css/mods/genelens.css', import.meta.url), 'utf8')
+        .replace(/\/\*[\s\S]*?\*\//g, '');
+    const rule = css.split('}').find(r => /display:\s*flex/.test(r) && r.includes('.GeneLensMaster_badge,'));
+    assert.ok(rule, 'the display rule');
+    const listed = new Set((rule.split('{')[0].match(/\.GeneLensMaster_\w+/g) || []).map(c => c.slice(1)));
+    const built = new Set();
+    const walk = el => {
+        for (const c of el.className.split(' ')) if (c.startsWith('GeneLensMaster_')) built.add(c);
+        el.childNodes.forEach(walk);
+    };
+    walk(buildBadge(doc, readAnimal(row('market', WOLF)), 'market', true));
+    assert.ok(built.size >= 9, [...built].join(' '));
+    assert.deepEqual([...built].filter(c => !listed.has(c)), [], 'a class the badge builds is missing from the rule');
 });
