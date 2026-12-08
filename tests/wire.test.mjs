@@ -13,12 +13,14 @@ class El {
     click() { this.listeners.click(); }
 }
 
-function fake() {
+// hub: what BEAST's page already knows of the hub gate when Gene Lens Master wires (null: not said yet); its
+// onHubGate replays it at once, as beast.js does
+function fake(hub = null) {
     const f = { list: { rows: [], complete: false, epoch: 1 }, subs: [], refreshes: 0, reports: [], writes: [], stored: null, readyFns: [] };
     const rows = { addRowBadge: () => true, refreshRowBadges: () => { f.refreshes += 1; } };
     const data = { subscribe: (screen, fields, fn) => { f.subs.push(fn); }, rows: () => ({ ...f.list, rows: f.list.rows.slice() }) };
     const document = { createElement: () => new El(), body: new El() };
-    const onHubGate = fn => { f.gate = fn; return () => {}; };
+    const onHubGate = fn => { f.gate = fn; if (hub !== null) fn(hub); return () => {}; };
     f.wired = wireGeneLens({ rows, data, report: (mod, level, text) => f.reports.push(`${level} ${text}`), document, onHubGate });
     // the page store: each write waits for the test to answer it
     f.store = {
@@ -54,11 +56,22 @@ test('the control hides while the hub is closed and comes back when it opens (BE
     f.gate(false);
     assert.equal(f.chip().style.display, 'none', 'hub closed (in the park): hidden, though the last list had rows');
     f.gate(true);
-    assert.equal(f.chip().style.display, 'flex', 'hub open again: shown');
+    assert.equal(f.chip().style.display, 'none', 'hub open again: hidden until a fresh read (the old rows are from before the park)');
+    f.notify(true, 5);
+    assert.equal(f.chip().style.display, 'flex', 'a fresh complete read with rows: shown');
     f.notify(true, 0);
     f.gate(false);
     f.gate(true);
     assert.equal(f.chip().style.display, 'none', 'open with an empty list: still hidden');
+});
+
+test('wired after the gate said closed (a page reload in the park): hidden, and shown after the hub opens and reads', () => {
+    const f = fake(false);
+    f.notify(true, 5);
+    assert.equal(f.chip().style.display, 'none', 'closed: hidden, even with rows');
+    f.gate(true);
+    f.notify(true, 5);
+    assert.equal(f.chip().style.display, 'flex');
 });
 
 test('the stored setting loads; a click writes the next step', async () => {

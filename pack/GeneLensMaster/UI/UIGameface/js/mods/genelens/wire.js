@@ -74,6 +74,9 @@ export function wireGeneLens(env) {
     if (typeof env.onHubGate === 'function') {
         env.onHubGate(open => {
             hubOpen = open !== false;
+            // closed, the rows are from before the park: the chip comes back with the next complete read, as BEAST's
+            // data layer starts a new epoch on reopen (Old Man on GeneLensMaster#4)
+            if (!hubOpen) hasRows = false;
             showChip();
         });
     }
