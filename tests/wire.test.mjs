@@ -18,7 +18,8 @@ function fake() {
     const rows = { addRowBadge: () => true, refreshRowBadges: () => { f.refreshes += 1; } };
     const data = { subscribe: (screen, fields, fn) => { f.subs.push(fn); }, rows: () => ({ ...f.list, rows: f.list.rows.slice() }) };
     const document = { createElement: () => new El(), body: new El() };
-    f.wired = wireGeneLens({ rows, data, report: (mod, level, text) => f.reports.push(`${level} ${text}`), document });
+    const onHubGate = fn => { f.gate = fn; return () => {}; };
+    f.wired = wireGeneLens({ rows, data, report: (mod, level, text) => f.reports.push(`${level} ${text}`), document, onHubGate });
     // the page store: each write waits for the test to answer it
     f.store = {
         get: () => f.stored,
@@ -44,6 +45,20 @@ test('the control shows once a complete Trading read has rows; a sort keeps it; 
     assert.equal(f.chip().style.display, 'flex', 'a sort (incomplete, empty) keeps it');
     f.notify(true, 0);
     assert.equal(f.chip().style.display, 'none', 'the list closed: hidden');
+});
+
+test('the control hides while the hub is closed and comes back when it opens (BEAST S24 10.8 h)', () => {
+    const f = fake();
+    f.notify(true, 5);
+    assert.equal(f.chip().style.display, 'flex');
+    f.gate(false);
+    assert.equal(f.chip().style.display, 'none', 'hub closed (in the park): hidden, though the last list had rows');
+    f.gate(true);
+    assert.equal(f.chip().style.display, 'flex', 'hub open again: shown');
+    f.notify(true, 0);
+    f.gate(false);
+    f.gate(true);
+    assert.equal(f.chip().style.display, 'none', 'open with an empty list: still hidden');
 });
 
 test('the stored setting loads; a click writes the next step', async () => {

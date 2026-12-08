@@ -14,7 +14,7 @@ import { createControl } from './control.js';
 export const MOD = 'GeneLensMaster';
 
 // env: { rows: BEAST's rows.js (addRowBadge, refreshRowBadges?), data: its data.js (subscribe, rows),
-//        report(mod, level, text), document }. Returns { lens, control, start(mod) }
+//        report(mod, level, text), document, onHubGate(fn)?: beast.js's }. Returns { lens, control, start(mod) }
 export function wireGeneLens(env) {
     const { rows, data, report, document } = env;
     const lens = createLens({
@@ -53,13 +53,30 @@ export function wireGeneLens(env) {
     control.el.style.display = 'none';
     document.body.appendChild(control.el);
 
+    // shown while a complete Trading read has rows and the hub is open. Closed (the player in a park), BEAST's data
+    // layer idles and tells nothing, so the chip stayed drawn over the park (BEAST S24 10.8 h)
+    let hubOpen = true;
+    let hasRows = false;
+    const showChip = () => {
+        control.el.style.display = hubOpen && hasRows ? 'flex' : 'none';
+    };
+
     data.subscribe(SCREEN, FIELDS, notice => {
         lens.onList(notice);
         if (notice && notice.complete) {
             const r = data.rows(SCREEN);
-            if (r.complete) control.el.style.display = r.rows.length ? 'flex' : 'none';
+            if (r.complete) {
+                hasRows = r.rows.length > 0;
+                showChip();
+            }
         }
     }, MOD);
+    if (typeof env.onHubGate === 'function') {
+        env.onHubGate(open => {
+            hubOpen = open !== false;
+            showChip();
+        });
+    }
 
     const ok = rows.addRowBadge({
         mod: MOD,

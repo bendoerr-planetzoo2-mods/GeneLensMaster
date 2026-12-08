@@ -4,10 +4,10 @@
 // wire.js, which Node tests. rows.js is imported whole, so a BEAST without refreshRowBadges still loads Gene Lens Master.
 import * as rows from '/js/beast/rows.js';
 import * as data from '/js/beast/data.js';
-import { report } from '/js/beast/beast.js';
+import { report, onHubGate } from '/js/beast/beast.js';
 import { wireGeneLens } from './wire.js';
 
-const lens = wireGeneLens({ rows, data, report, document });
+const lens = wireGeneLens({ rows, data, report, document, onHubGate });
 
 export function start(mod) {
     lens.start(mod);
