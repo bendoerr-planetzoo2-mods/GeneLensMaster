@@ -1,6 +1,6 @@
 # Agent guide: Gene Lens Master
 
-Read this first. Updated: 2026-12-07.
+Read this first. Updated: 2026-12-15.
 
 ## 1. Bottom line
 
@@ -25,6 +25,19 @@ Read this first. Updated: 2026-12-07.
 2.6. Docs: NATO style. Bottom line first, numbered paragraphs, tables. Grade facts **proven** (seen in game), **offline** (read from game files or tested outside the game) or **guess**.
 
 2.7. Do not change Windows security settings; the owner sets them.
+
+2.8. Commit subjects and PR titles are for readers who have never seen the plans. GitHub makes the PR title the commit subject on `main`, so write both the same way:
+
+| Rule | Detail |
+|---|---|
+| Say what it does | The subject completes "If applied, this commit will …": imperative, capitalised, no full stop, no scope or prefix |
+| Start with a gitmoji | The emoji itself, not its shortcode. Read the [whole list](https://raw.githubusercontent.com/carloscuesta/gitmoji/refs/heads/master/packages/gitmojis/src/gitmojis.json) and choose by intention |
+| Plain words | No plan, spec, session or step codes (`S24`, `phase 2 step 10`). Mods by their full names |
+| Short | At most 72 characters, not counting the gitmoji but counting the PR number GitHub adds, such as ` (#102)` |
+| Body | Usually none: the PR has the detail. If there is one, it says what and why, with no manual line wrapping |
+| Attribution | No "Co-Authored-By: Claude" or "Generated with" lines, in commits or PRs |
+
+2.8.1. Example: `✨ Star the best-value animal and dim low gene scores (#2)`, not `Gene Lens 0.2.0: best-value star and dim (BEAST phase 2 step 10)`.
 
 ## 3. Environment
 
