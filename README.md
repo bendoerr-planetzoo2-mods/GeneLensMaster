@@ -25,7 +25,7 @@ The scores are worked out the same way as in PZ2QoL, so the numbers match its ba
 
 ## How AI is used here
 
-AI agents wrote the code and the documentation. Other AI agents reviewed every pull request that changed the code, and Ben Doerr merged every pull request. The tests can check the scores against PZ2QoL's own code.
+AI agents wrote the code and the documentation. Ben Doerr merged pull requests #1 to #7, except #5, which was closed. Other AI agents reviewed each of those that changed code. The tests can check the scores against PZ2QoL's own code.
 
 ## Install
 
