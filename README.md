@@ -20,7 +20,7 @@ The scores are worked out the same way as in PZ2QoL, so the numbers match its ba
 - **It only adds to two lists.** The badges go on the Trading and Storage rows, and the star and the dim on Trading. Nothing else in the game changes.
 - **Your zoo saves aren't touched.** Its one setting, the dim level, is kept in your player profile, which is separate from your saves.
 - **It never goes online.** Nothing in its code makes a network connection.
-- **It steps aside for other mods.** It loads through BEAST. If another mod replaces the same game screens, BEAST turns its mods off there.
+- **It doesn't fight other mods.** If a mod such as PZ2QoL replaces the same game screens, BEAST turns its mods off there and shows a message saying so.
 - **It's easy to remove.** It's one folder, and you can delete it whenever the game is closed.
 
 ## How AI is used here
@@ -39,7 +39,7 @@ AI agents wrote the code and the documentation. Other AI agents reviewed every p
 5. Start the game, and open Animal Trading & Storage.
 
 > [!CAUTION]
-> Don't install it alongside PZ2QoL. PZ2QoL replaces the same game screens as BEAST, so only one of them works, depending on load order.
+> Don't install it alongside PZ2QoL. Both change the same game screens, so they can't run together.
 
 **Updating?** Close the game and replace the old `GeneLensMaster` folder with the new one.
 
@@ -48,7 +48,7 @@ AI agents wrote the code and the documentation. Other AI agents reviewed every p
 ## If something looks wrong
 
 - **No badges.** Check BEAST's line at the bottom left of the main menu. It names the mods that loaded, and the ones that failed or were skipped.
-- **No BEAST line either.** Another mod, such as PZ2QoL, has probably replaced the same game screens. Remove it while the game is closed.
+- **A message says BEAST's mods are off, or there's no BEAST line.** Another mod, such as PZ2QoL, has probably replaced the same screens, or the game was updated. Remove the other mod while the game is closed.
 - **No star.** The star appears only once the whole Trading list has been read, and only if an animal has a gene score of 60 or more.
 - **Found a bug?** Report it wherever you got the mod.
 
