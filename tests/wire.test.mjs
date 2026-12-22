@@ -49,7 +49,7 @@ test('the control shows once a complete Trading read has rows; a sort keeps it; 
     assert.equal(f.chip().style.display, 'none', 'the list closed: hidden');
 });
 
-test('the control hides while the hub is closed and comes back when it opens (BEAST S24 10.8 h)', () => {
+test('the control hides while the hub is closed and comes back when it opens', () => {
     const f = fake();
     f.notify(true, 5);
     assert.equal(f.chip().style.display, 'flex');
