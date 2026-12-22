@@ -54,7 +54,7 @@ export function wireGeneLens(env) {
     document.body.appendChild(control.el);
 
     // shown while a complete Trading read has rows and the hub is open. Closed (the player in a park), BEAST's data
-    // layer idles and tells nothing, so the chip stayed drawn over the park (BEAST S24 10.8 h)
+    // layer idles and tells nothing, so the chip stayed drawn over the park
     let hubOpen = true;
     let hasRows = false;
     const showChip = () => {
@@ -93,7 +93,7 @@ export function wireGeneLens(env) {
     report(MOD, 'info', ok ? 'score badges on Trading and Storage rows; the best value and the dim on a complete Trading list'
         : 'the score badge was not registered');
 
-    // BEAST calls this once with the mod's page handle (BEAST spec 4.12, plan deviation 9.5)
+    // BEAST calls this once with the mod's page handle
     function start(mod) {
         store = mod && mod.store ? mod.store : null;
         if (!store) return;

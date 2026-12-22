@@ -15,7 +15,7 @@
 }
 
 /* the badge's own classes, never `.GeneLensMaster_badge *`: a rule keyed on `*` is tried on every element of the
-   page at each restyle and walks its ancestors (BEAST S25: the Market's next page and sort frames) */
+   page at each restyle and walks its ancestors, which slowed the Market's next page and sort */
 .GeneLensMaster_badge, .GeneLensMaster_score, .GeneLensMaster_bars, .GeneLensMaster_bar, .GeneLensMaster_barFill,
 .GeneLensMaster_stat, .GeneLensMaster_key, .GeneLensMaster_val, .GeneLensMaster_star {
   display: flex;

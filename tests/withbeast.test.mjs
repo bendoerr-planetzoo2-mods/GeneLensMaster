@@ -1,5 +1,5 @@
 // Gene Lens Master's wiring (wire.js) on BEAST's own data layer and row helper (datacore.js, rowcore.js), over a fake
-// Trading list that behaves as BEAST's step 6 survey found: a sort removes every row, the adds come about a second
+// Trading list that behaves as BEAST's survey of the game found: a sort removes every row, the adds come about a second
 // later, and a row element knows only its slot. Checks the star follows its animal, nothing is marked before the
 // list is complete, and the dim is a row class kept through a sort.
 // Needs a BEAST checkout: BEAST=<path> (default ../BEAST beside this repo); skipped without one.

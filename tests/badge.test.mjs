@@ -80,7 +80,7 @@ test('exhibit and shoal animals: bars off where the game shows a dash', () => {
     assert.equal(shoal.find('GeneLensMaster_score').textContent, '–');
 });
 
-// genelens.css names the badge's classes for display: flex (no `.GeneLensMaster_badge *`, BEAST S25), so every class
+// genelens.css names the badge's classes for display: flex (no `.GeneLensMaster_badge *`), so every class
 // buildBadge makes must be in that rule, or its element lays out without display (Lilith, Old Man on #6)
 test('every class the badge builds is in the stylesheet\'s display rule', () => {
     const css = readFileSync(new URL('../pack/GeneLensMaster/UI/UIGameface/css/mods/genelens.css', import.meta.url), 'utf8')

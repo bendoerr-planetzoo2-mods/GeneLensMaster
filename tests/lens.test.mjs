@@ -1,5 +1,5 @@
 // Gene Lens Master's page-wide parts (lens.js), the star on the badge (badge.js) and the dim control (control.js):
-// the best value and the dim only on a complete list, from the data layer's records (BEAST phase 2 plan step 10).
+// the best value and the dim only on a complete list, from the data layer's records.
 // Run from the repo root:  node --test "tests/*.test.mjs"
 import test from 'node:test';
 import assert from 'node:assert/strict';
