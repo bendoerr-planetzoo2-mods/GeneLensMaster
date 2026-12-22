@@ -12,7 +12,8 @@
 --  The game runs this file without catching errors: every global is
 --  a local taken before module(...), and the
 --  top level only builds tables.
---  Writes nothing to saves but that slot (tData.BEAST.GeneLensMaster).
+--  Writes nothing to saves. The slot is tData.BEAST.GeneLensMaster in
+--  the profile.
 --  Uninstall: delete Win64\ovldata\GeneLensMaster while the game is
 --  closed; the slot stays in the profile, unread.
 -----------------------------------------------------------------------
