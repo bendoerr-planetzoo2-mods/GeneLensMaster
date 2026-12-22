@@ -1,34 +1,87 @@
 # Gene Lens Master
 
-A Planet Zoo 2 mod that shows animal genetics where the game hides them.
+A Planet Zoo 2 mod that shows each animal's genes on the Animal Trading & Storage lists.
 
-Status: 0.2.0 in development, not released yet.
+[Install](#install) · [Something wrong?](#if-something-looks-wrong) · [AI use](#how-ai-is-used-here) · [For developers](#for-developers)
 
-## What it does
+Gene Lens Master puts a score badge on every row of the Trading and Storage lists:
 
-| Version | Where | What |
-|---|---|---|
-| 0.1 | Animal Trading & Storage: Trading and Storage tabs | A score badge on every animal's row, with these parts: |
-| | | - the gene score, the mean of the genes that count for the animal, coloured by tier; |
-| | | - four gene bars; |
-| | | - **B**, the breeder score, weighted towards fertility; |
-| | | - on Trading, **V**, gene score per 1,000 cash or per 100 CC. |
-| 0.2 | Trading tab | Once the whole list has been read: a star on the best value for money (gene score 60 or more, the highest V), and the rows below a chosen gene score faded. Choose it with the **Gene Lens Master: dim** chip, bottom right while Trading shows animals (off, 50, 60, 70, 80, 90); it is kept with your profile |
-| Later | More screens | Added as they are found |
+- **The gene score:** the average of the genes that count for that animal, coloured by tier.
+- **Four gene bars:** size, longevity, fertility and immunity.
+- **B:** a breeding score, weighted towards fertility.
+- **V**, on Trading only: gene score per 1,000 cash, or per 100 conservation credits.
 
-The scores are PZ2QoL's, so the numbers match its badges.
+Once Trading has read the whole list, it also stars the best value for money: the highest V among animals with a gene score of 60 or more. The **Gene Lens Master: dim** control, bottom right, fades the rows below a gene score you choose, and rows with no score (off, 50, 60, 70, 80 or 90).
+
+The scores are worked out the same way as in PZ2QoL, so the numbers match its badges.
+
+## Is it safe to install?
+
+- **It only adds to two lists.** The badges go on the Trading and Storage rows, and the star and the dim on Trading. Nothing else in the game changes.
+- **Your zoo saves aren't touched.** Its one setting, the dim level, is kept in your player profile, which is separate from your saves.
+- **It never goes online.** Nothing in its code makes a network connection.
+- **It doesn't fight other mods.** If a mod such as PZ2QoL replaces the same game screens, BEAST turns its mods off there and shows a message saying so.
+- **It's easy to remove.** It's one folder, and you can delete it whenever the game is closed.
+
+## How AI is used here
+
+AI agents wrote the code and the documentation. Ben Doerr merged pull requests #1 to #7, except #5, which was closed. Other AI agents reviewed each of those that changed code. The tests can check the scores against PZ2QoL's own code.
 
 ## Install
 
-1. **Needs BEAST 0.1 with its phase 2 data layer and store** ([BEAST](https://github.com/bendoerr/BEAST) `main`). BEAST loads Gene Lens Master onto the game's pages beside other mods. Install BEAST first: one `BEAST` folder in `<Planet Zoo 2>\Win64\ovldata`.
-2. Put the `GeneLensMaster` folder in `<Planet Zoo 2>\Win64\ovldata`, while the game is closed.
+> [!NOTE]
+> There's no download yet. Version 0.2.0 is still being built.
 
-To uninstall, delete the `GeneLensMaster` folder while the game is closed. Gene Lens Master writes nothing to your saves. It keeps its one setting, the dim, in your player profile through BEAST's store; that slot stays there, unread, after an uninstall.
+1. Install [BEAST](https://github.com/bendoerr/BEAST) first, in its newest version. Early test builds of BEAST 0.1 lack parts Gene Lens Master needs.
+2. Close the game.
+3. Open the game's folder. In Steam, right-click Planet Zoo 2, then **Manage** > **Browse local files**.
+4. Put the `GeneLensMaster` folder in `Win64\ovldata`, next to the `BEAST` folder.
+5. Start the game, and open Animal Trading & Storage.
 
-Gene Lens Master doesn't run beside mods that swap the Trading page themselves, such as PZ2QoL (it has its own score badges): BEAST's mods are off on that page.
+> [!CAUTION]
+> Don't install it alongside PZ2QoL. Both change the same game screens, so they can't run together.
 
-## Licence
+**Updating?** Close the game and replace the old `GeneLensMaster` folder with the new one.
 
-MIT ([LICENSE](LICENSE)). Credits: [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md).
+**Removing it?** Close the game and delete the `GeneLensMaster` folder. The dim setting stays in your player profile, unused.
 
-Unofficial; not affiliated with Frontier Developments.
+## If something looks wrong
+
+- **No badges.** Check BEAST's line at the bottom left of the main menu. It names the mods that loaded, and the ones that failed or were skipped.
+- **A message says BEAST's mods are off, or there's no BEAST line.** Another mod, such as PZ2QoL, has probably replaced the same screens, or the game was updated. Remove the other mod while the game is closed.
+- **No star.** The star appears only once the whole Trading list has been read, and only if an animal has a gene score of 60 or more.
+- **Found a bug?** Report it wherever you got the mod.
+
+That's all you need to play. Everything below is for developers.
+
+---
+
+# For developers
+
+Gene Lens Master is a BEAST mod: a Lua entry that registers it, and JavaScript and CSS for the game's Trading and Storage page.
+
+| Path | What it is |
+|---|---|
+| `pack/GeneLensMaster/Main/database.genelensmasterluadatabase.lua` | Registers the mod with BEAST |
+| `pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/` | The scores, the badge, the star and the dim, and the wiring to BEAST |
+| `pack/GeneLensMaster/UI/UIGameface/css/mods/genelens.css` | The badge's look |
+| `tests/` | Node tests |
+
+**Build:** use BEAST's `tools/build_pack.py` from a BEAST checkout, with `--src` pointing at `pack/GeneLensMaster`. [AGENTS.md](AGENTS.md) has the full command.
+
+**Test** (Node 22 or later):
+
+```
+node --test "tests/*.test.mjs"
+```
+
+- `tests/withbeast.test.mjs` needs a BEAST checkout. Set `BEAST` to its path. The default is `../BEAST`.
+- To compare the scores with PZ2QoL's own code, set `PZ2QOL` to a clone of `bendoerr/planet-zoo-2-mods`.
+
+[AGENTS.md](AGENTS.md) has the rules for working in this repo.
+
+## Licence and credits
+
+MIT ([LICENSE](LICENSE)). Credits are in [ACKNOWLEDGMENTS.md](ACKNOWLEDGMENTS.md).
+
+Gene Lens Master is unofficial and isn't affiliated with Frontier Developments.
