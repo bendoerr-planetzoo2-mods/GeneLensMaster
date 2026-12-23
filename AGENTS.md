@@ -62,7 +62,7 @@ Read this first. Updated: 2026-12-23.
 | Path | What |
 |---|---|
 | `pack/GeneLensMaster/Main/database.genelensmasterluadatabase.lua` | Registers with BEAST (`AddBEASTMod`, `AddBEASTHooks`) |
-| `pack/GeneLensMaster/Main/genelens.comparemates.lua` | The letters of both parents for Compare Mates |
+| `pack/GeneLensMaster/Main/genelens.comparemates.lua` | For Compare Mates: the letters of both parents, the best mates, the lists sorted by average |
 | `pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/` | `scores.js` (pure), `badge.js` (the row's animal and the element), `lens.js` (0.2: the best value and the dim, pure), `control.js` (the dim chip), `wire.js` (the wiring, BEAST's modules passed in), `badges.js` (the hub page's entry: imports BEAST's modules); `genealogy.js` and `compare.js` (the game's Genealogy and Compare Mates screens, the game's parts passed in), `redraw.js` (changing what a component of the game draws), `popups.js` (their entry on both pages: imports the game's and BEAST's modules) |
 | `pack/GeneLensMaster/UI/UIGameface/css/mods/genelens.css` | The look of the badge and of what the Genealogy and Compare Mates screens gain |
 | `tests/` | Node tests; `tests/lua/`: Lua tests |

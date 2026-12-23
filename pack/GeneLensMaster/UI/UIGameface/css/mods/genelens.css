@@ -216,3 +216,29 @@
   border-left-color: var(--negative);
   border-radius: 0.2777777778rem;
 }
+
+/* The list to choose a parent from: the average's column takes its room from the name's heading. A column is 3.5rem and the
+   space between two 0.5555555556rem, the game's. */
+.ParentDisplay_tab.nameTab.GeneLensMaster_nameTab { width: 9.9444444444rem; }
+.ParentDisplay_tab.nameTab.exhibit.GeneLensMaster_nameTab { width: 18rem; }
+.ParentDisplay_tab.GeneLensMaster_averageTab { width: 3.5rem; }
+.GeneLensMaster_mate { position: relative; display: flex; flex-direction: column; flex-shrink: 0; }
+/* left of the row's four genes, or of an exhibit animal's two */
+.ParentListItem_gene.GeneLensMaster_mateAverage { position: absolute; top: 0rem; bottom: 0rem; right: 16.75rem; color: var(--brown); pointer-events: none; }
+.ParentListItem_gene.GeneLensMaster_mateAverage.exhibit { right: 9.0555555556rem; }
+/* the best mates: an outline over the row's own edge */
+.GeneLensMaster_best {
+  position: absolute;
+  top: 0rem;
+  bottom: 0rem;
+  left: 0rem;
+  right: 0rem;
+  border-width: 0.1666666667rem;
+  border-style: solid;
+  border-radius: 5.5rem;
+  pointer-events: none;
+}
+.GeneLensMaster_best.first { border-top-color: var(--positive); border-right-color: var(--positive); border-bottom-color: var(--positive); border-left-color: var(--positive); }
+.GeneLensMaster_best.second { border-top-color: var(--warning); border-right-color: var(--warning); border-bottom-color: var(--warning); border-left-color: var(--warning); }
+/* a chosen parent's average: in the lower edge of the banner, so that its genes stay level with the young's */
+.GeneLensMaster_average { margin-top: -2.5rem; }

@@ -25,3 +25,10 @@ test('what is bad is drawn in the game\'s negative color, which the player can c
     }
     assert.match(body('.GeneLensMaster_letter.GeneLensMaster_bad'), /(^|\s)color: var\(--negative\);/);
 });
+
+test('the best mates are outlined in the game\'s positive color, the second best in its warning color', () => {
+    assert.match(body('.GeneLensMaster_best'), /border-width: [\d.]+rem;\s*border-style: solid;/);
+    for (const [rank, color] of [['first', 'positive'], ['second', 'warning']]) {
+        for (const side of ['top', 'right', 'bottom', 'left']) assert.match(body(`.GeneLensMaster_best.${rank}`), new RegExp(`border-${side}-color: var\\(--${color}\\);`), `${rank} ${side}`);
+    }
+});

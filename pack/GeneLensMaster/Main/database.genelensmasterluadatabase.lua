@@ -5,8 +5,9 @@
 --  the list's best value starred and a dim below a chosen score (0.2);
 --  in a zoo, the game's Genealogy screen with an Overall row, every
 --  gene's letters and the bad ones marked, and in a zoo and on the hub
---  page its Compare Mates screen with both parents' strands and every
---  young they can have, through BEAST's component hook (BEAST#71).
+--  page its Compare Mates screen with averages, the best mates, both
+--  parents' strands and every young they can have, through BEAST's
+--  component hook (BEAST#71).
 --  Needs BEAST 0.1 with its data layer (BEAST#33) and store
 --  (BEAST#24).
 --
@@ -41,10 +42,23 @@ local BEASTEntry = {
 			park = { css = { "css/mods/genelens.css" }, scripts = { "js/mods/genelens/popups.js" } },
 		})
 	end,
-	-- the letters of the two animals on Compare Mates (genelens.comparemates.lua)
+	-- Compare Mates (genelens.comparemates.lua): the letters of the two animals and the best mates, and the average's column
 	AddBEASTHooks = function(fnAdd)
 		fnAdd({ module = "Editors.Animal.CompareMatesPopup", func = "_SetOffspringData", after = function(popup)
-			global.require("GeneLens.CompareMates").Send(popup)
+			local CompareMates = global.require("GeneLens.CompareMates")
+			CompareMates.Send(popup)
+			CompareMates.Rank(popup)
+		end })
+		fnAdd({ module = "Editors.Animal.CompareMatesPopup", func = "_SortMates", around = function(callNext, popup, bFathers, sTab, bDescending)
+			if global.tonumber(sTab) ~= 5 then
+				return callNext(popup, bFathers, sTab, bDescending)
+			end
+			local bOk, e = pcall(global.require("GeneLens.CompareMates").Sort, popup, bFathers, bDescending)
+			if not bOk then
+				-- by name instead: the game's sort has no order for this column. BEAST logs the error
+				callNext(popup, bFathers, 0, bDescending)
+				global.error(e, 0)
+			end
 		end })
 	end,
 }
