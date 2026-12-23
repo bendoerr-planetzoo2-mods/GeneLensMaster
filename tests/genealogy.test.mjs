@@ -200,7 +200,7 @@ test('a changed screen: said once, and the game\'s own popup from then on', () =
     assert.equal(isOurs(p.render()), false);
     panel = gamePanel;
     assert.equal(isOurs(p.render()), false);
-    assert.deepEqual(reports, [['error', 'the Genealogy screen stays the game\'s own: its left column has changed']]);
+    assert.deepEqual(reports, [['error', 'the Genealogy screen stays the game\'s own: it has changed']]);
 });
 
 test('an error while changing it: the popup still opens, the game\'s own', () => {
