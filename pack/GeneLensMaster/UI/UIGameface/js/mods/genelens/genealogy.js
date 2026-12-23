@@ -8,7 +8,8 @@
 // of each strand); its screen draws them for two. The game's popup is drawn as the game does it, then the children of
 // its genes panel are put together again from the game's own parts:
 //   Overall | line | Longevity, Vitality | line | Fertility, Immunity
-// A popup whose left column isn't the one this was written for stays as the game drew it.
+// A popup whose left column isn't the one this was written for stays as the game drew it, and so do the popups after it
+// until the zoo is loaded again: a game update has changed the screen.
 import { geneScore } from './scores.js';
 
 export const POPUP_ROOT = 'GenealogyPopup_root';

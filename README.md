@@ -58,6 +58,7 @@ AI agents wrote the code and the documentation. Ben Doerr merged pull requests #
 - **No badges.** Check BEAST's line at the bottom left of the main menu. It names the mods that loaded, and the ones that failed or were skipped.
 - **A message says BEAST's mods are off, or there's no BEAST line.** Another mod, such as PZ2QoL, has probably replaced the same screens, or the game was updated. Remove the other mod while the game is closed.
 - **No star.** The star appears only once the whole Trading list has been read, and only if an animal has a gene score of 60 or more.
+- **The Genealogy screen looks like the game's own.** A game update has probably changed that screen, so Gene Lens Master leaves it alone. Look for a newer version of the mod.
 - **Found a bug?** Report it wherever you got the mod.
 
 That's all you need to play. Everything below is for developers.

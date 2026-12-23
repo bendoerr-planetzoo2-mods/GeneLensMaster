@@ -1,6 +1,6 @@
 # Agent guide: Gene Lens Master
 
-Read this first. Updated: 2026-12-15.
+Read this first. Updated: 2026-12-23.
 
 ## 1. Bottom line
 
