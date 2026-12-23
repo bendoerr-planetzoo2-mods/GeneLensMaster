@@ -95,3 +95,26 @@
   font-size: 0.85rem;
   font-weight: bold;
 }
+
+/* The game's Genealogy screen (genealogy.js). What is bad is marked in --negative, the color the game's own bars use for
+   a low value: the player can change it in the game's settings, for color blindness. */
+.GeneLensMaster_genes { display: flex; flex-direction: column; }
+.GeneLensMaster_genes > div + div { margin-top: 0.8333333333rem; }
+.GeneLensMaster_badPair {
+  display: flex;
+  position: absolute;
+  left: 0rem;
+  right: 0rem;
+  top: 0rem;
+  bottom: 0rem;
+  border: 0.1666666667rem solid var(--negative);
+  border-radius: 0.3333333333rem;
+  pointer-events: none;
+}
+.GeneLensMaster_letters { display: flex; flex-direction: row; align-items: center; }
+.GeneLensMaster_letter { display: flex; }
+.GeneLensMaster_letter.GeneLensMaster_bad { color: var(--negative); }
+/* what is left of the certificate: the medal low enough for a row, and the row's room to the zoo's name */
+.AnimalCertificate_medal.GeneLensMaster_medal { width: 1.7777777778rem; height: 1.7777777778rem; margin-left: 0.5555555556rem; }
+.GeneLensMaster_source .ListItem_labelContainer { flex: 0 0 auto; }
+.GeneLensMaster_source .ListItem_value { flex: 1 1 0; justify-content: flex-end; max-width: none; }

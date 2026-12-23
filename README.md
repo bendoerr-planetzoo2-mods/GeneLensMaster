@@ -1,6 +1,6 @@
 # Gene Lens Master
 
-A Planet Zoo 2 mod that shows each animal's genes on the Animal Trading & Storage lists.
+A Planet Zoo 2 mod that shows each animal's genes on the Animal Trading & Storage lists, and more of them on the Genealogy screen.
 
 [Install](#install) · [Something wrong?](#if-something-looks-wrong) · [AI use](#how-ai-is-used-here) · [For developers](#for-developers)
 
@@ -15,9 +15,17 @@ Once Trading has read the whole list, it also stars the best value for money: th
 
 The scores are worked out the same way as in PZ2QoL, so the numbers match its badges.
 
+In your zoo, it adds to the game's **Genealogy** screen:
+
+- **Overall:** the same gene score as on the badges, above Longevity.
+- **Gene letters** for Longevity and Vitality, like the game's own for Fertility and Immunity.
+- **What keeps a gene from 100%**, marked in the game's color for low values, which you can change in the game's settings. For Fertility and Immunity, that's a pair with the same letter twice. For Longevity and Vitality, it's each C and D.
+
+To make room, the Birth Certificate becomes one row with the animal's source and medal. The rest of it, the name and the species, is at the top of the screen anyway.
+
 ## Is it safe to install?
 
-- **It only adds to two lists.** The badges go on the Trading and Storage rows, and the star and the dim on Trading. Nothing else in the game changes.
+- **It only changes two lists and one screen.** The badges go on the Trading and Storage rows, the star and the dim on Trading, and the gene rows on the Genealogy screen. Nothing else in the game changes.
 - **Your zoo saves aren't touched.** Its one setting, the dim level, is kept in your player profile, which is separate from your saves.
 - **It never goes online.** Nothing in its code makes a network connection.
 - **It doesn't fight other mods.** If a mod such as PZ2QoL replaces the same game screens, BEAST turns its mods off there and shows a message saying so.
@@ -50,6 +58,7 @@ AI agents wrote the code and the documentation. Ben Doerr merged pull requests #
 - **No badges.** Check BEAST's line at the bottom left of the main menu. It names the mods that loaded, and the ones that failed or were skipped.
 - **A message says BEAST's mods are off, or there's no BEAST line.** Another mod, such as PZ2QoL, has probably replaced the same screens, or the game was updated. Remove the other mod while the game is closed.
 - **No star.** The star appears only once the whole Trading list has been read, and only if an animal has a gene score of 60 or more.
+- **The Genealogy screen looks like the game's own.** A game update has probably changed that screen, so Gene Lens Master leaves it alone. Look for a newer version of the mod.
 - **Found a bug?** Report it wherever you got the mod.
 
 That's all you need to play. Everything below is for developers.
@@ -58,13 +67,13 @@ That's all you need to play. Everything below is for developers.
 
 # For developers
 
-Gene Lens Master is a BEAST mod: a Lua entry that registers it, and JavaScript and CSS for the game's Trading and Storage page.
+Gene Lens Master is a BEAST mod: a Lua entry that registers it, and JavaScript and CSS for the game's Trading and Storage page and its Genealogy screen.
 
 | Path | What it is |
 |---|---|
 | `pack/GeneLensMaster/Main/database.genelensmasterluadatabase.lua` | Registers the mod with BEAST |
-| `pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/` | The scores, the badge, the star and the dim, and the wiring to BEAST |
-| `pack/GeneLensMaster/UI/UIGameface/css/mods/genelens.css` | The badge's look |
+| `pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/` | The scores, the badge, the star and the dim, the Genealogy screen, and the wiring to BEAST |
+| `pack/GeneLensMaster/UI/UIGameface/css/mods/genelens.css` | The look of the badge and of the Genealogy screen's new rows |
 | `tests/` | Node tests |
 
 **Build:** use BEAST's `tools/build_pack.py` from a BEAST checkout, with `--src` pointing at `pack/GeneLensMaster`. [AGENTS.md](AGENTS.md) has the full command.
