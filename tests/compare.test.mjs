@@ -56,7 +56,7 @@ test('a young\'s color has the limits of the game\'s own column', () => {
     assert.deepEqual([0, 0.33, 1 / 3, 0.5, 0.66, 2 / 3, 1].map(v => statusOf(v, COLORS)), ['neg', 'neg', 'warn', 'warn', 'warn', 'pos', 'pos']);
 });
 
-test('a parent\'s row: its two strands, only C and D marked, and only for Longevity and Vitality', () => {
+test('a parent\'s row: its two strands; red are C and D for Longevity and Vitality, its own bad pairs for Fertility and Immunity', () => {
     const row = mount(parts.Strands, { context: ['compareMates', 'genelens'], who: 'mother', gene: 'longevity' }, store());
     const strands = () => all(row.draw(), has('GeneLensMaster_strand')).map(drawn);
     assert.deepEqual(strands(), ['B(C)BBAA', 'BAB(D)AB']);
@@ -64,7 +64,10 @@ test('a parent\'s row: its two strands, only C and D marked, and only for Longev
     assert.deepEqual(strands(), ['AAAAAA', 'BBBBBB'], 'another mother');
     row.change({ [at('mother', 'longevity')]: '' });
     assert.deepEqual(strands(), [], 'unknown genes: nothing');
-    assert.deepEqual(all(mount(parts.Strands, { context: ['compareMates', 'genelens'], who: 'father', gene: 'fertility' }, store()).draw(), has('GeneLensMaster_strand')).map(drawn), ['BDDABB', 'DBCABD']);
+    const of = (who, gene) => all(mount(parts.Strands, { context: ['compareMates', 'genelens'], who, gene }, store()).draw(), has('GeneLensMaster_strand')).map(drawn);
+    assert.deepEqual(of('father', 'fertility'), ['BDD(A)(B)B', 'DBC(A)(B)D'], 'the same letter at the same place of both strands');
+    assert.deepEqual(of('mother', 'fertility'), ['DAA(D)BD', 'BCB(D)AA']);
+    assert.deepEqual(of('mother', 'immunity'), ['A(D)CA(C)D', 'D(D)AB(C)C']);
 });
 
 const youngColumn = (genes = ['longevity', 'size', 'fertility', 'immunity']) => mount(parts.Young, { context: ['compareMates', 'genelens'], rows: genes.map(gameRow) }, store());
@@ -115,12 +118,12 @@ function matrixOf(gene) {
     };
 }
 
-test('Fertility\'s matrix: the letters that meet the same letter are red and outlined, nothing else', () => {
+test('Fertility\'s matrix: the letters that meet the same letter are outlined, and none is red', () => {
     const m = matrixOf('fertility');
     assert.deepEqual(m.fathers, ['male BDDABB', 'male DBCABD']);
     assert.deepEqual(m.lines, [
-        ['female DAADBD', 'DAAD(B)D/BDDA(B)B 83%', '(D)AAD(B)(D)/(D)BCA(B)(D) 50%'],
-        ['female BCBDAA', '(B)CBDAA/(B)DDABB 83%', 'BCBDAA/DBCABD 100%'],
+        ['female DAADBD', 'DAADBD/BDDABB 83%', 'DAADBD/DBCABD 50%'],
+        ['female BCBDAA', 'BCBDAA/BDDABB 83%', 'BCBDAA/DBCABD 100%'],
     ]);
     const x = i => `${0.3333333333 + i * 1.1666666667}rem`;
     assert.deepEqual(m.same, [[[x(4)], [x(0), x(4), x(5)]], [[x(0)], []]]);

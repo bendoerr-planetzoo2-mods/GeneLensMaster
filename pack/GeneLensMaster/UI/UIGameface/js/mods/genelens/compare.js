@@ -46,7 +46,7 @@ export function createCompareParts(game) {
     const { preact, DataStoreComponent, bindDSPropsToState, ColourModifier, EAnimalGender, GenderIndicator, ListItem, StatItem, TooltipContainer, TooltipPosition, percentage_prop_floor } = game;
     const h = preact.h;
 
-    // six letters; other: the strand it meets in a young, whose same letters make a bad pair of Fertility or Immunity
+    // six letters; other: the animal's other strand, whose same letters make a bad pair of Fertility or Immunity
     const strand = (gene, letters, who, other = '') => h('div', { className: `GeneLensMaster_strand ${who}` }, [...letters].map((x, i) => {
         const bad = isBadLetter(gene, x) || isBadPair(gene, x + (other[i] || ''));
         return h('div', { className: bad ? 'GeneLensMaster_letter GeneLensMaster_bad' : 'GeneLensMaster_letter' }, x);
@@ -63,18 +63,19 @@ export function createCompareParts(game) {
 
         render(props, state) {
             const strands = strandsOf(state[`${props.who}_${props.gene}`]);
-            return h('div', { className: 'GeneLensMaster_strands' }, strands ? strands.map(s => strand(props.gene, s, '')) : null);
+            return h('div', { className: 'GeneLensMaster_strands' }, strands ? strands.map((s, i) => strand(props.gene, s, '', strands[1 - i])) : null);
         }
     });
 
-    // one gene's matrix: the father's strands across, the mother's down, the young of each two where they meet
+    // one gene's matrix: the father's strands across, the mother's down, the young of each two where they meet, with its bad
+    // pairs outlined
     const matrix = (gene, mother, father) => h('div', { className: 'GeneLensMaster_matrix' },
         h('div', { className: 'GeneLensMaster_line' }, h('div', { className: 'GeneLensMaster_mother' }),
             father.map(f => h('div', { className: 'GeneLensMaster_father' }, h(GenderIndicator, { gender: EAnimalGender.Male }), strand(gene, f, 'father')))),
         mother.map(m => h('div', { className: 'GeneLensMaster_line' },
             h('div', { className: 'GeneLensMaster_mother' }, h(GenderIndicator, { gender: EAnimalGender.Female }), strand(gene, m, 'mother')),
             father.map(f => h('div', { className: 'GeneLensMaster_young' },
-                h('div', { className: 'GeneLensMaster_pair' }, strand(gene, m, 'mother', f), strand(gene, f, 'father', m),
+                h('div', { className: 'GeneLensMaster_pair' }, strand(gene, m, 'mother'), strand(gene, f, 'father'),
                     [...m].map((x, i) => isBadPair(gene, x + f[i]) && h('span', { className: 'GeneLensMaster_same', style: { left: `${PAD + i * LETTER}rem` } }))),
                 result(youngOf(gene, m, f)))))));
 
