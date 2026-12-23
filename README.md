@@ -39,7 +39,7 @@ To make room, the Birth Certificate becomes one row with the animal's source and
 
 ## How AI is used here
 
-AI agents wrote most of the code and the documentation. Ben Doerr merged the pull requests that built it: #1 to #4, #6, #7, #10 and #11. Other AI agents reviewed each of those that changed code. The tests can check the scores against PZ2QoL's own code.
+AI agents wrote most of the code and the documentation. Ben Doerr merged the pull requests that built it: #1 to #4, #6, #7, #10, #11 and #13. Other AI agents reviewed each of those that changed code. The tests can check the scores against PZ2QoL's own code.
 
 ## Install
 
