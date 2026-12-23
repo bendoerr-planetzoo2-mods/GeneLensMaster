@@ -28,6 +28,8 @@ local table  = global.table
 
 local Database = module(...)
 
+local bSortFailed = false    -- logged once
+
 -- only BEAST's names: the game calls every hook it finds here
 local BEASTEntry = {
 	AddBEASTMod = function(fnAdd)
@@ -55,9 +57,15 @@ local BEASTEntry = {
 			end
 			local bOk, e = pcall(global.require("GeneLens.CompareMates").Sort, popup, bFathers, bDescending)
 			if not bOk then
-				-- by name instead: the game's sort has no order for this column. BEAST logs the error
+				-- by name instead: the game's sort has no order for this column. Not thrown: BEAST switches a hook that
+				-- keeps throwing off, and this column would reach the game's sort
 				callNext(popup, bFathers, 0, bDescending)
-				global.error(e, 0)
+				if not bSortFailed then
+					bSortFailed = true
+					pcall(function()
+						global.require("BEAST.Log").Append("error", "GeneLensMaster", "Compare Mates sorts by name instead of average: " .. global.tostring(e))
+					end)
+				end
 			end
 		end })
 	end,

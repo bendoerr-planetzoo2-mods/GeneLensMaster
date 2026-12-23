@@ -216,7 +216,17 @@ tStore = {}
 tSort.around(callNext, popup, true, "5", true)
 eq(order(popup, "fathers"), "b2 b3 b1", "the average's: this mod's")
 eq(table.concat(tNext, " "), "true/true/4/true", "and not the game's")
+local tLog = {}
+package.preload["BEAST.Log"] = function()
+	return { Append = function(sLevel, sSource, sText)
+		tLog[#tLog + 1] = sLevel .. "/" .. sSource .. "/" .. sText
+	end }
+end
 popup.tData = {}
-eq(pcall(tSort.around, callNext, popup, true, "5", false), false, "an error reaches BEAST's log")
-eq(tNext[2], "true/true/0/false", "after the list is sorted by name")
+for i = 1, 4 do
+	eq(pcall(tSort.around, callNext, popup, true, "5", false), true, "an error isn't thrown, or BEAST would switch the hook off")
+	eq(tNext[i + 1], "true/true/0/false", "the list is sorted by name instead, every time")
+end
+eq(#tLog, 1, "BEAST's log says so once")
+eq(tLog[1]:find("^error/GeneLensMaster/Compare Mates sorts by name instead of average: .+") ~= nil, true, "with the reason: " .. tLog[1])
 print("test_comparemates: " .. nChecks .. " checks passed")

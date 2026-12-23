@@ -178,6 +178,7 @@ test('a parent\'s average is the row above Longevity: the badges\' score, in the
         const [row, next] = d.children[1].children[0].children;
         assert.equal(next.attributes.icon, ICON.longevity);
         const a = row.attributes;
+        assert.equal(a.rootClassName, 'GeneLensMaster_average', 'its place in the banner');
         return [a.label, a.icon, a.value, a.valueLabel, a.positiveThreshold, a.negativeThreshold, a.focusable];
     };
     assert.deepEqual(average(of('mothers')), ['<Average Genetics>', 'img/icons/IconGenetics.svg', 0.73, '[PERCENTAGE:Value=(73)]', 2 / 3, 1 / 3, false]);
@@ -232,6 +233,8 @@ test('a mate: the game\'s row, its average in its color, and an outline for the 
     assert.deepEqual(mate({ genelensRank: 1 }), ['first', '[PERCENTAGE:Value=(73)]', 'positive', false]);
     assert.deepEqual(mate({ genelensRank: 2, longevity: 0.5 }), ['second', '[PERCENTAGE:Value=(60)]', 'warning', false]);
     assert.deepEqual(mate({ genelensRank: 0, longevity: 0, size: 0, fertility: 0.01 }), ['', '[PERCENTAGE:Value=(13)]', 'negative', false], 'the game sends 1% for a fertility of 0');
+    assert.deepEqual(mate({ longevity: 1 / 3, size: 1 / 3, fertility: 1 / 3, immunity: 1 / 3, longevityLowPoint: 0.33, longevityHighPoint: 0.66 }), ['', '[PERCENTAGE:Value=(33)]', 'warning', false], 'on the game\'s low point');
+    assert.deepEqual(mate({ longevity: 0.66, size: 0.66, fertility: 0.66, immunity: 0.66, longevityLowPoint: 0.33, longevityHighPoint: 0.66 }), ['', '[PERCENTAGE:Value=(66)]', 'positive', false], 'on the game\'s high point');
     assert.deepEqual(mate({}, true), ['', '[PERCENTAGE:Value=(92)]', 'positive', true], 'an exhibit animal\'s two genes');
     assert.deepEqual(mate(Object.fromEntries(Object.keys(GRADES).map(k => [k, undefined]))), ['', undefined, undefined, false], 'before the values come');
 });
