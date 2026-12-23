@@ -226,13 +226,14 @@
 /* left of the row's four genes, or of an exhibit animal's two */
 .ParentListItem_gene.GeneLensMaster_mateAverage { position: absolute; top: 0rem; bottom: 0rem; right: 16.75rem; color: var(--brown); pointer-events: none; }
 .ParentListItem_gene.GeneLensMaster_mateAverage.exhibit { right: 9.0555555556rem; }
-/* the best mates: an outline over the row's own edge */
+/* the best mates: an outline just inside the row's own edge (0.1111111111rem), which the game turns pink under the pointer or
+   the gamepad's focus */
 .GeneLensMaster_best {
   position: absolute;
-  top: 0rem;
-  bottom: 0rem;
-  left: 0rem;
-  right: 0rem;
+  top: 0.1111111111rem;
+  bottom: 0.1111111111rem;
+  left: 0.1111111111rem;
+  right: 0.1111111111rem;
   border-width: 0.1666666667rem;
   border-style: solid;
   border-radius: 5.5rem;
