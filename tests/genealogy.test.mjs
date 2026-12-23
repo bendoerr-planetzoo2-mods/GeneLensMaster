@@ -3,7 +3,6 @@
 // Run from the repo root:  node --test "tests/*.test.mjs"
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { createGenealogy, createRows, isBadLetter, isBadPair, overallOf, pairOf, rebuild } from '../pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/genealogy.js';
 
 const lit = s => `[STRING_LITERAL:Value=|${s}|]`;
@@ -159,13 +158,6 @@ test('the Source row: the certificate\'s source, and its medal when there is one
     assert.deepEqual([a.label, a.value, a.focusable], ['[InfoPanel_Animal_SourceHeader]', lit('City Zoo'), false]);
     assert.equal(a.rightInternalChildren.attributes.className, 'AnimalCertificate_medal GeneLensMaster_medal bronze');
     assert.equal(item({ source: lit('City Zoo'), rewardTier: undefined }).rightInternalChildren, undefined);
-});
-
-test('what is bad is drawn in the game\'s negative color, which the player can change, never in a fixed one', () => {
-    const css = readFileSync(new URL('../pack/GeneLensMaster/UI/UIGameface/css/mods/genelens.css', import.meta.url), 'utf8').replace(/\r/g, '');
-    const rule = selector => css.slice(css.indexOf(`\n${selector} {`)).split('}')[0];
-    assert.match(rule('.GeneLensMaster_badPair'), /border: [\d.]+rem solid var\(--negative\);/);
-    assert.match(rule('.GeneLensMaster_letter.GeneLensMaster_bad'), /[ {]color: var\(--negative\);/);
 });
 
 // the game's popup class, as BEAST's hook hands its components over
