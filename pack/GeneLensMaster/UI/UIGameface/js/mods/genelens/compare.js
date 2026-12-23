@@ -63,7 +63,8 @@ export function createCompareParts(game) {
 
         render(props, state) {
             const strands = strandsOf(state[`${props.who}_${props.gene}`]);
-            return h('div', { className: 'GeneLensMaster_strands' }, strands ? strands.map((s, i) => strand(props.gene, s, '', strands[1 - i])) : null);
+            if (!strands) return h('div', null);
+            return h('div', { className: 'GeneLensMaster_strands' }, strands.map((s, i) => strand(props.gene, s, '', strands[1 - i])));
         }
     });
 

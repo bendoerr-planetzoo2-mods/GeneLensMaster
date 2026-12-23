@@ -25,6 +25,7 @@ local tGenes = {
 	["7/0"] = { tLongevity = gene("BCBBAABABDAB"), tSize = gene("BBABBBABBABB"), tFertility = gene("DAADBDBCBDAA"), tImmunity = gene("ADCACDDDABCC") },
 	["guid-1/2"] = { tLongevity = gene("AAAAAABBBBBB"), tFertility = gene("CCCCCCDDDDDD") },    -- an exhibit animal's two
 	["8/0"] = { tLongevity = gene("????????????"), tSize = gene("ABAB"), tFertility = "no", tImmunity = gene("ADCACDDDABCC") },
+	["9/0"] = { tLongevity = gene("ABCDABCDABCE") },
 }
 package.preload["Helpers.CompareMatesUIUtils"] = function()
 	return { GetGenes = function(nID, nIDType, animalsAPI, exhibitsAPI)
@@ -74,6 +75,9 @@ eq(at("mother_size"), "", "too few letters")
 eq(at("mother_fertility"), "", "not a list")
 eq(at("mother_immunity"), "ADCACDDDABCC", "the rest stays")
 eq(at("father_immunity"), "", "an error of the game's: no letters, no error")
+
+send({ nID = 9, nIDType = 0 }, nil)
+eq(at("mother_longevity"), "", "a letter past D")
 
 send(nil, nil)
 eq(at("mother_longevity"), "", "a popup without parents")

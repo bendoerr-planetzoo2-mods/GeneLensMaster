@@ -63,7 +63,7 @@ test('a parent\'s row: its two strands; red are C and D for Longevity and Vitali
     row.change({ [at('mother', 'longevity')]: 'AAAAAABBBBBB' });
     assert.deepEqual(strands(), ['AAAAAA', 'BBBBBB'], 'another mother');
     row.change({ [at('mother', 'longevity')]: '' });
-    assert.deepEqual(strands(), [], 'unknown genes: nothing');
+    assert.deepEqual(row.draw(), h('div', null), 'unknown genes: nothing, not even the strands\' margin');
     const of = (who, gene) => all(mount(parts.Strands, { context: ['compareMates', 'genelens'], who, gene }, store()).draw(), has('GeneLensMaster_strand')).map(drawn);
     assert.deepEqual(of('father', 'fertility'), ['BDD(A)(B)B', 'DBC(A)(B)D'], 'the same letter at the same place of both strands');
     assert.deepEqual(of('mother', 'fertility'), ['DAA(D)BD', 'BCB(D)AA']);
@@ -84,7 +84,9 @@ test('a gene without the letters of both parents keeps the game\'s row, the othe
     const v = young.draw();
     assert.deepEqual(v.children.map(c => (c.nodeName === GenePotential ? 'game' : 'mod')), ['mod', 'mod', 'game', 'mod']);
     assert.equal(v.children[2].attributes.min, 0.1);
-    assert.equal(results(youngColumn(['longevity', 'fertility']).draw()).length, 2, 'an exhibit animal\'s two genes');
+    const exhibit = youngColumn(['longevity', 'fertility']);
+    exhibit.change(Object.fromEntries(['size', 'immunity'].flatMap(g => [[at('mother', g), ''], [at('father', g), '']])));
+    assert.deepEqual(results(exhibit.draw()), ['83% pos, 83% pos, 83% pos, 83% pos', '50% warn, 83% pos, 83% pos, 100% pos'], 'an exhibit animal\'s two genes');
 });
 
 test('the matrix shows for the gene pointed at, under all rows, titled with the gene\'s name alone', () => {
@@ -206,4 +208,17 @@ test('the hooks take each column\'s own component, and change it once', () => {
     assert.equal(all(parent.render(), n => n.nodeName === parts.Strands).length, 4);
     assert.equal(all(new Young().render(), n => n.nodeName === parts.Young).length, 1, 'later ones from their first draw');
     assert.deepEqual(reports, []);
+});
+
+test('a column that has changed stays the game\'s from then on, says so once, and leaves the other column alone', () => {
+    const reports = [];
+    const hooks = createCompare({ h, parts, report: (...a) => reports.push(a) });
+    const make = render => class { constructor() { this._offspringContext = []; this.props = of('mothers').props; } render() { return render(); } enqueueForceUpdate() {} };
+    const Changed = make(() => column(genesBox('longevity'))), Young = make(() => column(genesBox('longevity')));
+    const changed = new Changed(), young = new Young();
+    hooks.parent({}, changed);
+    hooks.young({}, young);
+    for (let i = 0; i < 3; i++) assert.deepEqual(changed.render(), column(genesBox('longevity')));
+    assert.deepEqual(reports, [['error', 'a parent on Compare Mates stays the game\'s own: it has changed']]);
+    assert.equal(all(young.render(), n => n.nodeName === parts.Young).length, 1);
 });
