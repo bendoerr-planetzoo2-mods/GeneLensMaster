@@ -1,6 +1,7 @@
 /* Gene Lens Master's score badge. The look is PZ2QoL's score badge (fork commit 4b1a3b4; credited in
    ACKNOWLEDGMENTS.md). BEAST's row helper places the badge on the row, inside its .BEAST_rowBadges box,
-   so the badge itself isn't positioned. Gameface needs display set on every element. */
+   so the badge itself isn't positioned. Gameface needs display set on every element.
+   Gameface drops a declaration with a variable inside a shorthand (border, border-color), so each side has its own. */
 
 :root {
   --genelens-ink: #725B4A;
@@ -27,7 +28,18 @@
   padding: 0 0.45rem 0 0.15rem;
   border-radius: 0.65rem;
   background-color: var(--genelens-card);
-  border: 0.08rem solid var(--genelens-line);
+  border-top-width: 0.08rem;
+  border-top-style: solid;
+  border-top-color: var(--genelens-line);
+  border-right-width: 0.08rem;
+  border-right-style: solid;
+  border-right-color: var(--genelens-line);
+  border-bottom-width: 0.08rem;
+  border-bottom-style: solid;
+  border-bottom-color: var(--genelens-line);
+  border-left-width: 0.08rem;
+  border-left-style: solid;
+  border-left-color: var(--genelens-line);
   box-shadow: 0 0.1rem 0.35rem rgba(60, 45, 30, 0.22);
   color: var(--genelens-ink);
   font-size: 0.74rem;
@@ -89,7 +101,18 @@
   padding: 0.3rem 0.6rem;
   border-radius: 0.65rem;
   background-color: var(--genelens-card);
-  border: 0.08rem solid var(--genelens-line);
+  border-top-width: 0.08rem;
+  border-top-style: solid;
+  border-top-color: var(--genelens-line);
+  border-right-width: 0.08rem;
+  border-right-style: solid;
+  border-right-color: var(--genelens-line);
+  border-bottom-width: 0.08rem;
+  border-bottom-style: solid;
+  border-bottom-color: var(--genelens-line);
+  border-left-width: 0.08rem;
+  border-left-style: solid;
+  border-left-color: var(--genelens-line);
   box-shadow: 0 0.1rem 0.35rem rgba(60, 45, 30, 0.22);
   color: var(--genelens-ink);
   font-size: 0.85rem;
@@ -107,14 +130,24 @@
   right: 0rem;
   top: 0rem;
   bottom: 0rem;
-  border: 0.1666666667rem solid var(--negative);
+  border-top-width: 0.1666666667rem;
+  border-top-style: solid;
+  border-top-color: var(--negative);
+  border-right-width: 0.1666666667rem;
+  border-right-style: solid;
+  border-right-color: var(--negative);
+  border-bottom-width: 0.1666666667rem;
+  border-bottom-style: solid;
+  border-bottom-color: var(--negative);
+  border-left-width: 0.1666666667rem;
+  border-left-style: solid;
+  border-left-color: var(--negative);
   border-radius: 0.3333333333rem;
   pointer-events: none;
 }
 .GeneLensMaster_letters { display: flex; flex-direction: row; align-items: center; }
 .GeneLensMaster_letter { display: flex; }
 .GeneLensMaster_letter.GeneLensMaster_bad { color: var(--negative); }
-/* what is left of the certificate: the medal low enough for a row, and the row's room to the zoo's name */
+/* what is left of the certificate: the medal low enough for a row, and all of the row's room for the zoo's name */
 .AnimalCertificate_medal.GeneLensMaster_medal { width: 1.7777777778rem; height: 1.7777777778rem; margin-left: 0.5555555556rem; }
-.GeneLensMaster_source .ListItem_labelContainer { flex: 0 0 auto; }
-.GeneLensMaster_source .ListItem_value { flex: 1 1 0; justify-content: flex-end; max-width: none; }
+.GeneLensMaster_source .ListItem_value { max-width: 17.7777777778rem; }
