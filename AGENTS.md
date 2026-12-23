@@ -61,6 +61,6 @@ Read this first. Updated: 2026-12-15.
 | Path | What |
 |---|---|
 | `pack/GeneLensMaster/Main/database.genelensmasterluadatabase.lua` | Registers with BEAST (`AddBEASTMod`) |
-| `pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/` | `scores.js` (pure), `badge.js` (the row's animal and the element), `lens.js` (0.2: the best value and the dim, pure), `control.js` (the dim chip), `wire.js` (the wiring, BEAST's modules passed in), `badges.js` (the page entry: imports BEAST's modules) |
-| `pack/GeneLensMaster/UI/UIGameface/css/mods/genelens.css` | The badge's look |
+| `pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/` | `scores.js` (pure), `badge.js` (the row's animal and the element), `lens.js` (0.2: the best value and the dim, pure), `control.js` (the dim chip), `wire.js` (the wiring, BEAST's modules passed in), `badges.js` (the hub page's entry: imports BEAST's modules); `genealogy.js` (the zoo's Genealogy screen, the game's parts passed in), `park.js` (the zoo page's entry: imports the game's and BEAST's modules) |
+| `pack/GeneLensMaster/UI/UIGameface/css/mods/genelens.css` | The look of the badge and of the Genealogy screen's new rows |
 | `tests/` | Node tests |

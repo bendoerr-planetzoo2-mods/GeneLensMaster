@@ -2,7 +2,10 @@
 --  Database.GeneLensMasterLuaDatabase: Gene Lens Master 0.2.0.
 --  Shows animal genetics where the game hides them: a score badge on
 --  every Trading and Storage row, through BEAST's row helper; on Trading,
---  the list's best value starred and a dim below a chosen score (0.2).
+--  the list's best value starred and a dim below a chosen score (0.2);
+--  in a zoo, the game's Genealogy screen with an Overall row, every
+--  gene's letters and the bad ones marked, through BEAST's component
+--  hook (BEAST#71).
 --  Needs BEAST 0.1 with its data layer (BEAST#33) and store
 --  (BEAST#24).
 --
@@ -34,6 +37,7 @@ local BEASTEntry = {
 			store = { budget = 100, version = 1 },
 			overlay = "GeneLensMaster/UI/GeneLensMasterUI",
 			hub = { css = { "css/mods/genelens.css" }, scripts = { "js/mods/genelens/badges.js" } },
+			park = { css = { "css/mods/genelens.css" }, scripts = { "js/mods/genelens/park.js" } },
 		})
 	end,
 }
