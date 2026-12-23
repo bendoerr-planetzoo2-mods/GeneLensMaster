@@ -4,18 +4,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { addStrands, createCompare, createCompareParts, replaceYoung, statusOf, strandsOf, youngOf } from '../pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/compare.js';
+import { addAverages, addStrands, createCompare, createCompareParts, replaceYoung, statusOf, strandsOf, youngOf } from '../pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/compare.js';
 
 const h = (nodeName, attributes, ...children) => ({ nodeName, attributes: attributes || undefined, children: children.flat(3).filter(c => c != null && c !== false) });
 class Component {
     constructor() { this.state = {}; }
     setState(s) { this.state = { ...this.state, ...s }; }
 }
-const [ListItem, StatItem, GenderIndicator, TooltipContainer, NeedsBarListItem, GenePotential] = Array.from({ length: 6 }, () => () => null);
+const [ListItem, StatItem, GenderIndicator, TooltipContainer, NeedsBarListItem, GenePotential, IconBadge, ScrollPane, Headers, ParentListItem] = Array.from({ length: 10 }, () => () => null);
 const COLORS = { Negative: 'neg', Warning: 'warn', Positive: 'pos' };
 const parts = createCompareParts({
-    preact: { h, Component }, DataStoreComponent: { decorate: c => c }, ColourModifier: COLORS, EAnimalGender: { Male: 'male', Female: 'female' }, GenderIndicator, ListItem, StatItem,
-    TooltipContainer, TooltipPosition: { Bottom: 'bottom' }, percentage_prop_floor: v => `${Math.floor(v * 100)}%`,
+    preact: { h, Component }, DataStoreComponent: { decorate: c => c }, ColourModifier: COLORS, EAnimalGender: { Male: 'male', Female: 'female' }, GenderIndicator, IconBadge, ListItem, NeedsBarListItem, StatItem,
+    TooltipContainer, TooltipPosition: { Bottom: 'bottom' }, percentage_prop_floor: v => `${Math.floor(v * 100)}%`, stringLiteral: s => `<${s}>`, translate: s => s,
     bindDSPropsToState: (component, context, helper, fields) => { for (const f of fields) helper.addPropertyListener(context, f, v => component.setState({ [f]: v })); },
 });
 function mount(Type, props, store) {
@@ -155,7 +155,8 @@ const details = (genes = ['longevity', 'size', 'fertility', 'immunity']) => h('d
     h('div', { className: 'SelectedParentDetails_genes' }, genes.map(g => h(NeedsBarListItem, { icon: ICON[g], value: 0.5 })), h(ListItem, { icon: 'img/icons/Icon_ColourVariant.svg' }))));
 const column = (...inside) => h('div', { className: 'OffspringDisplay_root' }, h('header', null), h('div', { className: 'OffspringDisplay_content' }, ...inside));
 const genesBox = (...genes) => h('div', { className: 'OffspringDisplay_genes' }, genes.map(gameRow));
-const of = list => ({ props: { context: ['compareMates', list, 'animal_7_0'] } });
+const GRADES = { longevity: 1, size: 7 / 12, fertility: 5 / 6, immunity: 0.5, longevityLowPoint: 1 / 3, longevityHighPoint: 2 / 3 };
+const of = (list, isExhibit) => ({ props: { context: ['compareMates', list, 'animal_7_0'], isExhibit }, state: GRADES });
 
 test('a parent\'s details: its strands on each gene row, for the right parent, and not on the coat\'s', () => {
     for (const [list, who] of [['mothers', 'mother'], ['fathers', 'father']]) {
@@ -163,11 +164,79 @@ test('a parent\'s details: its strands on each gene row, for the right parent, a
         assert.equal(addStrands(d, of(list), h, parts), true);
         const rows = all(d, n => n.nodeName === NeedsBarListItem || n.nodeName === ListItem);
         assert.deepEqual(rows.map(r => r.children.map(c => `${c.nodeName === parts.Strands} ${c.attributes.who} ${c.attributes.gene}`)),
-            [[`true ${who} longevity`], [`true ${who} size`], [`true ${who} fertility`], [`true ${who} immunity`], []]);
+            [[], [`true ${who} longevity`], [`true ${who} size`], [`true ${who} fertility`], [`true ${who} immunity`], []]);
     }
     const two = details(['longevity', 'fertility']);
     assert.equal(addStrands(two, of('mothers'), h, parts), true);
     assert.equal(all(two, n => n.nodeName === parts.Strands).length, 2, 'an exhibit animal\'s two');
+});
+
+test('a parent\'s average is the row above Longevity: the badges\' score, in the limits of the game\'s rows', () => {
+    const average = (component, genes) => {
+        const d = details(genes);
+        assert.equal(addStrands(d, component, h, parts), true);
+        const [row, next] = d.children[1].children[0].children;
+        assert.equal(next.attributes.icon, ICON.longevity);
+        const a = row.attributes;
+        assert.equal(a.rootClassName, 'GeneLensMaster_average', 'its place in the banner');
+        return [a.label, a.icon, a.value, a.valueLabel, a.positiveThreshold, a.negativeThreshold, a.focusable];
+    };
+    assert.deepEqual(average(of('mothers')), ['<Average Genetics>', 'img/icons/IconGenetics.svg', 0.73, '[PERCENTAGE:Value=(73)]', 2 / 3, 1 / 3, false]);
+    assert.deepEqual(average(of('fathers', true), ['longevity', 'fertility']).slice(2, 4), [0.92, '[PERCENTAGE:Value=(92)]'], 'an exhibit animal\'s two genes, whatever the game sends for the others');
+    assert.deepEqual(average({ ...of('mothers'), state: {} }).slice(2, 4), [undefined, undefined], 'before the values come');
+});
+
+// the list to choose a parent from, as the game's render draws it
+const HEADINGS = [['0', '[AnimalList_Name]'], ['1'], ['3'], ['2'], ['4']].map(([headerId, label]) => ({ rootClassName: 'ParentDisplay_tab', label, headerId }));
+const mates = (n = 3, tabData = HEADINGS) => h('div', { className: 'ParentDisplay_root mother' }, h('div', { className: 'ParentDisplay_content' }, h('div', { className: 'ParentDisplay_selectionList' },
+    h(Headers, { tabData }), h(ScrollPane, null, Array.from({ length: n }, (_, i) => h(ParentListItem, { context: ['compareMates', 'mothers', `animal_${i}_0`] }))))));
+const choosing = (more, isExhibit) => ({ props: { isExhibit }, state: { items: [1, 2, 3], choosingParent: false, selectedParentContext: undefined, sortAscending: true, sortedColumn: '0', ...more } });
+
+test('the list: the average\'s heading after the name\'s, sorted by its own column, and every row in a Mate', () => {
+    const d = mates(), before = all(d, n => n.nodeName === ParentListItem);
+    assert.equal(addAverages(d, choosing({}, true), h, parts), true);
+    const [headers, pane] = d.children[0].children[0].children;
+    const [name, average, ...genes] = headers.attributes.tabData;
+    assert.deepEqual(name, { ...HEADINGS[0], rootClassName: 'ParentDisplay_tab GeneLensMaster_nameTab' });
+    assert.deepEqual([average.icon, average.headerId, average.toggled, average.isUp, average.focusable], ['img/icons/IconGenetics.svg', '5', false, false, true]);
+    assert.deepEqual(genes, HEADINGS.slice(1));
+    assert.deepEqual(pane.children.map(m => [m.nodeName === parts.Mate, m.attributes.context.join('/'), m.attributes.isExhibit]), [0, 1, 2].map(i => [true, `compareMates/mothers/animal_${i}_0`, true]));
+    assert.ok(pane.children.every((m, i) => m.attributes.row === before[i]));
+    const heading = state => { const e = mates(); addAverages(e, choosing(state), h, parts); const a = e.children[0].children[0].children[0].attributes.tabData[1]; return [a.toggled, a.isUp]; };
+    assert.deepEqual(heading({ sortedColumn: '5' }), [true, true]);
+    assert.deepEqual(heading({ sortedColumn: '5', sortAscending: false }), [true, false]);
+});
+
+test('the list: nothing to do for a chosen parent or no animals; a list that has changed stays the game\'s', () => {
+    const none = () => h('div', { className: 'ParentDisplay_root mother' });
+    assert.equal(addAverages(none(), choosing({ selectedParentContext: ['a'] }), h, parts), true, 'a chosen parent');
+    assert.equal(addAverages(none(), choosing({ items: [] }), h, parts), true, 'no animals');
+    assert.equal(addAverages(none(), choosing({ selectedParentContext: ['a'], choosingParent: true }), h, parts), false, 'a list, but not where it was');
+    const odd = mates();
+    odd.children[0].children[0].children[1].children.push(h('div', null));
+    for (const d of [mates(3, []), mates(0), odd]) {
+        const before = JSON.stringify(d);
+        assert.equal(addAverages(d, choosing({}), h, parts), false);
+        assert.equal(JSON.stringify(d), before);
+    }
+});
+
+test('a mate: the game\'s row, its average in its color, and an outline for the best and the second best', () => {
+    const row = h(ParentListItem, null), context = ['compareMates', 'mothers', 'animal_7_0'];
+    const grades = more => Object.fromEntries(Object.entries({ ...GRADES, ...more }).map(([k, v]) => [[...context, k].join('/'), v]));
+    const mate = (more, isExhibit) => {
+        const v = mount(parts.Mate, { context, isExhibit, row }, grades(more)).draw();
+        assert.ok(v.children[0] === row);
+        const average = all(v, has('GeneLensMaster_mateAverage'))[0];
+        return [all(v, has('GeneLensMaster_best')).map(b => b.attributes.className.split(' ')[1]).join(), average && average.children[1].children[0], average && average.children[0].attributes.modifiers.split(' ').pop(), !!average && has('exhibit')(average)];
+    };
+    assert.deepEqual(mate({ genelensRank: 1 }), ['first', '[PERCENTAGE:Value=(73)]', 'positive', false]);
+    assert.deepEqual(mate({ genelensRank: 2, longevity: 0.5 }), ['second', '[PERCENTAGE:Value=(60)]', 'warning', false]);
+    assert.deepEqual(mate({ genelensRank: 0, longevity: 0, size: 0, fertility: 0.01 }), ['', '[PERCENTAGE:Value=(13)]', 'negative', false], 'the game sends 1% for a fertility of 0');
+    assert.deepEqual(mate({ longevity: 1 / 3, size: 1 / 3, fertility: 1 / 3, immunity: 1 / 3, longevityLowPoint: 0.33, longevityHighPoint: 0.66 }), ['', '[PERCENTAGE:Value=(33)]', 'warning', false], 'on the game\'s low point');
+    assert.deepEqual(mate({ longevity: 0.66, size: 0.66, fertility: 0.66, immunity: 0.66, longevityLowPoint: 0.33, longevityHighPoint: 0.66 }), ['', '[PERCENTAGE:Value=(66)]', 'positive', false], 'on the game\'s high point');
+    assert.deepEqual(mate({}, true), ['', '[PERCENTAGE:Value=(92)]', 'positive', true], 'an exhibit animal\'s two genes');
+    assert.deepEqual(mate(Object.fromEntries(Object.keys(GRADES).map(k => [k, undefined]))), ['', undefined, undefined, false], 'before the values come');
 });
 
 test('the young\'s column: the gene rows are this mod\'s, the rest stays; before both parents are chosen, nothing', () => {
@@ -198,13 +267,16 @@ test('columns this wasn\'t written for stay the game\'s', () => {
 test('the hooks take each column\'s own component, and change it once', () => {
     const reports = [];
     const hooks = createCompare({ h, parts, report: (...a) => reports.push(a) });
-    const make = (fields, render) => class { constructor() { Object.assign(this, fields); this.redraws = 0; this.props = of('mothers').props; } render() { return render(); } enqueueForceUpdate() { this.redraws += 1; } };
+    const make = (fields, render) => class { constructor() { Object.assign(this, { props: of('mothers').props, state: GRADES }, fields); this.redraws = 0; } render() { return render(); } enqueueForceUpdate() { this.redraws += 1; } };
     const Parent = make({ _dsCollection: {}, _offspringContext: [] }, details), Young = make({ _offspringContext: [] }, () => column(genesBox('longevity')));
+    const List = make({ _collection: null, getTabData: () => HEADINGS, ...choosing({}) }, () => mates());
     const Wrapper = make({}, () => h('div', null));
-    const parent = new Parent(), young = new Young(), wrapper = new Wrapper();
+    const parent = new Parent(), young = new Young(), list = new List(), wrapper = new Wrapper();
+    for (const c of [wrapper, list, list]) hooks.list({}, c);
     for (const c of [wrapper, parent, parent]) hooks.parent({}, c);
     for (const c of [wrapper, young, young]) hooks.young({}, c);
-    assert.deepEqual([wrapper.redraws, parent.redraws, young.redraws], [0, 1, 1]);
+    assert.deepEqual([wrapper.redraws, list.redraws, parent.redraws, young.redraws], [0, 1, 1, 1]);
+    assert.equal(all(list.render(), n => n.nodeName === parts.Mate).length, 3);
     assert.equal(all(parent.render(), n => n.nodeName === parts.Strands).length, 4);
     assert.equal(all(new Young().render(), n => n.nodeName === parts.Young).length, 1, 'later ones from their first draw');
     assert.deepEqual(reports, []);

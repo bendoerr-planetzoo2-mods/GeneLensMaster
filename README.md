@@ -17,6 +17,8 @@ The scores are worked out the same way as in PZ2QoL, so the numbers match its ba
 
 On **Compare Mates**, in your zoo and in Trading & Storage, it adds:
 
+- **Average genetics:** a column in the list you choose a mate from, which you can sort by, and a row above Longevity on each chosen parent.
+- **The best mates, outlined:** the best for the parent you've chosen in the game's positive color, the second best in its warning color. Ties share a color. If a mate can give young with 100% in every gene, the highest chance of that wins, so 1 in 4 beats 1 in 16. Otherwise it's the highest average the young can expect. It goes by genes alone: infertile animals are left out, relatives aren't.
 - **Each parent's two strands** for every gene. A young gets one of them whole.
 - **The four young a gene can have**, instead of the game's range. Each is as likely as the others.
 - **The matrix behind them:** point at a gene in the middle to see the father's strands across, the mother's down, and the young where they meet.
@@ -86,7 +88,7 @@ Gene Lens Master is a BEAST mod: a Lua entry that registers it, and JavaScript a
 | Path | What it is |
 |---|---|
 | `pack/GeneLensMaster/Main/database.genelensmasterluadatabase.lua` | Registers the mod with BEAST |
-| `pack/GeneLensMaster/Main/genelens.comparemates.lua` | Sends the Compare Mates screen the letters of both parents |
+| `pack/GeneLensMaster/Main/genelens.comparemates.lua` | Sends the Compare Mates screen the letters of both parents and the best mates, and sorts its lists by average |
 | `pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/` | The scores, the badge, the star and the dim, the Genealogy and Compare Mates screens, and the wiring to BEAST |
 | `pack/GeneLensMaster/UI/UIGameface/css/mods/genelens.css` | The look of the badge and of what the Genealogy and Compare Mates screens gain |
 | `tests/` | Node tests, and Lua tests in `tests/lua/` |

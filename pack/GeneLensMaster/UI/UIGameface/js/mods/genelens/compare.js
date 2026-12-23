@@ -1,15 +1,19 @@
-// Gene Lens Master on the game's Compare Mates screen (a zoo's and Trading & Storage's): each parent's two strands on its
-// gene rows, the four possible young of each gene in place of the game's range, and under the rows, while the pointer is on
-// a gene, the matrix they come from. No game imports: popups.js passes the game's parts in, so Node tests it.
+// Gene Lens Master on the game's Compare Mates screen (a zoo's and Trading & Storage's). While a parent is chosen: a column
+// with each animal's average, which the list can be sorted by, and the best mates for the other parent outlined. On a
+// chosen parent: its average above its genes, and its two strands on their rows. Between them: the four possible young of
+// each gene in place of the game's range, and under the rows, while the pointer is on a gene, the matrix they come from.
+// No game imports: popups.js passes the game's parts in, so Node tests it.
 //
 // A young gets one whole strand of each parent, gene by gene, so a gene has four young, all as likely (mutation, about 1%
 // a letter, left out). The game sends this screen only grades; genelens.comparemates.lua puts the letters beside them, at
-// compareMates/genelens/<mother|father>_<gene>. Without the letters of both parents a row stays the game's.
-import { isBadLetter, isBadPair } from './genealogy.js';
+// compareMates/genelens/<mother|father>_<gene>. Without the letters of both parents a row stays the game's. The same Lua
+// ranks the mates (genelensRank beside the game's data of each: 1, 2 or 0) and sorts them by their average.
+import { isBadLetter, isBadPair, overallOf } from './genealogy.js';
 import { attributesOf, childrenOf, find, redraw } from './redraw.js';
 
 export const PARENT_ROOT = 'SelectedParentDetails_root';
 export const YOUNG_ROOT = 'OffspringDisplay_root';
+export const LIST_ROOT = 'ParentDisplay_root';
 const LETTERS = ['compareMates', 'genelens'];
 const PARENT_GENES = 'SelectedParentDetails_genes';
 const YOUNG_GENES = 'OffspringDisplay_genes';
@@ -20,6 +24,9 @@ const GENES = {
     'img/icons/IconFertility.svg': { gene: 'fertility', label: '[AnimalExchange_StatFertility]' },
     'img/icons/IconImmunity.svg': { gene: 'immunity', label: '[AnimalExchange_StatImmunity]' },
 };
+const AVERAGE_ICON = 'img/icons/IconGenetics.svg';
+const AVERAGE_COLUMN = '5';     // the game's columns are 0 to 4; genelens.comparemates.lua sorts by this one
+const BEST = { 1: 'first', 2: 'second' };
 const LETTER = 1.1666666667;    // a letter's width in rem, as .GeneLensMaster_strand's in genelens.css
 const PAD = 0.3333333333;       // and the strand's padding
 
@@ -41,10 +48,45 @@ export function statusOf(value, colors) {
 }
 
 // the parts, as components. game: { preact, DataStoreComponent, bindDSPropsToState, ColourModifier, EAnimalGender,
-// GenderIndicator, ListItem, StatItem, TooltipContainer, TooltipPosition, percentage_prop_floor }, all the game's own
+// GenderIndicator, IconBadge, ListItem, NeedsBarListItem, StatItem, TooltipContainer, TooltipPosition,
+// percentage_prop_floor, stringLiteral, translate }, all the game's own
 export function createCompareParts(game) {
-    const { preact, DataStoreComponent, bindDSPropsToState, ColourModifier, EAnimalGender, GenderIndicator, ListItem, StatItem, TooltipContainer, TooltipPosition, percentage_prop_floor } = game;
+    const { preact, DataStoreComponent, bindDSPropsToState, ColourModifier, EAnimalGender, GenderIndicator, IconBadge, ListItem, NeedsBarListItem, StatItem, TooltipContainer, TooltipPosition,
+        percentage_prop_floor, stringLiteral, translate } = game;
     const h = preact.h;
+    const percent = score => `[PERCENTAGE:Value=(${score})]`;
+
+    // a chosen parent's average, as the game's gene rows; values: what its details have
+    const averageRow = (values, isExhibit) => {
+        const score = overallOf(values, isExhibit);
+        return h(NeedsBarListItem, {
+            rootClassName: 'GeneLensMaster_average', focusable: false, icon: AVERAGE_ICON, label: stringLiteral('Average Genetics'),
+            value: score === null ? undefined : score / 100, valueLabel: score === null ? undefined : percent(score),
+            positiveThreshold: values.longevityHighPoint, negativeThreshold: values.longevityLowPoint,
+        });
+    };
+
+    // an animal in the list to choose from: the game's row, and over it the average, left of the row's genes and as the row
+    // draws those, and the outline of the best mates; props: { context: the animal's, isExhibit, row: the game's }
+    const Mate = DataStoreComponent.decorate(class extends preact.Component {
+        onContextChanged(context, dataHelper) {
+            if (!context) return;
+            bindDSPropsToState(this, context, dataHelper, [...Object.values(GENES).map(({ gene }) => gene), 'longevityLowPoint', 'longevityHighPoint', 'genelensRank']);
+            dataHelper.getAllPropertiesNow();
+        }
+
+        render(props, state) {
+            const score = overallOf(state, props.isExhibit);
+            const best = BEST[state.genelensRank];
+            const color = score / 100 < state.longevityLowPoint ? 'negative' : score / 100 >= state.longevityHighPoint ? 'positive' : 'warning';
+            return h('div', { className: 'GeneLensMaster_mate' },
+                props.row,
+                best && h('div', { className: `GeneLensMaster_best ${best}` }),
+                score !== null && h('div', { className: `ParentListItem_gene GeneLensMaster_mateAverage${props.isExhibit ? ' exhibit' : ''}` },
+                    h(IconBadge, { modifiers: `tiny trafficLightIconBackground ${color}`, src: AVERAGE_ICON }),
+                    h('div', { className: 'ParentListItem_genePercentage' }, translate(percent(score)))));
+        }
+    });
 
     // six letters; other: the animal's other strand, whose same letters make a bad pair of Fertility or Immunity
     const strand = (gene, letters, who, other = '') => h('div', { className: `GeneLensMaster_strand ${who}` }, [...letters].map((x, i) => {
@@ -112,18 +154,41 @@ export function createCompareParts(game) {
         };
     });
 
-    return { Strands, Young };
+    return { Mate, Strands, Young, averageRow };
 }
 
 const geneOf = row => (GENES[attributesOf(row).icon] || {}).gene;
 
-// a parent's details with its strands between each gene's name and bar; false when they aren't what this was written for
-export function addStrands(details, component, h, { Strands }) {
-    const rows = childrenOf(find(details, PARENT_GENES)).filter(geneOf);
+// the list to choose a parent from, with the average's column and heading and the best mates' outlines; false when it isn't
+// what this was written for. A chosen parent's details and an empty list have no list
+export function addAverages(display, component, h, { Mate }) {
+    const list = find(display, 'ParentDisplay_selectionList');
+    const { choosingParent, items, selectedParentContext, sortAscending, sortedColumn } = component.state;
+    if (!list) return !(items && items.length && (choosingParent || !selectedParentContext));
+    const { isExhibit } = component.props;
+    const [headers, pane] = childrenOf(list);
+    const [name, ...genes] = attributesOf(headers).tabData || [];
+    const rows = childrenOf(pane);
+    if (!genes.length || !rows.length || !rows.every(row => Array.isArray(attributesOf(row).context))) return false;
+    const toggled = sortedColumn === AVERAGE_COLUMN;
+    const average = { rootClassName: 'ParentDisplay_tab GeneLensMaster_averageTab', focusable: true, icon: AVERAGE_ICON, toggled, isUp: sortAscending && toggled, headerId: AVERAGE_COLUMN };
+    const mates = rows.map(row => h(Mate, { context: attributesOf(row).context, isExhibit, row }));
+    headers.attributes.tabData = [{ ...name, rootClassName: `${name.rootClassName} GeneLensMaster_nameTab` }, average, ...genes];
+    pane.children = mates;
+    return true;
+}
+
+// a parent's details with its average above the genes, and its strands between each gene's name and bar; false when they
+// aren't what this was written for
+export function addStrands(details, component, h, { Strands, averageRow }) {
+    const box = find(details, PARENT_GENES);
+    const rows = childrenOf(box).filter(geneOf);
     const list = (component.props.context || [])[1];
     if (!rows.length || (list !== 'mothers' && list !== 'fathers')) return false;
     const strands = rows.map(row => h(Strands, { context: LETTERS, who: list === 'mothers' ? 'mother' : 'father', gene: geneOf(row) }));
+    const average = averageRow(component.state, component.props.isExhibit);
     rows.forEach((row, i) => { row.children = [...childrenOf(row), strands[i]]; });
+    box.children = [average, ...childrenOf(box)];
     return true;
 }
 
@@ -139,9 +204,14 @@ export function replaceYoung(column, h, { Young }) {
     return true;
 }
 
-// env: { h, parts (createCompareParts'), report(status, text) }: BEAST's component hooks for the two columns
+// env: { h, parts (createCompareParts'), report(status, text) }: BEAST's component hooks for the lists and the columns
 export function createCompare(env) {
     return {
+        list: redraw({
+            name: 'the list of mates on Compare Mates', report: env.report,
+            sees: component => typeof component.getTabData === 'function' && '_collection' in component,
+            change: (drawn, component) => addAverages(drawn, component, env.h, env.parts),
+        }),
         parent: redraw({
             name: 'a parent on Compare Mates', report: env.report,
             sees: component => !!component._offspringContext,

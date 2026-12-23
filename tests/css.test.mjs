@@ -25,3 +25,17 @@ test('what is bad is drawn in the game\'s negative color, which the player can c
     }
     assert.match(body('.GeneLensMaster_letter.GeneLensMaster_bad'), /(^|\s)color: var\(--negative\);/);
 });
+
+test('the average\'s column takes its room from the name\'s heading, so the genes\' headings stay where the game has them', () => {
+    const width = selector => Number(/(?:^|\s)width: ([\d.]+)rem;/.exec(body(selector))[1]);
+    const column = width('.ParentDisplay_tab.GeneLensMaster_averageTab') + 0.5555555556;    // and the game's space between two
+    assert.ok(Math.abs(width('.ParentDisplay_tab.nameTab.GeneLensMaster_nameTab') + column - 14) < 1e-6);
+    assert.ok(Math.abs(width('.ParentDisplay_tab.nameTab.exhibit.GeneLensMaster_nameTab') + column - 22.0555555556) < 1e-6);
+});
+
+test('the best mates are outlined in the game\'s positive color, the second best in its warning color', () => {
+    assert.match(body('.GeneLensMaster_best'), /border-width: [\d.]+rem;\s*border-style: solid;/);
+    for (const [rank, color] of [['first', 'positive'], ['second', 'warning']]) {
+        for (const side of ['top', 'right', 'bottom', 'left']) assert.match(body(`.GeneLensMaster_best.${rank}`), new RegExp(`border-${side}-color: var\\(--${color}\\);`), `${rank} ${side}`);
+    }
+});

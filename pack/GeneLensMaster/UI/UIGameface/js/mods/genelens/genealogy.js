@@ -17,7 +17,7 @@ export const POPUP_ROOT = 'GenealogyPopup_root';
 const LEFT = 'GenealogyPopup_left';
 const GENES = ['longevity', 'size', 'fertility', 'immunity'];    // "size" is the game's Vitality
 const PLACES = ['gene0', 'gene1', 'gene2', 'gene3', 'gene4', 'gene5'];
-const NO_FERTILITY = 0.01;    // what this screen's Lua sends for a fertility of 0
+const NO_FERTILITY = 0.01;    // what the Lua of these screens sends for a fertility of 0
 
 // the two letters of a place, or null: "??" (an animal without known genes) isn't a pair
 export function pairOf(text) {
@@ -35,12 +35,12 @@ export function isBadLetter(gene, letter) {
     return (gene === 'longevity' || gene === 'size') && (letter === 'C' || letter === 'D');
 }
 
-// the badges' gene score (0..100) of the values this screen has, or null before they come
-export function overallOf(values) {
+// the badges' gene score (0..100) of the values one of these screens has, or null before they come
+export function overallOf(values, isExhibit = false) {
     const genes = {};
     for (const gene of GENES) genes[gene] = values[gene];
     if (typeof genes.fertility === 'number' && genes.fertility <= NO_FERTILITY) genes.fertility = 0;
-    return geneScore({ genes });
+    return geneScore({ genes, isExhibit });
 }
 
 // the rows, as components. game: { preact, DataStoreComponent, bindDSPropsToState, InnerPanel, ListItem,
