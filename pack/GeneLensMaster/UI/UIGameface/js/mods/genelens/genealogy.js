@@ -1,7 +1,7 @@
 // Gene Lens Master on the game's Genealogy screen (the zoo page): an Overall row above Longevity, gene letters for
 // Longevity and Vitality like the game's own for Fertility and Immunity, what is bad marked in the game's negative
 // color, and no line between Fertility and Immunity. The Birth Certificate makes the room: of what it says, only the
-// source and the medal aren't at the top of the screen already, and they stay as one row. No game imports: park.js
+// source and the medal aren't at the top of the screen already, and they stay as one row. No game imports: popups.js
 // passes the game's parts in, so Node tests it.
 //
 // The game's Lua sends the letters of all four genes (genealogy/genetics/<gene>/genes/gene0..gene5, "AB": the letter
@@ -10,11 +10,11 @@
 //   Overall | line | Longevity, Vitality | line | Fertility, Immunity
 // A popup whose left column isn't the one this was written for stays as the game drew it, and so do the popups after it
 // until the zoo is loaded again: a game update has changed the screen.
+import { attributesOf, childrenOf, find, redraw } from './redraw.js';
 import { geneScore } from './scores.js';
 
 export const POPUP_ROOT = 'GenealogyPopup_root';
 const LEFT = 'GenealogyPopup_left';
-const WRAPPED = '__geneLensMaster';
 const GENES = ['longevity', 'size', 'fertility', 'immunity'];    // "size" is the game's Vitality
 const PLACES = ['gene0', 'gene1', 'gene2', 'gene3', 'gene4', 'gene5'];
 const NO_FERTILITY = 0.01;    // what this screen's Lua sends for a fertility of 0
@@ -109,22 +109,10 @@ export function createRows(game) {
     return { Overall, GeneRow, SourceRow };
 }
 
-const childrenOf = v => (v && Array.isArray(v.children) ? v.children : []);
-const attributesOf = v => (v && v.attributes) || {};
 const geneOf = v => {
     const context = attributesOf(v).context;
     return Array.isArray(context) ? context[context.length - 1] : undefined;
 };
-
-// the node with this class, in the game's drawing of the popup
-function find(v, className) {
-    if (attributesOf(v).className === className) return v;
-    for (const k of childrenOf(v)) {
-        const hit = find(k, className);
-        if (hit) return hit;
-    }
-    return null;
-}
 
 // the game's popup with its left column put together again; false when it isn't the one this was written for
 export function rebuild(popup, h, { Overall, GeneRow, SourceRow }) {
@@ -145,33 +133,14 @@ export function rebuild(popup, h, { Overall, GeneRow, SourceRow }) {
     return true;
 }
 
-// env: { h, rows (createRows'), report(status, text) }. after is BEAST's component hook on the popup's root element: the
-// first time it sees the popup, the popup's render is wrapped, on its class, so later popups open with the change
+// env: { h, rows (createRows'), report(status, text) }. after is BEAST's component hook on the popup's root element. Other
+// components share that element (the game's focus wrapper and modal): only the popup has the genes
 export function createGenealogy(env) {
-    let off = false;
-    const stop = why => {
-        off = true;
-        env.report('error', `the Genealogy screen stays the game's own: ${why}`);
-    };
     return {
-        after(el, component) {
-            // other components share that root element (the game's focus wrapper and modal): only the popup has the genes
-            if (off || !component || !component._geneticsContext || component.render[WRAPPED]) return;
-            const type = Object.getPrototypeOf(component);
-            const original = type.render;
-            type.render = function (...args) {
-                const popup = original.apply(this, args);
-                if (off) return popup;
-                try {
-                    if (!rebuild(popup, env.h, env.rows)) stop('its left column has changed');
-                } catch (e) {
-                    stop((e && e.message) || e);
-                }
-                return popup;
-            };
-            type.render[WRAPPED] = true;
-            // not setState({}): the game's preact skips a redraw whose props and state are the same
-            component.enqueueForceUpdate();
-        },
+        after: redraw({
+            name: 'the Genealogy screen', report: env.report,
+            sees: component => !!component._geneticsContext,
+            change: popup => rebuild(popup, env.h, env.rows),
+        }),
     };
 }
