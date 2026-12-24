@@ -90,7 +90,8 @@ export function createRows(game) {
         }
     });
 
-    // what is left of the Birth Certificate: its Source row, with the medal if the animal has one
+    // what is left of the Birth Certificate: its Source row, with the medal if the animal has one. The top of the
+    // screen already shows the rest
     const SourceRow = props => {
         const tier = getRewardColourMod(props.rewardTier);
         return h(InnerPanel, null, h(ListItem, {

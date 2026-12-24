@@ -25,8 +25,8 @@ function toNumber(v) {
 
 // the animal from BEAST's row (row.get, row.getAt), as PZ2QoL's readAnimal reads it
 export function readAnimal(row) {
-    // the game sends 0..1 (proven in PZ2QoL). A value outside it isn't a gene value: unknown, so its bar
-    // shows off and the scores leave it out.
+    // the game sends 0..1. A value outside it is unknown: its bar shows off and the scores leave it out. Don't
+    // rescale it: read as 0..100, a 1% gene would be 100%
     const gene = id => {
         const v = toNumber(row.getAt(['genetics', id], 'value'));
         return v !== undefined && v >= 0 && v <= 1 ? v : undefined;
