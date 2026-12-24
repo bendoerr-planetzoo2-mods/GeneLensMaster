@@ -43,9 +43,9 @@ The list of mates has a column for average genetics. Click its heading to sort.
 
 The best and second-best mates for the chosen parent are outlined. Ties share an outline. Mates that can have offspring with 100% in every gene rank first, by the chance of it. The rest rank by their offspring's expected average. A mate's own average doesn't count: Ade (71%) ranks above Ishaq (85%).
 
-Infertile animals are left out. Relatives aren't. The game's **Inbreeding** warning covers only parent and offspring, and animals that share a parent.
+Animals the game calls infertile are left out. Relatives aren't. The game's **Inbreeding** warning covers only parent and offspring, and animals that share a parent.
 
-Results and ranks ignore mutation. In habitat animals, it spoils about 1 in 5 offspring that would have had 100% in every gene.
+Results and ranks ignore mutation. In habitat animals, it spoils about 1 in 5 offspring that would have had 100% in every gene. Not every mutated letter lowers a gene.
 
 ## Genealogy
 
@@ -73,7 +73,7 @@ Every animal has a badge.
 | Bars | Vitality, Longevity, Fertility, Immunity |
 | B | Breeding score: 40% Fertility, 30% Longevity, 30% Immunity. Exhibit animals: 55% Fertility, 45% Longevity |
 | V | Trading only. Gene score per 1,000 cash or per 100 conservation credits |
-| ★ | Trading only. The highest V on the page, among gene scores of 60 or more |
+| ★ | Trading only. The highest V on the page, among gene scores of 60 or more. The first one on a tie |
 
 Number and bars: green from 80, blue from 60, amber from 40, red below 40. A dash means no gene score; shoals have none.
 
