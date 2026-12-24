@@ -2,18 +2,20 @@
 // Trading list that behaves as BEAST's survey of the game found: a sort removes every row, the adds come about a second
 // later, and a row element knows only its slot. Checks the star follows its animal, nothing is marked before the
 // list is complete, and the dim is a row class kept through a sort.
-// Needs a BEAST checkout: BEAST=<path> (default ../BEAST beside this repo); skipped without one.
+// Needs a BEAST checkout: BEAST=<path> (default ../BEAST beside this repo); skipped without one, unless CI or
+// BEAST_REQUIRED=1 is set: then it fails (tests/helpers/beast.mjs).
 // Run from the repo root:  node --test "tests/*.test.mjs"
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { beast, beastRequired } from './helpers/beast.mjs';
 import { wireGeneLens } from '../pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/wire.js';
 
-const beast = resolve(process.env.BEAST || join(process.cwd(), '..', 'BEAST'));
-const js = join(beast, 'packs', 'BEAST', 'UI', 'UIGameface', 'js', 'beast');
-const have = existsSync(join(js, 'datacore.js')) && existsSync(join(js, 'rowcore.js'));
+const JS = 'packs/BEAST/UI/UIGameface/js/beast';
+const fallback = join(process.cwd(), '..', 'BEAST');
+const BEAST = beast([`${JS}/datacore.js`, `${JS}/rowcore.js`], `no BEAST checkout at ${fallback} (set BEAST)`, fallback);
+const js = join(resolve(BEAST.root), ...JS.split('/'));
 
 class El {
     constructor(className = '') {
@@ -141,9 +143,12 @@ async function world(n) {
     };
 }
 
-test('on BEAST\'s data layer and row helper: the star follows its animal through a sort; the dim is kept', { skip: !have && `no BEAST checkout at ${beast} (set BEAST)` }, async t => {
+test('on BEAST\'s data layer and row helper: the star follows its animal through a sort; the dim is kept', { skip: BEAST.skip }, async t => {
+    assert.ok(BEAST.ok, BEAST.why);
     const w = await world(4);
     if (!w.refresh) {
+        // BEAST's main has had refreshRowBadges since BEAST #42, so in CI its absence is a failure
+        assert.ok(!beastRequired(), 'this BEAST has no refreshRowBadges');
         t.skip('this BEAST has no refreshRowBadges');
         return;
     }
