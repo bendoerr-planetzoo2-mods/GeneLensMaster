@@ -19,6 +19,12 @@ A Planet Zoo 2 mod that shows you animals' genes where the game hides them.
   <a href="docs/player-guide.md#compare-mates"><img src="docs/images/compare-mates.png" width="860" alt="Compare Mates with both parents' gene strands and the four possible results for each gene"></a>
 </p>
 
+<p align="center">
+  <a href="docs/player-guide.md#compare-mates"><img src="docs/images/best-mates.png" width="37%" alt="The list of mates, with average genetics and the best and second-best mates outlined"></a>
+  <a href="docs/player-guide.md#compare-mates"><img src="docs/images/offspring.png" width="37%" alt="The four possible offspring for one gene, with doubles outlined"></a>
+  <a href="docs/player-guide.md#genealogy"><img src="docs/images/genealogy.png" width="23%" alt="Genealogy with an overall score and the letters of all four genes"></a>
+</p>
+
 - **Compare Mates:** the best mates outlined, average genetics you can sort by, both parents' gene strands, and the young they can have.
 - **Genealogy**, in your zoo: an overall gene score, the letters for every gene, and what keeps each one from 100%.
 - **Trading and Storage:** a badge on every animal with its gene score, and on Trading a star on the best value for money.
