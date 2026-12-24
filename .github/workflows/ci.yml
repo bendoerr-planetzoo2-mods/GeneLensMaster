@@ -94,5 +94,3 @@ jobs:
           if [ "$code" -eq 0 ] && [ "$n" -eq 0 ]; then echo "no page code yet"; exit 0; fi
           test "$n" -gt 0
           node --test "tests/**/*.test.mjs"
-        env:
-          BEAST: ${{ github.workspace }}/beast
