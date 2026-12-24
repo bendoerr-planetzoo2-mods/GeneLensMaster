@@ -1,5 +1,4 @@
-// The scores, unchanged from PZ2QoL's scores.js at fork commit 4b1a3b4 (ACKNOWLEDGMENTS.md), so they match its badges. No
-// game imports, so Node can test it.
+// The scores, unchanged from PZ2QoL's scores.js at fork commit 4b1a3b4 (ACKNOWLEDGMENTS.md), so they match its badges.
 //
 // An animal: { id, isShoal, isExhibit, price, isCC, genes: { size, longevity, fertility, immunity } }, each gene 0..1 or
 // undefined.

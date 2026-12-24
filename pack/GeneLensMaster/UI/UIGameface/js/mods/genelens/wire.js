@@ -1,5 +1,5 @@
-// The hub page's badges, star and dim, with BEAST's modules passed in, so Node can test them on BEAST's own.
-// Don't defer the work in the data layer's notice: BEAST times it there.
+// The hub page's badges, star and dim. badges.js passes BEAST's modules in. Don't defer the work in the data layer's
+// notice: BEAST times it there.
 import { FIELDS, buildBadge, readAnimal } from './badge.js';
 import { SCREEN, createLens, dimOf } from './lens.js';
 import { createControl } from './control.js';

@@ -1,5 +1,5 @@
 // The game's Genealogy screen: an Overall row, letters for all four genes with the bad ones marked, and the Birth
-// Certificate cut to its Source row. No game imports: popups.js passes the game's parts in, so Node can test it.
+// Certificate cut to its Source row. popups.js passes the game's parts in.
 //
 // The game sends the letters of all four genes but draws only Fertility's and Immunity's:
 // genealogy/genetics/<gene>/genes/gene0..gene5, each "AB", one letter from each strand.

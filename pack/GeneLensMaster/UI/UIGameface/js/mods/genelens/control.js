@@ -1,4 +1,4 @@
-// The dim control: a chip that shows the dim level; a click steps through DIM_STEPS. No game imports, so Node can test it.
+// The dim control: a chip that shows the dim level; a click steps through DIM_STEPS.
 import { DIM_STEPS, nextDim } from './lens.js';
 
 export function dimLabel(n) {

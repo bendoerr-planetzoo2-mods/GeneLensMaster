@@ -1,5 +1,5 @@
-// Changes what a game component draws, by wrapping its class's render. BEAST's hook runs at a component's first update: the
-// first match is wrapped and redrawn, later ones are changed from their first draw. No game imports, so Node can test it.
+// Changes what a game component draws, by wrapping its class's render. BEAST's hook runs at a component's first update:
+// the first match is wrapped and redrawn, later ones are changed from their first draw.
 const WRAPPED = '__geneLensMaster';
 
 // spec: { sees(component) -> is it the one, change(drawn, component) -> false when it isn't what this was written for (then
