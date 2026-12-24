@@ -84,8 +84,6 @@
 .GeneLensMaster_key { margin-right: 0.15rem; color: var(--genelens-ink-faint); font-weight: bold; }
 .GeneLensMaster_stat.value { color: var(--genelens-teal); font-weight: bold; }
 
-/* 0.2: the list's best value (PZ2QoL's star and gold edge), the dim (a row class BEAST keeps on the row),
-   and the dim control, bottom right on the hub page. */
 .GeneLensMaster_star { margin-left: 0.3rem; color: #E29741; font-size: 0.85rem; }
 .GeneLensMaster_badge.best {
   border-color: #E29741;
@@ -148,7 +146,6 @@
 .GeneLensMaster_letters { display: flex; flex-direction: row; align-items: center; }
 .GeneLensMaster_letter { display: flex; }
 .GeneLensMaster_letter.GeneLensMaster_bad { color: var(--negative); }
-/* what is left of the certificate: the medal low enough for a row, and all of the row's room for the zoo's name */
 .AnimalCertificate_medal.GeneLensMaster_medal { width: 1.7777777778rem; height: 1.7777777778rem; margin-left: 0.5555555556rem; }
 .GeneLensMaster_source .ListItem_value { max-width: 17.7777777778rem; }
 
@@ -170,12 +167,10 @@
 .GeneLensMaster_strand.mother { background-color: rgba(var(--femaleGroup-triplet), 0.38); }
 .GeneLensMaster_strand.father { background-color: rgba(var(--maleGroup-triplet), 0.34); }
 
-/* the four young of a gene, in place of the game's range bar */
 .StatItem_root.GeneLensMaster_result { width: 3.4722222222rem; height: 1.7777777778rem; padding: 0rem; }
 .GeneLensMaster_results .StatItem_root + .StatItem_root { margin-left: 0.2222222222rem; }
 .GeneLensMaster_on .ListItem_fill.dimFill { background-color: var(--pinkLight); }
 
-/* the matrix, in the game's tooltip */
 .GeneLensMaster_matrix { display: flex; flex-direction: column; color: var(--brown); }
 .GeneLensMaster_line { display: flex; flex-direction: row; align-items: stretch; }
 .GeneLensMaster_line > div + div { margin-left: 0.4444444444rem; }
@@ -223,7 +218,6 @@
 .ParentDisplay_tab.nameTab.exhibit.GeneLensMaster_nameTab { width: 18rem; }
 .ParentDisplay_tab.GeneLensMaster_averageTab { width: 3.5rem; }
 .GeneLensMaster_mate { position: relative; display: flex; flex-direction: column; flex-shrink: 0; }
-/* left of the row's four genes, or of an exhibit animal's two */
 .ParentListItem_gene.GeneLensMaster_mateAverage { position: absolute; top: 0rem; bottom: 0rem; right: 16.75rem; color: var(--brown); pointer-events: none; }
 .ParentListItem_gene.GeneLensMaster_mateAverage.exhibit { right: 9.0555555556rem; }
 /* the best mates: an outline just inside the row's own edge (0.1111111111rem), which the game turns pink under the pointer or

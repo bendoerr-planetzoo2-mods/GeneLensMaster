@@ -6,14 +6,12 @@ import { readAnimal } from './badge.js';
 
 export const DIM_STEPS = [0, 50, 60, 70, 80, 90];   // 0 = off; PZ2QoL's steps
 export const DIM_CLASS = 'GeneLensMaster_dim';
-export const SCREEN = 'market';                      // the star and the dim are Trading's
+export const SCREEN = 'market';
 
-// a data layer record as a BEAST row: its values only
 function rowOfValues(values) {
     return { get: p => values[p], getAt: (path, p) => values[`${path.join('/')}/${p}`] };
 }
 
-// the key of the list's best value, or null: the candidate with the highest value index
 export function bestKeyOf(records) {
     let best = null;
     let bestValue = -1;
@@ -29,7 +27,6 @@ export function bestKeyOf(records) {
     return best;
 }
 
-// the setting as stored: { dimBelow } with one of DIM_STEPS; anything else is off
 export function dimOf(stored) {
     const n = stored && typeof stored === 'object' ? Number(stored.dimBelow) : 0;
     return DIM_STEPS.includes(n) ? n : 0;
@@ -44,8 +41,6 @@ export function nextDim(n) {
 export function createLens(env) {
     const state = { complete: false, epoch: 0, best: null, dimBelow: 0 };
 
-    // a data layer notice for the Trading list: a new epoch (incomplete) clears the star and the dim; a complete
-    // read works the best out from the whole list
     function onList(notice) {
         const r = notice && notice.complete ? env.rows(SCREEN) : null;
         if (!r || !r.complete) {
@@ -74,7 +69,6 @@ export function createLens(env) {
 
     const isBest = row => row.screen === SCREEN && state.complete && state.best !== null && row.key === state.best;
 
-    // the row's class: dimmed when the list is complete and its gene score is below the setting, or unknown
     function rowClass(row, a) {
         if (row.screen !== SCREEN || !state.complete || state.dimBelow <= 0) return null;
         const g = geneScore(a);

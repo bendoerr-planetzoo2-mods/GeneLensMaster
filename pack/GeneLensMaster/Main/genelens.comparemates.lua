@@ -1,12 +1,9 @@
--- GeneLens.CompareMates: data for compare.js on the game's Compare Mates screen, and the sort by
--- average. The game sends the screen grades, not letters. Only reads the game.
---
+-- The game sends the Compare Mates screen grades, not letters. This adds, for compare.js:
 -- compareMates/genelens/<mother|father>_<gene>
 --     12 letters, the first strand then the second, or "" if unknown
 -- compareMates/<mothers|fathers>/<animal>/genelensRank
 --     1 for the best mates of the parent chosen on the other side, 2 for the second best, else 0;
 --     ties share it
---
 -- The game deletes both when the screen closes.
 
 local global  = _G
@@ -29,7 +26,6 @@ local LETTERS = 12
 local PARENTS = { mother = "tMother", father = "tFather" }
 local PERFECT = 1000    -- more than the genes of any pair's young add up to (4 genes, 4 young, 12 letters)
 
--- a gene's letters in a row, or "" when they aren't 12 letters
 local function lettersOf(tGene)
 	if type(tGene) ~= "table" then
 		return ""
@@ -44,7 +40,6 @@ local function lettersOf(tGene)
 	return table.concat(tOut)
 end
 
--- what one of the game's helpers says about an animal ({ nID, nIDType }), or nil
 local function ask(popup, sHelper, tAnimal)
 	if type(tAnimal) ~= "table" or tAnimal.nID == nil then
 		return nil
@@ -54,7 +49,6 @@ local function ask(popup, sHelper, tAnimal)
 	return bOk and type(t) == "table" and t or nil
 end
 
--- an animal's letters by gene, "" for what isn't known
 local function genesOf(popup, tAnimal)
 	local tGenes, tOut = ask(popup, "GetGenes", tAnimal), {}
 	for _, sGene in ipairs(GENES) do
@@ -63,7 +57,6 @@ local function genesOf(popup, tAnimal)
 	return tOut
 end
 
--- after _SetOffspringData(popup)
 function CompareMates.Send(popup)
 	local context = api.ui2.GetDataStoreContext("compareMates", "genelens")
 	for sWho, sParent in pairs(PARENTS) do
@@ -114,7 +107,6 @@ local function isFertile(popup, tAnimal)
 	return tWarnings ~= nil and not tWarnings.bInfertile
 end
 
--- after _SetOffspringData(popup): the best mates in both lists, each for the parent chosen on the other side
 function CompareMates.Rank(popup)
 	for _, sParent in pairs(PARENTS) do
 		local tOther = popup[sParent == "tMother" and "tFather" or "tMother"]

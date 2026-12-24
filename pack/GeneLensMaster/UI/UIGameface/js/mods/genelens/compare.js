@@ -1,6 +1,3 @@
-// The game's Compare Mates screen: averages and best mates in the list, a chosen parent's average and strands, and each
-// gene's four possible young with their matrix. popups.js passes the game's parts in.
-//
 // For each gene, a young gets one whole strand from each parent: four equally likely young. Mutation, about 1% a letter, is
 // left out. The letters, ranks and sort come from genelens.comparemates.lua. A gene keeps the game's row if a parent's
 // letters are unknown.
@@ -26,7 +23,6 @@ const BEST = { 1: 'first', 2: 'second' };
 const LETTER = 1.1666666667;    // a letter's width in rem, as .GeneLensMaster_strand's in genelens.css
 const PAD = 0.3333333333;       // and the strand's padding
 
-// "ABCDABBBBBBB" -> its two strands, or null
 export function strandsOf(text) {
     return /^[A-D]{12}$/.test(String(text)) ? [text.slice(0, 6), text.slice(6)] : null;
 }
@@ -38,21 +34,17 @@ export function youngOf(gene, mother, father) {
     return [...mother].filter((x, i) => !isBadPair(gene, x + father[i])).length / 6;
 }
 
-// the game's color of a young's gene, by the limits it uses in this column
+// the game's limits for this column (OffspringDisplay)
 export function statusOf(value, colors) {
     return value <= 0.33 ? colors.Negative : value <= 0.66 ? colors.Warning : colors.Positive;
 }
 
-// the parts, as components. game: { preact, DataStoreComponent, bindDSPropsToState, ColourModifier, EAnimalGender,
-// GenderIndicator, IconBadge, ListItem, NeedsBarListItem, StatItem, TooltipContainer, TooltipPosition,
-// percentage_prop_floor, stringLiteral, translate }, all the game's own
 export function createCompareParts(game) {
     const { preact, DataStoreComponent, bindDSPropsToState, ColourModifier, EAnimalGender, GenderIndicator, IconBadge, ListItem, NeedsBarListItem, StatItem, TooltipContainer, TooltipPosition,
         percentage_prop_floor, stringLiteral, translate } = game;
     const h = preact.h;
     const percent = score => `[PERCENTAGE:Value=(${score})]`;
 
-    // a chosen parent's average, as the game's gene rows; values: what its details have
     const averageRow = (values, isExhibit) => {
         const score = overallOf(values, isExhibit);
         return h(NeedsBarListItem, {
@@ -106,8 +98,6 @@ export function createCompareParts(game) {
         }
     });
 
-    // one gene's matrix: the father's strands across, the mother's down, the young of each two where they meet, with its bad
-    // pairs outlined
     const matrix = (gene, mother, father) => h('div', { className: 'GeneLensMaster_matrix' },
         h('div', { className: 'GeneLensMaster_line' }, h('div', { className: 'GeneLensMaster_mother' }),
             father.map(f => h('div', { className: 'GeneLensMaster_father' }, h(GenderIndicator, { gender: EAnimalGender.Male }), strand(gene, f, 'father')))),
@@ -155,8 +145,7 @@ export function createCompareParts(game) {
 
 const geneOf = row => (GENES[attributesOf(row).icon] || {}).gene;
 
-// the list to choose a parent from, with the average's column and heading and the best mates' outlines; false when it isn't
-// what this was written for. A chosen parent's details and an empty list have no list
+// true without a list too: a chosen parent's details and an empty list have none
 export function addAverages(display, component, h, { Mate }) {
     const list = find(display, 'ParentDisplay_selectionList');
     const { choosingParent, items, selectedParentContext, sortAscending, sortedColumn } = component.state;
@@ -174,8 +163,6 @@ export function addAverages(display, component, h, { Mate }) {
     return true;
 }
 
-// a parent's details with its average above the genes, and its strands between each gene's name and bar; false when they
-// aren't what this was written for
 export function addStrands(details, component, h, { Strands, averageRow }) {
     const box = find(details, PARENT_GENES);
     const rows = childrenOf(box).filter(geneOf);
@@ -188,7 +175,7 @@ export function addStrands(details, component, h, { Strands, averageRow }) {
     return true;
 }
 
-// the young's column with this mod's rows; the column is drawn without genes until both parents are chosen
+// true without genes too: the game draws the column so until both parents are chosen
 export function replaceYoung(column, h, { Young }) {
     const box = find(column, YOUNG_GENES);
     if (!box) return !childrenOf(column).some(c => attributesOf(c).className === 'OffspringDisplay_content');

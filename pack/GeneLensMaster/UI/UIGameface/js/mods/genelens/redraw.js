@@ -33,7 +33,6 @@ export function redraw({ sees, change, name, report }) {
 export const childrenOf = v => (v && Array.isArray(v.children) ? v.children : []);
 export const attributesOf = v => (v && v.attributes) || {};
 
-// the node with this class, in what a component drew
 export function find(v, className) {
     if (attributesOf(v).className === className) return v;
     for (const k of childrenOf(v)) {
