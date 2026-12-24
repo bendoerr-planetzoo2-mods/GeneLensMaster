@@ -57,7 +57,7 @@ Habitat animals only. Press **View Genealogy** on an animal's Studbook tab. Or o
 |---|---|
 | Overall | The average of the genes |
 | Letter pairs | First letter from the mother's strand, second from the father's |
-| Red letter | A C or D in Longevity or Vitality |
+| Red letter | C or D, in Longevity or Vitality |
 | Outlined pair | A double in Fertility or Immunity |
 | Source | Where the animal came from, and its medal. Replaces the Birth Certificate |
 
@@ -77,7 +77,7 @@ Every animal has a badge.
 
 Number and bars: green from 80, blue from 60, amber from 40, red below 40. A dash means no gene score; shoals have none.
 
-The Mexican Redknee below has the highest V, but its gene score is 58. The Axolotl gets the star.
+The Mexican Redknee below has the highest V, but its gene score is 58. The first Axolotl gets the star.
 
 <img src="images/trading-badges.png" width="620" alt="Seven rows of the Trading list with badges. The first has the star.">
 
