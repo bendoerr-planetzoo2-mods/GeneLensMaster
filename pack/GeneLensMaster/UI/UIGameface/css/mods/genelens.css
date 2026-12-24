@@ -1,7 +1,6 @@
-/* Gene Lens Master's score badge. The look is PZ2QoL's score badge (fork commit 4b1a3b4; credited in
-   ACKNOWLEDGMENTS.md). BEAST's row helper places the badge on the row, inside its .BEAST_rowBadges box,
-   so the badge itself isn't positioned. Gameface needs display set on every element.
-   Gameface drops a declaration with a variable inside a shorthand (border, border-color), so each side has its own. */
+/* The score badge, in PZ2QoL's look at fork commit 4b1a3b4 (ACKNOWLEDGMENTS.md). BEAST places it on the row.
+   Gameface needs display on every element, and drops a shorthand with a variable in it (border, border-color): write each
+   side out. */
 
 :root {
   --genelens-ink: #725B4A;

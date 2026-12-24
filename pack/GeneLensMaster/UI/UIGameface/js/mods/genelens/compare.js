@@ -1,13 +1,9 @@
-// Gene Lens Master on the game's Compare Mates screen (a zoo's and Trading & Storage's). While a parent is chosen: a column
-// with each animal's average, which the list can be sorted by, and the best mates for the other parent outlined. On a
-// chosen parent: its average above its genes, and its two strands on their rows. Between them: the four possible young of
-// each gene in place of the game's range, and under the rows, while the pointer is on a gene, the matrix they come from.
-// No game imports: popups.js passes the game's parts in, so Node tests it.
+// The game's Compare Mates screen: averages and best mates in the list, a chosen parent's average and strands, and each
+// gene's four possible young with their matrix. No game imports: popups.js passes the game's parts in, so Node can test it.
 //
-// A young gets one whole strand of each parent, gene by gene, so a gene has four young, all as likely (mutation, about 1%
-// a letter, left out). The game sends this screen only grades; genelens.comparemates.lua puts the letters beside them, at
-// compareMates/genelens/<mother|father>_<gene>. Without the letters of both parents a row stays the game's. The same Lua
-// ranks the mates (genelensRank beside the game's data of each: 1, 2 or 0) and sorts them by their average.
+// For each gene, a young gets one whole strand from each parent: four equally likely young. Mutation, about 1% a letter, is
+// left out. The letters, ranks and sort come from genelens.comparemates.lua. A gene keeps the game's row if a parent's
+// letters are unknown.
 import { isBadLetter, isBadPair, overallOf } from './genealogy.js';
 import { attributesOf, childrenOf, find, redraw } from './redraw.js';
 

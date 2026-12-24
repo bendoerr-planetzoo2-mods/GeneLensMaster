@@ -1,12 +1,5 @@
-// Gene Lens Master's wiring on the hub page, with BEAST's modules passed in (badges.js passes the real ones), so Node
-// tests run it on BEAST's own data layer and row helper:
-// - the score badge on Trading and Storage rows, its values read by the data layer (`fields`);
-// - on Trading, the star on the list's best value and the dim, worked out on a complete list (lens.js); the dim is
-//   a row class; a new best or a new setting has the helper work every row out again (refreshRowBadges, if this
-//   BEAST has it; else BEAST's 10 s rework catches up);
-// - the dim's setting in the page store ({ dimBelow }), and its control, shown only while Trading has rows.
-// The list's notice runs inside BEAST's data layer, which times it as this mod's (BEAST #39): don't defer it, or no
-// timer would count it (Kitten on GeneLens#2).
+// The hub page's badges, star and dim, with BEAST's modules passed in, so Node can test them on BEAST's own.
+// Don't defer the work in the data layer's notice: BEAST times it there.
 import { FIELDS, buildBadge, readAnimal } from './badge.js';
 import { SCREEN, createLens, dimOf } from './lens.js';
 import { createControl } from './control.js';
@@ -29,7 +22,7 @@ export function wireGeneLens(env) {
     let store = null;
     let ready = false;        // the slot has loaded: writes can go
     let picked = null;        // a step clicked before the slot loaded, written once it has
-    let latest = 0;           // the newest write: only its refusal puts the stored value back (Kitten on GeneLens#2)
+    let latest = 0;           // the newest write: only its refusal puts the stored value back
     const apply = n => {
         lens.setDim(n);
         control.show(n);
@@ -74,8 +67,7 @@ export function wireGeneLens(env) {
     if (typeof env.onHubGate === 'function') {
         env.onHubGate(open => {
             hubOpen = open !== false;
-            // closed, the rows are from before the park: the chip comes back with the next complete read, as BEAST's
-            // data layer starts a new epoch on reopen (Old Man on GeneLensMaster#4)
+            // closed, the rows are out of date: the chip comes back with the next complete read
             if (!hubOpen) hasRows = false;
             showChip();
         });
