@@ -1,4 +1,5 @@
-/* The score badge, in PZ2QoL's look at fork commit 4b1a3b4 (ACKNOWLEDGMENTS.md). BEAST places it on the row.
+/* The score badge, in PZ2QoL's look at fork commit 4b1a3b4 (ACKNOWLEDGMENTS.md). BEAST places it on the row, so it has no
+   position of its own.
    Gameface needs display on every element, and drops a shorthand with a variable in it (border, border-color): write each
    side out. */
 

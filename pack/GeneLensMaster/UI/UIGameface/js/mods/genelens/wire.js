@@ -13,6 +13,7 @@ export function wireGeneLens(env) {
     const lens = createLens({
         rows: screen => data.rows(screen),
         refresh: () => {
+            // without it, BEAST still works every row out again within 10 s
             if (typeof rows.refreshRowBadges === 'function') rows.refreshRowBadges(MOD);
         },
     });

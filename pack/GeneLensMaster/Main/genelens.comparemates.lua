@@ -4,7 +4,8 @@
 -- compareMates/genelens/<mother|father>_<gene>
 --     12 letters, the first strand then the second, or "" if unknown
 -- compareMates/<mothers|fathers>/<animal>/genelensRank
---     1 for the best mates of the parent chosen on the other side, 2 for the second best, else 0
+--     1 for the best mates of the parent chosen on the other side, 2 for the second best, else 0;
+--     ties share it
 --
 -- The game deletes both when the screen closes.
 
