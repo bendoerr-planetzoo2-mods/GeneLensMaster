@@ -5,6 +5,7 @@
 <h3 align="center">Master the gene pool.</h3>
 
 <p align="center">
+  <a href="docs/player-guide.md">Player guide</a> ·
   <a href="#install">Install</a> ·
   <a href="#if-something-looks-wrong">Something wrong?</a> ·
   <a href="#faq">FAQ</a> ·
@@ -14,9 +15,13 @@
 
 A Planet Zoo 2 mod that shows you animals' genes where the game hides them.
 
-- **Trading and Storage:** a badge on every animal with its gene score, and on Trading a star on the best value for money.
+<p align="center">
+  <a href="docs/player-guide.md#compare-mates"><img src="docs/images/compare-mates.png" width="860" alt="Compare Mates with both parents' gene strands and the four possible results for each gene"></a>
+</p>
+
 - **Compare Mates:** the best mates outlined, average genetics you can sort by, both parents' gene strands, and the young they can have.
 - **Genealogy**, in your zoo: an overall gene score, the letters for every gene, and what keeps each one from 100%.
+- **Trading and Storage:** a badge on every animal with its gene score, and on Trading a star on the best value for money.
 
 ## BEAST Ecosystem
 
@@ -67,7 +72,7 @@ If the past year of AI has taught me anything, it's that the value of my work is
 > **Questions or trouble?** Come and ask on [Discord](https://discord.gg/xZvnJqwAX9).
 
 - **There are no badges, or a message says BEAST's mods are off.** The line at the bottom left of the main menu names the mods that loaded, and says why any were skipped. Another mod may have replaced the same screens, or the game was updated and you need a newer BEAST.
-- **There's no star.** It appears once the whole Trading list has been read, and only if an animal has a gene score of 60 or more.
+- **There's no star.** It appears only if an animal on the page you're looking at has a gene score of 60 or more.
 - **Genealogy or Compare Mates looks like the game's own.** A game update has probably changed that screen. Look for a newer version of Gene Lens Master.
 - **Found a bug?** You can also [open an issue](https://github.com/bendoerr-planetzoo2-mods/GeneLensMaster/issues) or talk to me on [Discord](https://discord.gg/xZvnJqwAX9).
 
@@ -76,9 +81,9 @@ If the past year of AI has taught me anything, it's that the value of my work is
 **What's on the badge?**
 
 - **The number:** the gene score, the average of the genes that count for that animal.
-- **The four bars:** size, longevity, fertility and immunity.
+- **The four bars:** vitality, longevity, fertility and immunity.
 - **B:** a breeding score, where fertility counts most.
-- **V**, on Trading only: how much gene score you get for your money, per 1,000 cash or 100 conservation credits. The star goes to the highest, out of the animals with a gene score of 60 or more.
+- **V**, on Trading only: how much gene score you get for your money, per 1,000 cash or 100 conservation credits. The star goes to the highest on the page, out of the animals with a gene score of 60 or more.
 
 The scores are the same as PZ2QoL's.
 
