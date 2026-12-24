@@ -41,7 +41,7 @@ If the past year of AI has taught me anything, it's that the value of my work is
 > [!CAUTION]
 > **Compatibility:** Don't use it with other mods that change the game's interface, unless they're BEAST mods too. Those mods take over a whole game screen, and Gene Lens Master won't show up on a screen another mod has taken.
 
-1. Install [BEAST](https://github.com/bendoerr/BEAST) first, in its newest version. Early test builds of BEAST 0.1 lack parts Gene Lens Master needs.
+1. Install [BEAST](https://github.com/bendoerr-planetzoo2-mods/BEAST) first, in its newest version. Early test builds of BEAST 0.1 lack parts Gene Lens Master needs.
 2. Close the game.
 3. Open the game's folder. In Steam, right-click Planet Zoo 2, then **Manage** > **Browse local files**.
 4. Put the `GeneLensMaster` folder in `Win64\ovldata`, next to the `BEAST` folder.
@@ -59,7 +59,7 @@ If the past year of AI has taught me anything, it's that the value of my work is
 - **There are no badges, or a message says BEAST's mods are off.** The line at the bottom left of the main menu names the mods that loaded, and says why any were skipped. Another mod may have replaced the same screens, or the game was updated and you need a newer BEAST.
 - **There's no star.** It appears once the whole Trading list has been read, and only if an animal has a gene score of 60 or more.
 - **Genealogy or Compare Mates looks like the game's own.** A game update has probably changed that screen. Look for a newer version of Gene Lens Master.
-- **Found a bug?** You can also [open an issue](https://github.com/bendoerr/GeneLensMaster/issues) or talk to me on [Discord](https://discord.gg/xZvnJqwAX9).
+- **Found a bug?** You can also [open an issue](https://github.com/bendoerr-planetzoo2-mods/GeneLensMaster/issues) or talk to me on [Discord](https://discord.gg/xZvnJqwAX9).
 
 ## FAQ
 
