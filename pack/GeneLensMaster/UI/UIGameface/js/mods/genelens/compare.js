@@ -34,6 +34,7 @@ export function youngOf(gene, mother, father) {
     return [...mother].filter((x, i) => !isBadPair(gene, x + father[i])).length / 6;
 }
 
+// the game's limits for this column (OffspringDisplay)
 export function statusOf(value, colors) {
     return value <= 0.33 ? colors.Negative : value <= 0.66 ? colors.Warning : colors.Positive;
 }
