@@ -1,43 +1,22 @@
-# Gene Lens Master
+<p align="center">
+  <img src="docs/brand/glm-wordmark.svg" width="500" alt="Gene Lens Master: animal genetics toolkit, a Planet Zoo 2 BEAST mod">
+</p>
 
-A Planet Zoo 2 mod that shows each animal's genes on the Animal Trading & Storage lists, and more of them on the Genealogy and Compare Mates screens.
+<h3 align="center">Master the gene pool.</h3>
 
-[Install](#install) · [Something wrong?](#if-something-looks-wrong) · [AI use](#how-ai-is-used-here) · [For developers](#for-developers)
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#if-something-looks-wrong">Something wrong?</a> ·
+  <a href="#faq">FAQ</a> ·
+  <a href="#how-ai-is-used-here">AI use</a> ·
+  <a href="#for-developers">For developers</a>
+</p>
 
-Gene Lens Master puts a score badge on every row of the Trading and Storage lists:
+A Planet Zoo 2 mod that shows you animals' genes where the game hides them.
 
-- **The gene score:** the average of the genes that count for that animal, coloured by tier.
-- **Four gene bars:** size, longevity, fertility and immunity.
-- **B:** a breeding score, weighted towards fertility.
-- **V**, on Trading only: gene score per 1,000 cash, or per 100 conservation credits.
-
-Once Trading has read the whole list, it also stars the best value for money: the highest V among animals with a gene score of 60 or more. The **Gene Lens Master: dim** control, bottom right, fades the rows below a gene score you choose, and rows with no score (off, 50, 60, 70, 80 or 90).
-
-The scores are worked out the same way as in PZ2QoL, so the numbers match its badges.
-
-On **Compare Mates**, in your zoo and in Trading & Storage, it adds:
-
-- **Average genetics:** a column in the list you choose a mate from, which you can sort by, and a row above Longevity on each chosen parent.
-- **The best mates, outlined:** the best for the parent you've chosen in the game's positive color, the second best in its warning color. Ties share a color. If a mate can give young with 100% in every gene, the highest chance of that wins, so 1 in 4 beats 1 in 16. Otherwise it's the highest average the young can expect. It goes by genes alone: infertile animals are left out, relatives aren't.
-- **Each parent's two strands** for every gene. A young gets one of them whole.
-- **The four young a gene can have**, instead of the game's range. Each is as likely as the others.
-- **The matrix behind them:** point at a gene in the middle to see the father's strands across, the mother's down, and the young where they meet.
-
-In your zoo, it adds to the game's **Genealogy** screen:
-
-- **Overall:** the same gene score as on the badges, above Longevity.
-- **Gene letters** for Longevity and Vitality, like the game's own for Fertility and Immunity.
-- **What keeps a gene from 100%**, marked in the game's color for low values, which you can change in the game's settings. For Fertility and Immunity, that's a pair with the same letter twice. For Longevity and Vitality, it's each C and D.
-
-To make room, the Birth Certificate becomes one row with the animal's source and medal. The rest of it, the name and the species, is at the top of the screen anyway.
-
-## Is it safe to install?
-
-- **It only changes two lists and two screens.** The badges go on the Trading and Storage rows, the star and the dim on Trading, and the genes on the Genealogy and Compare Mates screens. Nothing else in the game changes.
-- **Your zoo saves aren't touched.** Its one setting, the dim level, is kept in your player profile, which is separate from your saves.
-- **It never goes online.** Nothing in its code makes a network connection.
-- **It doesn't fight other mods.** If a mod such as PZ2QoL replaces the same game screens, BEAST turns its mods off there and shows a message saying so.
-- **It's easy to remove.** It's one folder, and you can delete it whenever the game is closed.
+- **Trading and Storage:** a badge on every animal with its gene score, and on Trading a star on the best value for money.
+- **Compare Mates:** the best mates outlined, average genetics you can sort by, both parents' gene strands, and the young they can have.
+- **Genealogy**, in your zoo: an overall gene score, the letters for every gene, and what keeps each one from 100%.
 
 ## How AI is used here
 
@@ -54,7 +33,13 @@ If the past year of AI has taught me anything, it's that the value of my work is
 ## Install
 
 > [!NOTE]
+> **Questions or trouble?** Come and ask on [Discord](https://discord.gg/xZvnJqwAX9).
+
+> [!NOTE]
 > There's no download yet. Version 0.2.0 is still being built.
+
+> [!CAUTION]
+> **Compatibility:** Don't use it with other mods that change the game's interface, unless they're BEAST mods too. Those mods take over a whole game screen, and Gene Lens Master won't show up on a screen another mod has taken.
 
 1. Install [BEAST](https://github.com/bendoerr/BEAST) first, in its newest version. Early test builds of BEAST 0.1 lack parts Gene Lens Master needs.
 2. Close the game.
@@ -62,20 +47,48 @@ If the past year of AI has taught me anything, it's that the value of my work is
 4. Put the `GeneLensMaster` folder in `Win64\ovldata`, next to the `BEAST` folder.
 5. Start the game, and open Animal Trading & Storage.
 
-> [!CAUTION]
-> Don't install it alongside PZ2QoL. Both change the same game screens, so they can't run together.
-
 **Updating?** Close the game and replace the old `GeneLensMaster` folder with the new one.
 
 **Removing it?** Close the game and delete the `GeneLensMaster` folder. The dim setting stays in your player profile, unused.
 
 ## If something looks wrong
 
-- **No badges.** Check BEAST's line at the bottom left of the main menu. It names the mods that loaded, and the ones that failed or were skipped.
-- **A message says BEAST's mods are off, or there's no BEAST line.** Another mod, such as PZ2QoL, has probably replaced the same screens, or the game was updated. Remove the other mod while the game is closed.
-- **No star.** The star appears only once the whole Trading list has been read, and only if an animal has a gene score of 60 or more.
-- **Genealogy or Compare Mates looks like the game's own.** A game update has probably changed that screen, so Gene Lens Master leaves it alone. Look for a newer version of the mod.
-- **Found a bug?** Report it wherever you got the mod.
+> [!NOTE]
+> **Questions or trouble?** Come and ask on [Discord](https://discord.gg/xZvnJqwAX9).
+
+- **There are no badges, or a message says BEAST's mods are off.** The line at the bottom left of the main menu names the mods that loaded, and says why any were skipped. Another mod may have replaced the same screens, or the game was updated and you need a newer BEAST.
+- **There's no star.** It appears once the whole Trading list has been read, and only if an animal has a gene score of 60 or more.
+- **Genealogy or Compare Mates looks like the game's own.** A game update has probably changed that screen. Look for a newer version of Gene Lens Master.
+- **Found a bug?** You can also [open an issue](https://github.com/bendoerr/GeneLensMaster/issues) or talk to me on [Discord](https://discord.gg/xZvnJqwAX9).
+
+## FAQ
+
+**What's on the badge?**
+
+- **The number:** the gene score, the average of the genes that count for that animal.
+- **The four bars:** size, longevity, fertility and immunity.
+- **B:** a breeding score, where fertility counts most.
+- **V**, on Trading only: how much gene score you get for your money, per 1,000 cash or 100 conservation credits. The star goes to the highest, out of the animals with a gene score of 60 or more.
+
+The scores are the same as PZ2QoL's.
+
+**Can I fade out the weak animals?**<br>
+Yes, on Trading. Click **Gene Lens Master: dim** at the bottom right. Each click moves to the next gene score: 50, 60, 70, 80, 90, then off. Everything below it fades, and so does anything without a score.
+
+**How does it pick the best mates?**<br>
+By genes alone. If a mate can give young with 100% in every gene, the best chance of that wins. If none can, it's the highest average the young can expect. The second best gets an outline too, in another colour. Infertile animals are left out, but relatives aren't.
+
+**What are the strands on Compare Mates?**<br>
+Every gene has two strands, and a young gets one from each parent. That makes four possible young, each as likely as the others. Point at a gene in the middle to see which strands make which.
+
+**What's marked on Genealogy?**<br>
+Whatever keeps a gene from 100%. For Fertility and Immunity, that's the same letter twice in a pair. For Longevity and Vitality, it's every C and D.
+
+**Where did the Birth Certificate go?**<br>
+It's one row now, to make room. The name and species are at the top of the screen anyway.
+
+**Does it change my save?**<br>
+No, it only shows you things. The dim level is kept in your player profile.
 
 That's all you need to play. Everything below is for developers.
 
@@ -92,6 +105,7 @@ Gene Lens Master is a BEAST mod: a Lua entry that registers it, and JavaScript a
 | `pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/` | The scores, the badge, the star and the dim, the Genealogy and Compare Mates screens, and the wiring to BEAST |
 | `pack/GeneLensMaster/UI/UIGameface/css/mods/genelens.css` | The look of the badge and of what the Genealogy and Compare Mates screens gain |
 | `tests/` | Node tests, and Lua tests in `tests/lua/` |
+| `docs/brand/` | The logo, colours and typefaces |
 
 **Build:** use BEAST's `tools/build_pack.py` from a BEAST checkout, with `--src` pointing at `pack/GeneLensMaster`. [AGENTS.md](AGENTS.md) has the full command.
 

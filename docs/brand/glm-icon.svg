@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <title>Gene Lens Master — Genetic Focus</title>
+  <rect id="background" width="120" height="120" fill="#1C2735" rx="12" />
+  <g id="genetic-focus" stroke="#94B9E5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path id="focus-brackets" d="M37 16 H16 V37 M83 16 H104 V37 M104 83 V104 H83 M37 104 H16 V83" />
+    <path id="helix-strands" d="M40 28 C40 55 80 65 80 92 M80 28 C80 55 40 65 40 92" />
+    <path id="helix-rungs" d="M41 35 H79 M47 47 H73 M47 73 H73 M41 85 H79" stroke-width="4" />
+  </g>
+</svg>
