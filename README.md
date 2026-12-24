@@ -73,7 +73,7 @@ If the past year of AI has taught me anything, it's that the value of my work is
 The scores are the same as PZ2QoL's.
 
 **Can I fade out the weak animals?**<br>
-Yes, on Trading. Click **Gene Lens Master: dim** at the bottom right to choose a gene score. Everything below it fades, and so does anything without a score.
+Yes, on Trading. Click **Gene Lens Master: dim** at the bottom right. Each click moves to the next gene score: 50, 60, 70, 80, 90, then off. Everything below it fades, and so does anything without a score.
 
 **How does it pick the best mates?**<br>
 By genes alone. If a mate can give young with 100% in every gene, the best chance of that wins. If none can, it's the highest average the young can expect. The second best gets an outline too, in another colour. Infertile animals are left out, but relatives aren't.
