@@ -4,9 +4,9 @@ Read this first. Updated: 2026-12-23.
 
 ## 1. Bottom line
 
-1.1. Gene Lens Master (was Gene Lens) is a Planet Zoo 2 mod that shows animal genetics where the game hides them. It loads through BEAST.
+1.1. Gene Lens Master is a Planet Zoo 2 mod that shows animal genetics where the game hides them. It loads through BEAST.
 
-1.2. Sister repo: `bendoerr/BEAST` (the loader, its spec `docs/2026-12-01 Initial Spec.md` and its phase 1 plan `docs/2026-12-03 Phase 1 plan.md`). Gene Lens 0.1 is the plan's step 12.
+1.2. Sister repo: `bendoerr-planetzoo2-mods/BEAST` (the loader, its spec `docs/2026-12-01 Initial Spec.md` and its phase 1 plan `docs/2026-12-03 Phase 1 plan.md`). Gene Lens 0.1 is the plan's step 12.
 
 1.3. Background and proven game facts: the `pz2-modding` skill in `bendoerr/planet-zoo-2-mods` (`.claude/skills/pz2-modding/`), and its Modding Kit (`kit/PZ2ModdingKit/GUIDE.md`).
 
