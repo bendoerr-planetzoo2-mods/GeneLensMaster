@@ -1,5 +1,5 @@
 // The game's Compare Mates screen: averages and best mates in the list, a chosen parent's average and strands, and each
-// gene's four possible young with their matrix. No game imports: popups.js passes the game's parts in, so Node can test it.
+// gene's four possible young with their matrix. popups.js passes the game's parts in.
 //
 // For each gene, a young gets one whole strand from each parent: four equally likely young. Mutation, about 1% a letter, is
 // left out. The letters, ranks and sort come from genelens.comparemates.lua. A gene keeps the game's row if a parent's

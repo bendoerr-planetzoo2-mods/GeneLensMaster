@@ -1,5 +1,5 @@
 // The score badge: reads the animal from a row and builds the element. The look is PZ2QoL's at fork commit 4b1a3b4
-// (ACKNOWLEDGMENTS.md). No game imports, so Node can test it.
+// (ACKNOWLEDGMENTS.md).
 import { breederScore, geneScore, relevantGenes, scoreTier, valueIndex } from './scores.js';
 
 export const GENES = [

@@ -1,6 +1,6 @@
-// The Trading list's best value (the star) and the dim, worked out only on a complete list. No game imports, so Node can
-// test it. The rules are PZ2QoL's at fork commit 4b1a3b4 (ACKNOWLEDGMENTS.md): the star goes to the highest value index, the
-// first one on a tie; rows with a gene score below the setting, or unknown, are dimmed.
+// The Trading list's best value (the star) and the dim, worked out only on a complete list. The rules are PZ2QoL's at
+// fork commit 4b1a3b4 (ACKNOWLEDGMENTS.md): the star goes to the highest value index, the first one on a tie; rows with a
+// gene score below the setting, or unknown, are dimmed.
 import { geneScore, isBestValueCandidate, valueIndex } from './scores.js';
 import { readAnimal } from './badge.js';
 
