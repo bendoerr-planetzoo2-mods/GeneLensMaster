@@ -1,10 +1,8 @@
-// Gene Lens Master's scores. Pure: no game imports, so it runs under Node tests.
-// Ported from PZ2QoL scores.js at fork commit 4b1a3b4 (credited in ACKNOWLEDGMENTS.md): the gene score,
-// the breeder score, the value index, the tiers and (0.2) the best-value candidate, unchanged, so the badges
-// show the same numbers.
+// The scores, unchanged from PZ2QoL's scores.js at fork commit 4b1a3b4 (ACKNOWLEDGMENTS.md), so they match its badges. No
+// game imports, so Node can test it.
 //
-// An "animal" here is a plain object: { id, isShoal, isExhibit, price, isCC, genes: { size, longevity,
-// fertility, immunity } }. Gene values are 0..1 as the game sends them; missing genes are undefined.
+// An animal: { id, isShoal, isExhibit, price, isCC, genes: { size, longevity, fertility, immunity } }, each gene 0..1 or
+// undefined.
 
 function isNum(v) {
     return typeof v === 'number' && isFinite(v);

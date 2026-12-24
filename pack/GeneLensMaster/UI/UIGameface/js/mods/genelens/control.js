@@ -1,6 +1,4 @@
-// Gene Lens Master's dim control: a small chip, bottom right while Trading shows animals (wire.js), "Gene Lens Master: dim below 60". A click steps
-// through DIM_STEPS (Off, 50 ... 90). No game imports (the document is passed in), so Node tests it. A later
-// version may move it into the Trading toolbar, as PZ2QoL's market bar has it.
+// The dim control: a chip that shows the dim level; a click steps through DIM_STEPS. No game imports, so Node can test it.
 import { DIM_STEPS, nextDim } from './lens.js';
 
 export function dimLabel(n) {

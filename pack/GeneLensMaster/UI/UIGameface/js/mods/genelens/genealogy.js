@@ -1,15 +1,8 @@
-// Gene Lens Master on the game's Genealogy screen (the zoo page): an Overall row above Longevity, gene letters for
-// Longevity and Vitality like the game's own for Fertility and Immunity, what is bad marked in the game's negative
-// color, and no line between Fertility and Immunity. The Birth Certificate makes the room: of what it says, only the
-// source and the medal aren't at the top of the screen already, and they stay as one row. No game imports: popups.js
-// passes the game's parts in, so Node tests it.
+// The game's Genealogy screen: an Overall row, letters for all four genes with the bad ones marked, and the Birth
+// Certificate cut to its Source row. No game imports: popups.js passes the game's parts in, so Node can test it.
 //
-// The game's Lua sends the letters of all four genes (genealogy/genetics/<gene>/genes/gene0..gene5, "AB": the letter
-// of each strand); its screen draws them for two. The game's popup is drawn as the game does it, then the children of
-// its genes panel are put together again from the game's own parts:
-//   Overall | line | Longevity, Vitality | line | Fertility, Immunity
-// A popup whose left column isn't the one this was written for stays as the game drew it, and so do the popups after it
-// until the zoo is loaded again: a game update has changed the screen.
+// The game sends the letters of all four genes but draws only Fertility's and Immunity's:
+// genealogy/genetics/<gene>/genes/gene0..gene5, each "AB", one letter from each strand.
 import { attributesOf, childrenOf, find, redraw } from './redraw.js';
 import { geneScore } from './scores.js';
 

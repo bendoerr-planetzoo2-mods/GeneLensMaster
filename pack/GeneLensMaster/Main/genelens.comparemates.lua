@@ -1,24 +1,13 @@
------------------------------------------------------------------------
---  GeneLens.CompareMates: the letters of the two animals on the game's
---  Compare Mates screen, the best mates, and the list sorted by average,
---  for compare.js.
+-- GeneLens.CompareMates: data for compare.js on the game's Compare Mates screen, and the sort by
+-- average. The game sends the screen grades, not letters. Only reads the game.
 --
---  The game sends that screen each parent's grades and the young's lowest
---  and highest, not the letters. Its popup (Editors.Animal.CompareMatesPopup,
---  the same in a zoo and in Trading & Storage) works the young out in
---  _SetOffspringData, on opening and on every choice of a parent. BEAST runs
---  Send after it: the letters are read with the game's own GetGenes, for
---  animals in the zoo, in storage and on the market, and put beside the
---  popup's other data, as compareMates/genelens/<mother|father>_<gene>, the
---  12 letters in a row (the first strand, then the second), or "" without
---  them. The popup's Shutdown deletes compareMates, and this with it.
+-- compareMates/genelens/<mother|father>_<gene>
+--     12 letters, the first strand then the second, or "" if unknown
+-- compareMates/<mothers|fathers>/<animal>/genelensRank
+--     1 for the best mates of the parent chosen on the other side, 2 for the second best, else 0
 --
---  Rank does the same for the best mates: every animal the popup lists
---  gets genelensRank beside its other data, 1 or 2 for the best and the
---  second best mates (ties share it) of the parent chosen on the other
---  side, else 0. Sort is the popup's _SortMates for the average's column.
---  Only reads the game.
------------------------------------------------------------------------
+-- The game deletes both when the screen closes.
+
 local global  = _G
 local api     = global.api
 local pcall   = global.pcall
@@ -88,10 +77,9 @@ local function genesFor(popup)
 	return popup.bHabitatSpecies and GENES or EXHIBIT_GENES
 end
 
--- How good a pair's young are, as one number to compare: higher is better. A young gets one strand of each parent, gene by
--- gene, so a gene has four young, all as likely. With a chance of young with 100% in every gene, that chance decides, in
--- 256ths (an exhibit animal's in 16ths); without one, their average, as the sum of every gene of every young in 12ths.
--- Whole numbers, so that ties are ties. nil when a gene isn't known
+-- How good a pair's young are: higher is better, nil if a gene is unknown. A gene has four equally likely young, one strand
+-- from each parent. If any young can have 100% in every gene: PERFECT plus that chance in 256ths (exhibit animals: 16ths).
+-- Otherwise: the genes of all young added up, in 12ths. Whole numbers keep ties exact
 function CompareMates.Judge(tMother, tFather, tGenes)
 	local nPerfect, nSum = 1, 0
 	for _, sGene in ipairs(tGenes) do

@@ -1,7 +1,5 @@
-// Gene Lens Master's badge: the animal read from a row, and the element. No game imports (the document is passed
-// in), so Node tests it. The look is PZ2QoL's score badge at fork commit 4b1a3b4 (credited in
-// ACKNOWLEDGMENTS.md), less the strand marks and market picks (they need PZ2QoL's herd data). 0.2: the
-// list's "best value" star (lens.js picks the row).
+// The score badge: reads the animal from a row and builds the element. The look is PZ2QoL's at fork commit 4b1a3b4
+// (ACKNOWLEDGMENTS.md). No game imports, so Node can test it.
 import { breederScore, geneScore, relevantGenes, scoreTier, valueIndex } from './scores.js';
 
 export const GENES = [
@@ -28,7 +26,7 @@ function toNumber(v) {
 // the animal from BEAST's row (row.get, row.getAt), as PZ2QoL's readAnimal reads it
 export function readAnimal(row) {
     // the game sends 0..1 (proven in PZ2QoL). A value outside it isn't a gene value: unknown, so its bar
-    // shows off and the scores leave it out. A 0..100 guess per value read a 1% gene as 100% (GeneLens#1 review)
+    // shows off and the scores leave it out.
     const gene = id => {
         const v = toNumber(row.getAt(['genetics', id], 'value'));
         return v !== undefined && v >= 0 && v <= 1 ? v : undefined;

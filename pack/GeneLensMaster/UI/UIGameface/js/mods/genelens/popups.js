@@ -1,5 +1,5 @@
-// Gene Lens Master on two of the game's screens (loaded by BEAST's beast.js in a zoo and in Trading & Storage): Genealogy
-// (genealogy.js) and Compare Mates (compare.js), with the game's own parts.
+// Entry for Genealogy and Compare Mates on both pages, loaded by BEAST: passes the game's parts to genealogy.js and
+// compare.js.
 import * as DataStoreComponent from '/js/common/components/DataStoreComponent.js';
 import { translate } from '/js/common/core/Localisation.js';
 import * as preact from '/js/common/lib/preact.js';
