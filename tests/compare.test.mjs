@@ -1,6 +1,3 @@
-// Gene Lens Master on the game's Compare Mates screen (compare.js), over nodes in the shape of the game's preact and
-// stand-ins for the game's components.
-// Run from the repo root:  node --test "tests/*.test.mjs"
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -28,7 +25,6 @@ function mount(Type, props, store) {
 }
 const all = (v, pred) => (v && typeof v === 'object' ? [...(pred(v) ? [v] : []), ...v.children.flatMap(c => all(c, pred))] : []);
 const has = c => n => !!n.attributes && String(n.attributes.className).split(' ').includes(c);
-// a strand as drawn: its letters, the bad ones in brackets
 const drawn = s => all(s, has('GeneLensMaster_letter')).map(x => (has('GeneLensMaster_bad')(x) ? `(${x.children[0]})` : x.children[0])).join('');
 
 const ICON = { longevity: 'img/icons/IconLongevity.svg', size: 'img/icons/IconSize.svg', fertility: 'img/icons/IconFertility.svg', immunity: 'img/icons/IconImmunity.svg' };
@@ -105,7 +101,6 @@ test('the matrix shows for the gene pointed at, under all rows, titled with the 
     assert.equal(tip().length, 0);
 });
 
-// the matrix as text: the father's strands, then a line a strand of the mother's
 function matrixOf(gene) {
     const young = youngColumn();
     young.c.onHover(true, gene);
@@ -150,7 +145,6 @@ test('an outline is as wide as a letter in the stylesheet, and starts after a st
     assert.match(rule('.GeneLensMaster_strand'), /padding: 0rem 0\.3333333333rem;/);
 });
 
-// the game's two columns, as their render draws them
 const details = (genes = ['longevity', 'size', 'fertility', 'immunity']) => h('div', { className: 'SelectedParentDetails_root' }, h('banner', null), h('div', { className: 'SelectedParentDetails_content' },
     h('div', { className: 'SelectedParentDetails_genes' }, genes.map(g => h(NeedsBarListItem, { icon: ICON[g], value: 0.5 })), h(ListItem, { icon: 'img/icons/Icon_ColourVariant.svg' }))));
 const column = (...inside) => h('div', { className: 'OffspringDisplay_root' }, h('header', null), h('div', { className: 'OffspringDisplay_content' }, ...inside));
@@ -186,7 +180,6 @@ test('a parent\'s average is the row above Longevity: the badges\' score, in the
     assert.deepEqual(average({ ...of('mothers'), state: {} }).slice(2, 4), [undefined, undefined], 'before the values come');
 });
 
-// the list to choose a parent from, as the game's render draws it
 const HEADINGS = [['0', '[AnimalList_Name]'], ['1'], ['3'], ['2'], ['4']].map(([headerId, label]) => ({ rootClassName: 'ParentDisplay_tab', label, headerId }));
 const mates = (n = 3, tabData = HEADINGS) => h('div', { className: 'ParentDisplay_root mother' }, h('div', { className: 'ParentDisplay_content' }, h('div', { className: 'ParentDisplay_selectionList' },
     h(Headers, { tabData }), h(ScrollPane, null, Array.from({ length: n }, (_, i) => h(ParentListItem, { context: ['compareMates', 'mothers', `animal_${i}_0`] }))))));

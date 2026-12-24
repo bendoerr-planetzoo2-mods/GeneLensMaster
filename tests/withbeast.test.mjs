@@ -1,10 +1,5 @@
-// Gene Lens Master's wiring (wire.js) on BEAST's own data layer and row helper (datacore.js, rowcore.js), over a fake
-// Trading list that behaves as BEAST's survey of the game found: a sort removes every row, the adds come about a second
-// later, and a row element knows only its slot. Checks the star follows its animal, nothing is marked before the
-// list is complete, and the dim is a row class kept through a sort.
-// Needs a BEAST checkout: BEAST=<path> (default ../BEAST beside this repo); skipped without one, unless CI or
-// BEAST_REQUIRED=1 is set: then it fails (tests/helpers/beast.mjs).
-// Run from the repo root:  node --test "tests/*.test.mjs"
+// The fake Trading list behaves as BEAST's survey of the game found: a sort removes every row, the adds come about a second
+// later, and a row element knows only its slot. BEAST=<path>, by default ../BEAST beside this repo.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { join, resolve } from 'node:path';
@@ -63,7 +58,6 @@ class El {
     }
 }
 
-// an animal on the Trading list; the four genes alike, so the gene score is 100 × g
 const animal = (name, g, price) => ({ species: '[Animal_Warthog]', name, gender: 1, colormorphLabel: '', auctionSource: 'Frontier',
     auctionPrice: price, auctionIsConservationCredits: false, isShoal: false, isExhibit: false,
     genes: { size: g, longevity: g, fertility: g, immunity: g } });
@@ -147,19 +141,17 @@ test('on BEAST\'s data layer and row helper: the star follows its animal through
     assert.ok(BEAST.ok, BEAST.why);
     const w = await world(4);
     if (!w.refresh) {
-        // BEAST's main has had refreshRowBadges since BEAST #42, so in CI its absence is a failure
+        // BEAST's main has refreshRowBadges, so in CI its absence is a failure
         assert.ok(!beastRequired(), 'this BEAST has no refreshRowBadges');
         t.skip('this BEAST has no refreshRowBadges');
         return;
     }
-    // the stored setting: dim below 60
     w.lens.start({ store: { get: () => ({ dimBelow: 60 }), set: () => Promise.resolve(true), onReady: fn => fn({ dimBelow: 60 }) } });
     w.fill([A, B, C, D]);
     w.advance(1000);
     assert.deepEqual(w.rowEls.map(el => w.name(el)), ['90', '70', '65', '40']);
     assert.deepEqual(w.rowEls.map(el => w.best(el)), [false, true, false, false], 'B starred');
     assert.deepEqual(w.rowEls.map(el => w.dim(el)), [false, false, false, true], 'D dimmed');
-    // a sort: every row removed; the adds come a second later; nothing marked meanwhile
     w.clear();
     w.advance(300);
     assert.ok(w.rowEls.every(el => !w.best(el) && !w.dim(el)), 'an unread list: no star, no dim');
@@ -169,7 +161,6 @@ test('on BEAST\'s data layer and row helper: the star follows its animal through
     assert.deepEqual(w.rowEls.map(el => w.name(el)), ['40', '65', '70', '90']);
     assert.deepEqual(w.rowEls.map(el => w.best(el)), [false, false, true, false], 'the star moved with B');
     assert.deepEqual(w.rowEls.map(el => w.dim(el)), [true, false, false, false], 'the dim moved with D');
-    // the control: a click to the next step (70) dims C too, at once
     w.lens.control.el.listeners.click();
     w.advance(200);
     assert.deepEqual(w.rowEls.map(el => w.dim(el)), [true, true, false, false]);

@@ -1,5 +1,3 @@
-// Gene Lens Master's badge: the animal read from BEAST's row (row.get, row.getAt), and the element it builds.
-// Run from the repo root:  node --test "tests/*.test.mjs"
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -20,7 +18,6 @@ class El {
 }
 const doc = { createElement: () => new El() };
 
-// a BEAST row over a flat map: "prop" and "genetics/<gene>/value"
 function row(screen, values) {
     return {
         screen,
@@ -81,7 +78,7 @@ test('exhibit and shoal animals: bars off where the game shows a dash', () => {
 });
 
 // genelens.css names the badge's classes for display: flex (no `.GeneLensMaster_badge *`), so every class
-// buildBadge makes must be in that rule, or its element lays out without display (Lilith, Old Man on #6)
+// buildBadge makes must be in that rule, or its element lays out without display
 test('every class the badge builds is in the stylesheet\'s display rule', () => {
     const css = readFileSync(new URL('../pack/GeneLensMaster/UI/UIGameface/css/mods/genelens.css', import.meta.url), 'utf8')
         .replace(/\/\*[\s\S]*?\*\//g, '');

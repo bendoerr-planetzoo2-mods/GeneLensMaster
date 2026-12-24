@@ -1,6 +1,3 @@
--- genelens.comparemates.lua: the letters of the two animals put beside the Compare Mates screen's data, the best mates, and
--- the list sorted by average.
--- Run from the repo root with Lua 5.3:  lua tests/lua/test_comparemates.lua
 local nChecks = 0
 local function eq(a, b, s)
 	nChecks = nChecks + 1
@@ -9,7 +6,6 @@ local function eq(a, b, s)
 	end
 end
 
--- the game: its data store, and the letters by id and kind
 local tStore, tAsked = {}, {}
 api = { ui2 = {
 	GetDataStoreContext = function(...) return table.concat({ ... }, "/") end,
@@ -24,7 +20,7 @@ local function gene(s)
 end
 local tGenes = {
 	["7/0"] = { tLongevity = gene("BCBBAABABDAB"), tSize = gene("BBABBBABBABB"), tFertility = gene("DAADBDBCBDAA"), tImmunity = gene("ADCACDDDABCC") },
-	["guid-1/2"] = { tLongevity = gene("AAAAAABBBBBB"), tFertility = gene("CCCCCCDDDDDD") },    -- an exhibit animal's two
+	["guid-1/2"] = { tLongevity = gene("AAAAAABBBBBB"), tFertility = gene("CCCCCCDDDDDD") },
 	["8/0"] = { tLongevity = gene("????????????"), tSize = gene("ABAB"), tFertility = "no", tImmunity = gene("ADCACDDDABCC") },
 	["9/0"] = { tLongevity = gene("ABCDABCDABCE") },
 }
@@ -40,7 +36,6 @@ package.preload["Helpers.CompareMatesUIUtils"] = function()
 	end }
 end
 
--- the game's module(...): a table that is the module and its environment's name
 function module(sName)
 	local t = {}
 	package.loaded[sName] = t
@@ -104,7 +99,6 @@ eq(M.Judge(letters("BCBBAABABDAB", "BBABBBABBABB", "DAADBDBCBDAA", "ADCACDDDABCC
 eq(M.Judge(tAllA, letters(A .. A, "", B .. B, ""), EXHIBIT), 1016, "an exhibit animal's two genes: 16 of 16")
 eq(M.Judge(tAllA, letters(A .. A, "", B .. B, B .. B), GENES), nil, "a gene isn't known")
 
--- the lists of a popup: { id, letters of the four genes }
 local function popupOf(tMothers, tFathers, bExhibit)
 	local popup = { tAdults = { tMother = {}, tFather = {} }, tMother = {}, tFather = {}, animalsAPI = "animals", exhibitsAPI = "exhibits", bHabitatSpecies = not bExhibit, tData = {} }
 	for sList, tAnimals in pairs({ tMother = tMothers, tFather = tFathers }) do
@@ -161,7 +155,6 @@ popup.tMother = popup.tAdults.tMother[1]
 M.Rank(popup)
 eq(ranks(popup, "fathers"), "b1=1 b2=2 b3=0", "exhibit animals: by their two genes")
 
--- the average's column
 local function order(p, sList)
 	local t = {}
 	for _, tMate in ipairs(p.tAdults[sList == "mothers" and "tMother" or "tFather"]) do
@@ -183,7 +176,6 @@ popup.tData = { b1 = grades("a", 1, nil, 0, nil), b2 = grades("b", 1, nil, 1, ni
 M.Sort(popup, true, true)
 eq(order(popup, "fathers"), "b2 b3 b1", "exhibit animals: their two genes")
 
--- the registration: the hooks on the game's popup, and the scripts on both pages
 local tMod, tHook, tSort = nil, nil, nil
 local Db = assert(loadfile("pack/GeneLensMaster/Main/database.genelensmasterluadatabase.lua"))("Database.GeneLensMasterLuaDatabase") or package.loaded["Database.GeneLensMasterLuaDatabase"]
 local tCall = {}
