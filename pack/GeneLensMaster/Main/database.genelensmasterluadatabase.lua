@@ -1,5 +1,3 @@
--- Registers Gene Lens Master with BEAST.
---
 -- The game runs this file without catching errors: take every global from _G before module(...),
 -- and only build tables at the top level.
 
@@ -9,7 +7,7 @@ local table  = global.table
 
 local Database = module(...)
 
-local bSortFailed = false    -- logged once
+local bSortFailed = false
 
 -- Only BEAST's names: the game calls any of its own hooks it finds here
 local BEASTEntry = {
@@ -18,14 +16,12 @@ local BEASTEntry = {
 			name = "GeneLensMaster",
 			version = "0.2.0",
 			needsBEAST = "0.1",
-			-- the dim level (wire.js)
 			store = { budget = 100, version = 1 },
 			overlay = "GeneLensMaster/UI/GeneLensMasterUI",
 			hub = { css = { "css/mods/genelens.css" }, scripts = { "js/mods/genelens/badges.js", "js/mods/genelens/popups.js" } },
 			park = { css = { "css/mods/genelens.css" }, scripts = { "js/mods/genelens/popups.js" } },
 		})
 	end,
-	-- Compare Mates (genelens.comparemates.lua)
 	AddBEASTHooks = function(fnAdd)
 		fnAdd({ module = "Editors.Animal.CompareMatesPopup", func = "_SetOffspringData", after = function(popup)
 			local CompareMates = global.require("GeneLens.CompareMates")

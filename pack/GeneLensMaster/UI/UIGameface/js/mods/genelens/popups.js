@@ -1,5 +1,3 @@
-// Entry for Genealogy and Compare Mates on both pages, loaded by BEAST: passes the game's parts to genealogy.js and
-// compare.js.
 import * as DataStoreComponent from '/js/common/components/DataStoreComponent.js';
 import { translate } from '/js/common/core/Localisation.js';
 import * as preact from '/js/common/lib/preact.js';

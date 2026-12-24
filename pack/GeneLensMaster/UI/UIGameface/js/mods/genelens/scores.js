@@ -7,8 +7,7 @@ function isNum(v) {
     return typeof v === 'number' && isFinite(v);
 }
 
-// Which genes count for this animal. The game shows a dash for size and immunity on exhibit animals
-// and for every gene on shoals.
+// The game shows a dash for size and immunity on exhibit animals and for every gene on shoals.
 export function relevantGenes(a) {
     if (a.isShoal) {
         return [];
@@ -19,7 +18,6 @@ export function relevantGenes(a) {
     return ['size', 'longevity', 'fertility', 'immunity'];
 }
 
-// Mean of the relevant genes, 0..100, or null when unknown.
 export function geneScore(a) {
     const genes = a.genes || {};
     const values = relevantGenes(a).map(k => genes[k]).filter(isNum);
@@ -29,7 +27,6 @@ export function geneScore(a) {
     return Math.round(values.reduce((s, v) => s + v, 0) / values.length * 100);
 }
 
-// Weighted for breeding: fertility matters most, then longevity, immunity.
 export function breederScore(a) {
     const genes = a.genes || {};
     const weights = a.isExhibit ? { fertility: 0.55, longevity: 0.45 } : { fertility: 0.4, longevity: 0.3, immunity: 0.3 };

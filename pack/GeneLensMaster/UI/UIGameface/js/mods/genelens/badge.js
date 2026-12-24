@@ -1,5 +1,4 @@
-// The score badge: reads the animal from a row and builds the element. The look is PZ2QoL's at fork commit 4b1a3b4
-// (ACKNOWLEDGMENTS.md).
+// The look is PZ2QoL's at fork commit 4b1a3b4 (ACKNOWLEDGMENTS.md).
 import { breederScore, geneScore, relevantGenes, scoreTier, valueIndex } from './scores.js';
 
 export const GENES = [
@@ -23,7 +22,6 @@ function toNumber(v) {
     return undefined;
 }
 
-// the animal from BEAST's row (row.get, row.getAt), as PZ2QoL's readAnimal reads it
 export function readAnimal(row) {
     // the game sends 0..1 (proven in PZ2QoL). A value outside it is unknown: its bar shows off and the scores leave it
     // out. Don't guess the scale per value: a 1% gene sent as 1 would read as 100%
@@ -56,7 +54,6 @@ function el(doc, className, text) {
     return e;
 }
 
-// what the badge shows, for tests and for its tooltip
 export function badgeData(a, screen) {
     const g = geneScore(a);
     const b = breederScore(a);

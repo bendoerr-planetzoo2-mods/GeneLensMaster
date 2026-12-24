@@ -1,11 +1,9 @@
-// The dim control: a chip that shows the dim level; a click steps through DIM_STEPS.
 import { DIM_STEPS, nextDim } from './lens.js';
 
 export function dimLabel(n) {
     return `Gene Lens Master: dim ${n > 0 ? `below ${n}` : 'off'}`;
 }
 
-// doc: the document; onPick(n): the step clicked to. Returns { el, show(n) }
 export function createControl(doc, onPick) {
     const el = doc.createElement('div');
     el.className = 'GeneLensMaster_control';

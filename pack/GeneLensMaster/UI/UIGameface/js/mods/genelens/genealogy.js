@@ -1,6 +1,3 @@
-// The game's Genealogy screen: an Overall row, letters for all four genes with the bad ones marked, and the Birth
-// Certificate cut to its Source row. popups.js passes the game's parts in.
-//
 // The game sends the letters of all four genes but draws only Fertility's and Immunity's:
 // genealogy/genetics/<gene>/genes/gene0..gene5, each "AB", one letter from each strand.
 import { attributesOf, childrenOf, find, redraw } from './redraw.js';
@@ -28,7 +25,6 @@ export function isBadLetter(gene, letter) {
     return (gene === 'longevity' || gene === 'size') && (letter === 'C' || letter === 'D');
 }
 
-// the badges' gene score (0..100) of the values one of these screens has, or null before they come
 export function overallOf(values, isExhibit = false) {
     const genes = {};
     for (const gene of GENES) genes[gene] = values[gene];
@@ -36,13 +32,10 @@ export function overallOf(values, isExhibit = false) {
     return geneScore({ genes, isExhibit });
 }
 
-// the rows, as components. game: { preact, DataStoreComponent, bindDSPropsToState, InnerPanel, ListItem,
-// NeedsBarListItem, NeedsBarListItemDS, StatItem, getRewardColourMod, stringLiteral }, all the game's own
 export function createRows(game) {
     const { preact, DataStoreComponent, bindDSPropsToState, InnerPanel, ListItem, NeedsBarListItem, NeedsBarListItemDS, StatItem, getRewardColourMod, stringLiteral } = game;
     const h = preact.h;
 
-    // the game's bar row; props.context: genealogy/genetics
     const Overall = DataStoreComponent.decorate(class extends preact.Component {
         onContextChanged(context, dataHelper) {
             if (!context) return;
@@ -73,8 +66,6 @@ export function createRows(game) {
         return h(StatItem, { rootClassName: 'GeneTag_root', modifiers: TAG, label: text || '' }, isBadPair(gene, pair) && h('span', { className: 'GeneLensMaster_badPair' }));
     };
 
-    // the game's GeneticIdentity (its bar row and six letter pairs), with what is bad marked; props.context:
-    // genealogy/genetics/<props.gene>
     const GeneRow = DataStoreComponent.decorate(class extends preact.Component {
         onContextChanged(context, dataHelper) {
             if (!context) return;
@@ -108,7 +99,6 @@ const geneOf = v => {
     return Array.isArray(context) ? context[context.length - 1] : undefined;
 };
 
-// the game's popup with its left column put together again; false when it isn't the one this was written for
 export function rebuild(popup, h, { Overall, GeneRow, SourceRow }) {
     const left = find(popup, LEFT);
     const [, , panel, certificate] = childrenOf(left);
