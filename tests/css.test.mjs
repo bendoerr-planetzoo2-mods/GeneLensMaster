@@ -27,7 +27,7 @@ test('what is bad is drawn in the game\'s negative color, which the player can c
 
 test('the average\'s column takes its room from the name\'s heading, so the genes\' headings stay where the game has them', () => {
     const width = selector => Number(/(?:^|\s)width: ([\d.]+)rem;/.exec(body(selector))[1]);
-    const column = width('.ParentDisplay_tab.GeneLensMaster_averageTab') + 0.5555555556;    // and the game's space between two
+    const column = width('.ParentDisplay_tab.GeneLensMaster_averageTab') + 0.5555555556;
     assert.ok(Math.abs(width('.ParentDisplay_tab.nameTab.GeneLensMaster_nameTab') + column - 14) < 1e-6);
     assert.ok(Math.abs(width('.ParentDisplay_tab.nameTab.exhibit.GeneLensMaster_nameTab') + column - 22.0555555556) < 1e-6);
 });

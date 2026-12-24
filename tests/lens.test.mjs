@@ -1,5 +1,3 @@
-// Gene Lens Master's page-wide parts (lens.js), the star on the badge (badge.js) and the dim control (control.js):
-// the best value and the dim only on a complete list, from the data layer's records.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DIM_CLASS, DIM_STEPS, bestKeyOf, createLens, dimOf, nextDim } from '../pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/lens.js';
@@ -19,7 +17,6 @@ class El {
 }
 const doc = { createElement: () => new El() };
 
-// a data layer record: key and values, as BEAST's datacore gives them
 function record(key, genes, price, more = {}) {
     const values = { id: key, isShoal: false, isExhibit: false, auctionPrice: price, auctionIsConservationCredits: false, ...more };
     ['size', 'longevity', 'fertility', 'immunity'].forEach((g, i) => { values[`genetics/${g}/value`] = genes[i]; });
@@ -27,7 +24,7 @@ function record(key, genes, price, more = {}) {
 }
 const asRow = (screen, r) => ({ screen, key: r.key, get: p => r.values[p], getAt: (path, p) => r.values[`${path.join('/')}/${p}`] });
 
-// gene scores 90 / 70 / 65 / 40; value index = score per 1,000 cash
+// V: the value index, gene score per 1,000 cash
 const LIST = [
     record('A', [0.9, 0.9, 0.9, 0.9], 3000),   // 90, V 30
     record('B', [0.7, 0.7, 0.7, 0.7], 1000),   // 70, V 70: the best
@@ -66,7 +63,6 @@ test('nothing marked before the list is complete; then the star on the best and 
     assert.deepEqual(LIST.map(r => f.lens.rowClass(asRow('market', r), readAnimal(asRow('market', r)))), [null, null, null, DIM_CLASS]);
     assert.equal(f.lens.isBest(asRow('storage', LIST[1])), false, 'Trading only');
     assert.equal(f.lens.rowClass(asRow('storage', LIST[3]), readAnimal(asRow('storage', LIST[3]))), null, 'Trading only');
-    // a re-read that changes nothing for the star: no refresh
     f.lens.onList({ epoch: 1, complete: true, changed: ['C'] });
     assert.equal(f.refreshes, 1);
     // a sort: a new epoch, incomplete; the star and the dim go until the read completes

@@ -1,4 +1,3 @@
-// Gene Lens Master's badge: the animal read from BEAST's row (row.get, row.getAt), and the element it builds.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -19,7 +18,6 @@ class El {
 }
 const doc = { createElement: () => new El() };
 
-// a BEAST row over a flat map: "prop" and "genetics/<gene>/value"
 function row(screen, values) {
     return {
         screen,
