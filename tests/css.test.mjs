@@ -1,7 +1,6 @@
 // Gene Lens Master's stylesheet writes nothing Gameface doesn't support: no var() fallback, and no variable inside a
 // shorthand such as border-color or border (as Trade Center Master's and BEAST's tests; the game writes neither form).
 // Chrome draws both, so a preview there doesn't show the mistake.
-// Run from the repo root:  node --test "tests/*.test.mjs"
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

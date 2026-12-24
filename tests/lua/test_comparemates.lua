@@ -1,6 +1,5 @@
 -- genelens.comparemates.lua: the letters of the two animals put beside the Compare Mates screen's data, the best mates, and
 -- the list sorted by average.
--- Run from the repo root with Lua 5.3:  lua tests/lua/test_comparemates.lua
 local nChecks = 0
 local function eq(a, b, s)
 	nChecks = nChecks + 1

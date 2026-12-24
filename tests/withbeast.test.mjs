@@ -4,7 +4,6 @@
 // list is complete, and the dim is a row class kept through a sort.
 // Needs a BEAST checkout: BEAST=<path> (default ../BEAST beside this repo); skipped without one, unless CI or
 // BEAST_REQUIRED=1 is set: then it fails (tests/helpers/beast.mjs).
-// Run from the repo root:  node --test "tests/*.test.mjs"
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { join, resolve } from 'node:path';
@@ -147,7 +146,7 @@ test('on BEAST\'s data layer and row helper: the star follows its animal through
     assert.ok(BEAST.ok, BEAST.why);
     const w = await world(4);
     if (!w.refresh) {
-        // BEAST's main has had refreshRowBadges since BEAST #42, so in CI its absence is a failure
+        // BEAST's main has refreshRowBadges, so in CI its absence is a failure
         assert.ok(!beastRequired(), 'this BEAST has no refreshRowBadges');
         t.skip('this BEAST has no refreshRowBadges');
         return;

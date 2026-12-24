@@ -1,7 +1,6 @@
 // Gene Lens Master's wiring (wire.js) with fake BEAST modules: the dim control shown only while Trading has rows,
 // and the setting's writes to the page store (a click before the slot loads, two quick clicks with the first
-// refused; Kitten on GeneLens#2).
-// Run from the repo root:  node --test "tests/*.test.mjs"
+// refused).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { wireGeneLens } from '../pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/wire.js';
@@ -87,7 +86,7 @@ test('the stored setting loads; a click writes the next step', async () => {
     assert.equal(f.chip().textContent, 'Gene Lens Master: dim below 70');
 });
 
-test('a click before the slot loads is kept, and written once it has; no jump back (Kitten on GeneLens#2)', async () => {
+test('a click before the slot loads is kept, and written once it has; no jump back', async () => {
     const f = fake();
     f.wired.start({ store: f.store });
     f.chip().click();
@@ -99,7 +98,7 @@ test('a click before the slot loads is kept, and written once it has; no jump ba
     assert.equal(f.reports.filter(r => r.startsWith('warn')).length, 0);
 });
 
-test('two quick clicks, the first refused: no roll-back while the newer write is out; its refusal rolls back (Kitten on GeneLens#2)', async () => {
+test('two quick clicks, the first refused: no roll-back while the newer write is out; its refusal rolls back', async () => {
     const f = fake();
     f.wired.start({ store: f.store });
     f.load({ dimBelow: 50 });

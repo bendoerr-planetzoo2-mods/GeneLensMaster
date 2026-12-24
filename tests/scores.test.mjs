@@ -1,7 +1,6 @@
 // Gene Lens Master's scores against PZ2QoL's: the fixtures of PZ2QoL's tests/scores.test.mjs (fork commit 4b1a3b4)
 // for the functions Gene Lens ports, and, when PZ2QOL points at a clone of the fork, the same answers as
 // PZ2QoL's own scores.js over a grid of animals.
-// Run from the repo root:  node --test "tests/*.test.mjs"
 //   PZ2QOL=<fork clone> node --test "tests/*.test.mjs"     (adds the comparison with PZ2QoL's code)
 import test from 'node:test';
 import assert from 'node:assert/strict';

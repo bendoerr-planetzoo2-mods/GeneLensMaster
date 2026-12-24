@@ -1,6 +1,5 @@
 // Gene Lens Master on the game's Genealogy screen (genealogy.js), over nodes in the shape of the game's preact and
 // stand-ins for the game's components.
-// Run from the repo root:  node --test "tests/*.test.mjs"
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createGenealogy, createRows, isBadLetter, isBadPair, overallOf, pairOf, rebuild } from '../pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/genealogy.js';
@@ -33,7 +32,7 @@ const all = (v, pred) => (v && typeof v === 'object' ? [...(pred(v) ? [v] : []),
 
 // the game's popup, as its render draws it
 const G = ['genealogy', 'genetics'];
-const certificate = () => h(AnimalCertificate, { name: lit('Themba'), source: lit('City Zoo'), rewardTier: 0 });
+const certificate = () => h(AnimalCertificate, { name: lit('Theo'), source: lit('City Zoo'), rewardTier: 0 });
 const popup = (panel, ...below) => h('modal', { rootClassName: 'GenealogyPopup_root', header: '[GENEALOGY]' },
     h('div', { className: 'GenealogyPopup_content' }, h('div', { className: 'GenealogyPopup_rightBg' }),
         h('div', { className: 'GenealogyPopup_left' }, h('button', null), h('status', null), panel, ...(below.length ? below : [certificate()])),
@@ -98,7 +97,7 @@ test('a left column this wasn\'t written for stays the game\'s', () => {
     other.children[2].attributes.context = [...G, 'resilience'];
     const popups = {
         more: popup(more), swapped: popup(swapped), other: popup(other), none: popup(h(InnerPanel, null)),
-        'another certificate': popup(gamePanel(), h(AnimalCertificate, { name: lit('Themba') })),
+        'another certificate': popup(gamePanel(), h(AnimalCertificate, { name: lit('Theo') })),
         'one more below': popup(gamePanel(), certificate(), h('button', null)),
     };
     for (const [name, p] of Object.entries(popups)) {

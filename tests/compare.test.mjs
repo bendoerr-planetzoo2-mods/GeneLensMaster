@@ -1,6 +1,5 @@
 // Gene Lens Master on the game's Compare Mates screen (compare.js), over nodes in the shape of the game's preact and
 // stand-ins for the game's components.
-// Run from the repo root:  node --test "tests/*.test.mjs"
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
