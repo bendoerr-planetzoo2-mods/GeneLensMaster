@@ -56,6 +56,8 @@ Read this first. Updated: 2026-12-23.
 | Test (Node 22+) | `node --test "tests/*.test.mjs"` (`withbeast.test.mjs` runs on a BEAST checkout: `BEAST=<path>`, default `../BEAST`) |
 | Lua tests (Lua 5.3) | `<cobra-tools>\modules\formats\utils\luadec\lua.exe tests/lua/test_comparemates.lua` |
 | Compare the scores with PZ2QoL's own code | set `PZ2QOL` to a clone of `bendoerr/planet-zoo-2-mods`, then `node --test "tests/*.test.mjs"` |
+| Test builds | Every push to `main` whose tests pass publishes the pack as a pre-release, `v<version>.<yymmddhhmmss>` (the commit's time, UTC). The version in the game does not change (`.github/workflows/ci.yml`, job `pack`, which runs BEAST's `pack.yml`) |
+| Cut a release | 1. Bump `version` in `pack/GeneLensMaster/Main/database.genelensmasterluadatabase.lua` in a pull request and merge it. 2. Preview: `gh workflow run release.yml -f tag=vX.Y.Z`, then read the run summary. 3. The owner pushes the tag on `main`: `git fetch origin && git tag vX.Y.Z origin/main && git push origin vX.Y.Z`. The release publishes only once CI on that commit has passed, and waits up to 20 minutes for a run still going |
 
 ## 5. Layout
 
