@@ -49,7 +49,7 @@ Results and ranks ignore mutation. In habitat animals, it spoils about 1 in 5 of
 
 ## Genealogy
 
-Habitat animals only. Press **View Genealogy** on an animal's Studbook tab. Or open **Management** > **Animals**, tick an animal and press the round button at the bottom left.
+Habitat animals only. Press **View Genealogy** on an animal's Studbook tab (the family tree icon). Or open **Management** > **Animals**, tick an animal and press the round button at the bottom left.
 
 <img src="images/genealogy.png" width="400" alt="Genes on the Genealogy screen: Overall, the letters of four genes with red letters and outlined doubles, and Source.">
 
