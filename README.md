@@ -96,6 +96,9 @@ Whatever keeps a gene from 100%. For Fertility and Immunity, that's the same let
 **Where did the Birth Certificate go?**<br>
 It's one row now, to make room. The name and species are at the top of the screen anyway.
 
+**Why is there a DLL in it?**<br>
+The game keeps the colormorph gene to itself. Gene Lens Master's DLL, `native\genelensmaster.dll`, reads it from the game's memory and changes nothing there. If your antivirus removes it, only the colormorphs go missing.
+
 **Does it change my save?**<br>
 No, it only shows you things. The dim level is kept in your player profile.
 
@@ -111,12 +114,14 @@ Gene Lens Master is a BEAST mod: a Lua entry that registers it, and JavaScript a
 |---|---|
 | `pack/GeneLensMaster/Main/database.genelensmasterluadatabase.lua` | Registers the mod with BEAST |
 | `pack/GeneLensMaster/Main/genelens.comparemates.lua` | Sends the Compare Mates screen the letters of both parents and the best mates, and sorts its lists by average |
+| `pack/GeneLensMaster/Main/genelens.color.lua`, `genelens.colorgene.lua` | Send both screens the colormorph gene, and read it with the DLL |
+| `pack/GeneLensMaster/native/genelensmaster.pas` | The DLL's source, in Pascal |
 | `pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/` | The scores, the badge, the star and the dim, the Genealogy and Compare Mates screens, and the wiring to BEAST |
 | `pack/GeneLensMaster/UI/UIGameface/css/mods/genelens.css` | The look of the badge and of what the Genealogy and Compare Mates screens gain |
 | `tests/` | Node tests, and Lua tests in `tests/lua/` |
 | `docs/brand/` | The logo, colours and typefaces |
 
-**Build:** use BEAST's `tools/build_pack.py` from a BEAST checkout, with `--src` pointing at `pack/GeneLensMaster`. [AGENTS.md](AGENTS.md) has the full command.
+**Build:** use BEAST's `tools/build_pack.py` from a BEAST checkout, with `--src` pointing at `pack/GeneLensMaster`. The DLL needs [Free Pascal](https://www.freepascal.org) 3.2.2. [AGENTS.md](AGENTS.md) has the full command.
 
 **Test** (Node 22 or later):
 

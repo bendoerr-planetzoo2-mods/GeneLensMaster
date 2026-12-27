@@ -4,7 +4,9 @@
 -- compareMates/<mothers|fathers>/<animal>/genelensRank
 --     1 for the best mates of the parent chosen on the other side, 2 for the second best, else 0;
 --     ties share it
--- The game deletes both when the screen closes.
+-- compareMates/<mothers|fathers>/<animal>/genelensMorph
+--     how many percent of its young with that parent would show a colormorph
+-- The game deletes all of it when the screen closes.
 
 local global  = _G
 local api     = global.api
@@ -40,6 +42,14 @@ local function lettersOf(tGene)
 	return table.concat(tOut)
 end
 
+local function colorOf(popup, tAnimal)
+	local nEntityID = require("Helpers.CompareMatesUIUtils").nEntityID
+	if not popup.bHabitatSpecies or type(tAnimal) ~= "table" or tAnimal.nIDType ~= nEntityID then
+		return ""
+	end
+	return require("GeneLens.Color").Letters(tAnimal.nID, popup.animalsAPI)
+end
+
 local function ask(popup, sHelper, tAnimal)
 	if type(tAnimal) ~= "table" or tAnimal.nID == nil then
 		return nil
@@ -64,7 +74,9 @@ function CompareMates.Send(popup)
 		for _, sGene in ipairs(GENES) do
 			api.ui2.SetDataStoreElement(context, sWho .. "_" .. string.lower(sGene), tLetters[sGene])
 		end
+		api.ui2.SetDataStoreElement(context, sWho .. "_color", colorOf(popup, popup[sParent]))
 	end
+	require("GeneLens.Color").SendNames(context, popup.sSpecies, popup.animalsDataHelpersAPI.Gender_Female, popup.animalsAPI)
 end
 
 local function genesFor(popup)
@@ -111,6 +123,7 @@ function CompareMates.Rank(popup)
 	for _, sParent in pairs(PARENTS) do
 		local tOther = popup[sParent == "tMother" and "tFather" or "tMother"]
 		local tOthers = isFertile(popup, tOther) and genesOf(popup, tOther) or nil
+		local sOther = tOthers and colorOf(popup, tOther) or ""
 		local tMates, tScores, nFirst, nSecond = popup.tAdults[sParent], {}, 0, 0
 		for i, tMate in ipairs(tMates) do
 			local nScore = tOthers and isFertile(popup, tMate) and CompareMates.Judge(tOthers, genesOf(popup, tMate), genesFor(popup)) or 0
@@ -125,6 +138,8 @@ function CompareMates.Rank(popup)
 			local context = popup:_GetAnimalDataStoreContext(tMate.nID, tMate.nIDType, sParent == "tFather")
 			local nScore = tScores[i]
 			api.ui2.SetDataStoreElement(context, "genelensRank", nScore == 0 and 0 or nScore == nFirst and 1 or nScore == nSecond and 2 or 0)
+			local nMorph = sOther ~= "" and isFertile(popup, tMate) and require("GeneLens.Color").Odds(popup.sSpecies, sOther, colorOf(popup, tMate)) or 0
+			api.ui2.SetDataStoreElement(context, "genelensMorph", nMorph)
 		end
 	end
 end

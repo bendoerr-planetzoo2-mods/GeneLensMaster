@@ -23,6 +23,9 @@ local BEASTEntry = {
 		})
 	end,
 	AddBEASTHooks = function(fnAdd)
+		fnAdd({ module = "Editors.Animal.GenealogyPopup", func = "_SetAnimalData", after = function(popup)
+			global.require("GeneLens.Color").SendAnimal(popup)
+		end })
 		fnAdd({ module = "Editors.Animal.CompareMatesPopup", func = "_SetOffspringData", after = function(popup)
 			local CompareMates = global.require("GeneLens.CompareMates")
 			CompareMates.Send(popup)

@@ -1,6 +1,7 @@
 // For each gene, a young gets one whole strand from each parent: four equally likely young. Mutation, about 1% a letter, is
 // left out. The letters, ranks and sort come from genelens.comparemates.lua. A gene keeps the game's row if a parent's
-// letters are unknown.
+// letters are unknown. Then the color morph gene isn't shown, since the game has no row for it.
+import { COLOR_ICON, COLOR_LABEL, MORPHS, carriedBy, counts, createMorphBoxes, namesOf, oddsOf, onStrand, shownBy } from './color.js';
 import { isBadLetter, isBadPair, overallOf } from './genealogy.js';
 import { attributesOf, childrenOf, find, redraw } from './redraw.js';
 
@@ -59,7 +60,7 @@ export function createCompareParts(game) {
     const Mate = DataStoreComponent.decorate(class extends preact.Component {
         onContextChanged(context, dataHelper) {
             if (!context) return;
-            bindDSPropsToState(this, context, dataHelper, [...Object.values(GENES).map(({ gene }) => gene), 'longevityLowPoint', 'longevityHighPoint', 'genelensRank']);
+            bindDSPropsToState(this, context, dataHelper, [...Object.values(GENES).map(({ gene }) => gene), 'longevityLowPoint', 'longevityHighPoint', 'genelensRank', 'genelensMorph']);
             dataHelper.getAllPropertiesNow();
         }
 
@@ -70,6 +71,8 @@ export function createCompareParts(game) {
             return h('div', { className: 'GeneLensMaster_mate' },
                 props.row,
                 best && h('div', { className: `GeneLensMaster_best ${best}` }),
+                state.genelensMorph > 0 && h('div', { className: 'GeneLensMaster_mateMorph' }, h(IconBadge, { modifiers: 'tiny trafficLightIconBackground positive', src: COLOR_ICON }),
+                    h('div', { className: 'GeneLensMaster_mateMorphChance' }, translate(percent(state.genelensMorph)))),
                 score !== null && h('div', { className: `ParentListItem_gene GeneLensMaster_mateAverage${props.isExhibit ? ' exhibit' : ''}` },
                     h(IconBadge, { modifiers: `tiny trafficLightIconBackground ${color}`, src: AVERAGE_ICON }),
                     h('div', { className: 'ParentListItem_genePercentage' }, translate(percent(score)))));
@@ -98,21 +101,55 @@ export function createCompareParts(game) {
         }
     });
 
-    const matrix = (gene, mother, father) => h('div', { className: 'GeneLensMaster_matrix' },
+    const colorStrand = (names, letters, who) => h('div', { className: `GeneLensMaster_strand ${who}` },
+        [...letters].map((x, i) => h('div', { className: `GeneLensMaster_letter ${counts(names, x, i) ? 'GeneLensMaster_good' : 'GeneLensMaster_idle'}` }, x)));
+    const chance = value => h(StatItem, value > 0 ? { rootClassName: 'GeneLensMaster_result', label: percentage_prop_floor(value), status: ColourModifier.Positive }
+        : { rootClassName: 'GeneLensMaster_result', label: percentage_prop_floor(value), modifiers: 'faded labelColor brown' });
+    const colorResult = (names, strands) => {
+        const shown = names[shownBy(names, strands)], carried = carriedBy(names, strands);
+        return h('div', { className: 'GeneLensMaster_morph' }, shown && h(StatItem, { label: stringLiteral(shown), status: ColourModifier.Positive }),
+            (carried.length > 0 || !shown) && h('div', { className: 'GeneLensMaster_carried' }, carried.length ? `Carrier: ${carried.join(', ')}` : 'None'));
+    };
+    // a parent's strand, and under it the morphs it passes on
+    const namedStrand = (names, letters, who) => h('div', { className: 'GeneLensMaster_named' }, colorStrand(names, letters, who),
+        h('div', { className: 'GeneLensMaster_carried' }, onStrand(names, letters).join(', ') || '–'));
+
+    const morphBoxes = createMorphBoxes({ h, StatItem });
+    // props: { context: LETTERS, who }: a parent's pair for each morph of its species, under its coat
+    const Morphs = DataStoreComponent.decorate(class extends preact.Component {
+        onContextChanged(context, dataHelper) {
+            if (!context) return;
+            bindDSPropsToState(this, context, dataHelper, [`${this.props.who}_color`, ...MORPHS]);
+            dataHelper.getAllPropertiesNow();
+        }
+
+        render(props, state) {
+            const strands = strandsOf(state[`${props.who}_color`]);
+            const boxes = strands ? morphBoxes(namesOf(state, translate), strands) : [];
+            return h('div', { className: boxes.length ? 'GeneLensMaster_morphs' : 'GeneLensMaster_noColor' }, boxes);
+        }
+    });
+
+    // draw(letters, who): a strand; young(m, f): what a young's box holds under its strands
+    const table = (mother, father, draw, young) => h('div', { className: 'GeneLensMaster_matrix' },
         h('div', { className: 'GeneLensMaster_line' }, h('div', { className: 'GeneLensMaster_mother' }),
-            father.map(f => h('div', { className: 'GeneLensMaster_father' }, h(GenderIndicator, { gender: EAnimalGender.Male }), strand(gene, f, 'father')))),
+            father.map(f => h('div', { className: 'GeneLensMaster_father' }, h(GenderIndicator, { gender: EAnimalGender.Male }), draw(f, 'father')))),
         mother.map(m => h('div', { className: 'GeneLensMaster_line' },
-            h('div', { className: 'GeneLensMaster_mother' }, h(GenderIndicator, { gender: EAnimalGender.Female }), strand(gene, m, 'mother')),
-            father.map(f => h('div', { className: 'GeneLensMaster_young' },
-                h('div', { className: 'GeneLensMaster_pair' }, strand(gene, m, 'mother'), strand(gene, f, 'father'),
-                    [...m].map((x, i) => isBadPair(gene, x + f[i]) && h('span', { className: 'GeneLensMaster_same', style: { left: `${PAD + i * LETTER}rem` } }))),
-                result(youngOf(gene, m, f)))))));
+            h('div', { className: 'GeneLensMaster_mother' }, h(GenderIndicator, { gender: EAnimalGender.Female }), draw(m, 'mother')),
+            father.map(f => h('div', { className: 'GeneLensMaster_young' }, young(m, f))))));
+    const matrix = (gene, mother, father) => table(mother, father, (s, who) => strand(gene, s, who), (m, f) => [
+        h('div', { className: 'GeneLensMaster_pair' }, strand(gene, m, 'mother'), strand(gene, f, 'father'),
+            [...m].map((x, i) => isBadPair(gene, x + f[i]) && h('span', { className: 'GeneLensMaster_same', style: { left: `${PAD + i * LETTER}rem` } }))),
+        result(youngOf(gene, m, f))]);
+    const colorMatrix = (names, mother, father) => h('div', { className: 'GeneLensMaster_colorMatrix' }, table(mother, father, (s, who) => namedStrand(names, s, who), (m, f) => [
+        h('div', { className: 'GeneLensMaster_pair' }, colorStrand(names, m, 'mother'), colorStrand(names, f, 'father')),
+        colorResult(names, [m, f])]));
 
     // the young's gene rows; props: { context: LETTERS, rows: the game's own rows }
     const Young = DataStoreComponent.decorate(class extends preact.Component {
         onContextChanged(context, dataHelper) {
             if (!context) return;
-            bindDSPropsToState(this, context, dataHelper, Object.values(GENES).flatMap(({ gene }) => [`mother_${gene}`, `father_${gene}`]));
+            bindDSPropsToState(this, context, dataHelper, [...Object.values(GENES).flatMap(({ gene }) => [`mother_${gene}`, `father_${gene}`]), 'mother_color', 'father_color', ...MORPHS]);
             dataHelper.getAllPropertiesNow();
         }
 
@@ -124,14 +161,24 @@ export function createCompareParts(game) {
                 const mother = strandsOf(state[`mother_${gene}`]), father = strandsOf(state[`father_${gene}`]);
                 if (!mother || !father) return row;
                 const on = state.on === gene;
-                if (on) open = { gene, label, mother, father };
+                if (on) open = { gene, label, grid: matrix(gene, mother, father) };
                 const values = mother.flatMap(m => father.map(f => youngOf(gene, m, f))).sort((a, b) => a - b);
                 return h(ListItem, { rootClassName: `GeneLensMaster_results${on ? ' GeneLensMaster_on' : ''}`, modifiers: 'dimFill flex1 hideLabelContainer', icon,
                     rightInternalChildren: values.map(result), userData: gene, onHoverChanged: this.onHover });
             });
+            const names = namesOf(state, translate), mother = strandsOf(state.mother_color), father = strandsOf(state.father_color);
+            if (mother && father && names.some(Boolean)) {
+                const on = state.on === 'color';
+                if (on) open = { gene: 'color', label: COLOR_LABEL, grid: colorMatrix(names, mother, father) };
+                const odds = oddsOf(names, mother, father);
+                for (const { name, chance: value } of odds.length ? odds : [{ chance: 0 }]) {
+                    rows.push(h(ListItem, { rootClassName: `GeneLensMaster_colorRow${on ? ' GeneLensMaster_on' : ''}`, modifiers: 'dimFill flex1', icon: COLOR_ICON,
+                        label: name ? stringLiteral(name) : COLOR_LABEL, rightInternalChildren: chance(value), userData: 'color', onHoverChanged: this.onHover }));
+                }
+            }
             // under all the rows, whichever is pointed at, so the others stay in view
             return h('div', { className: YOUNG_GENES }, rows, open && h(TooltipContainer, { key: open.gene, target: this, position: TooltipPosition.Bottom,
-                tooltipHeader: open.label, modifiers: 'noMaxWidth' }, matrix(open.gene, open.mother, open.father)));
+                tooltipHeader: open.label, modifiers: 'noMaxWidth' }, open.grid));
         }
 
         onHover = (hover, gene) => {
@@ -140,7 +187,7 @@ export function createCompareParts(game) {
         };
     });
 
-    return { Mate, Strands, Young, averageRow };
+    return { Mate, Morphs, Strands, Young, averageRow };
 }
 
 const geneOf = row => (GENES[attributesOf(row).icon] || {}).gene;
@@ -163,15 +210,16 @@ export function addAverages(display, component, h, { Mate }) {
     return true;
 }
 
-export function addStrands(details, component, h, { Strands, averageRow }) {
+export function addStrands(details, component, h, { Morphs, Strands, averageRow }) {
     const box = find(details, PARENT_GENES);
     const rows = childrenOf(box).filter(geneOf);
     const list = (component.props.context || [])[1];
     if (!rows.length || (list !== 'mothers' && list !== 'fathers')) return false;
-    const strands = rows.map(row => h(Strands, { context: LETTERS, who: list === 'mothers' ? 'mother' : 'father', gene: geneOf(row) }));
+    const who = list === 'mothers' ? 'mother' : 'father';
+    const strands = rows.map(row => h(Strands, { context: LETTERS, who, gene: geneOf(row) }));
     const average = averageRow(component.state, component.props.isExhibit);
     rows.forEach((row, i) => { row.children = [...childrenOf(row), strands[i]]; });
-    box.children = [average, ...childrenOf(box)];
+    box.children = [average, ...childrenOf(box), h(Morphs, { context: LETTERS, who })];
     return true;
 }
 

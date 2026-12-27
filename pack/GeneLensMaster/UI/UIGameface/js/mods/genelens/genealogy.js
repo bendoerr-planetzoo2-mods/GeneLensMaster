@@ -1,5 +1,6 @@
 // The game sends the letters of all four genes but draws only Fertility's and Immunity's:
 // genealogy/genetics/<gene>/genes/gene0..gene5, each "AB", one letter from each strand.
+import { COLOR_ICON, COLOR_LABEL, MORPHS, carriedBy, createMorphBoxes, namesOf, shownBy } from './color.js';
 import { attributesOf, childrenOf, find, redraw } from './redraw.js';
 import { geneScore } from './scores.js';
 
@@ -33,7 +34,7 @@ export function overallOf(values, isExhibit = false) {
 }
 
 export function createRows(game) {
-    const { preact, DataStoreComponent, bindDSPropsToState, InnerPanel, ListItem, NeedsBarListItem, NeedsBarListItemDS, StatItem, getRewardColourMod, stringLiteral } = game;
+    const { preact, DataStoreComponent, bindDSPropsToState, InnerPanel, ListItem, NeedsBarListItem, NeedsBarListItemDS, StatItem, getRewardColourMod, stringLiteral, translate } = game;
     const h = preact.h;
 
     const Overall = DataStoreComponent.decorate(class extends preact.Component {
@@ -81,6 +82,27 @@ export function createRows(game) {
         }
     });
 
+    const morphBoxes = createMorphBoxes({ h, StatItem });
+    const BOXES = 3;    // in the one row that the screen has room for
+    // the color morph gene; props: { context: genealogy/genelens }
+    const ColorRow = DataStoreComponent.decorate(class extends preact.Component {
+        onContextChanged(context, dataHelper) {
+            if (!context) return;
+            bindDSPropsToState(this, context, dataHelper, ['color', ...MORPHS]);
+            dataHelper.getAllPropertiesNow();
+        }
+
+        render(props, state) {
+            const names = namesOf(state, translate), letters = /^[A-D]{12}$/.test(state.color) ? state.color : '';
+            if (!letters || !names.some(Boolean)) return h('div', { className: 'GeneLensMaster_noColor' });
+            const strands = [letters.slice(0, 6), letters.slice(6)], boxes = morphBoxes(names, strands, BOXES);
+            return h('div', { className: 'GeneticIdentity_root' },
+                h(ListItem, { rootClassName: 'GeneticIdentity_needsBar GeneLensMaster_colorHead', modifiers: 'dimFill', focusable: false, icon: COLOR_ICON, label: COLOR_LABEL,
+                    value: names[shownBy(names, strands)] || (carriedBy(names, strands).length ? 'Carrier' : 'None'), noTranslateValue: true }),
+                boxes.length > 0 && h('div', { className: 'GeneticIdentity_content' }, h('div', { className: 'GeneLensMaster_morphs' }, boxes)));
+        }
+    });
+
     // what is left of the Birth Certificate: its Source row, with the medal if the animal has one. The top of the
     // screen already shows the rest
     const SourceRow = props => {
@@ -91,7 +113,7 @@ export function createRows(game) {
         }));
     };
 
-    return { Overall, GeneRow, SourceRow };
+    return { ColorRow, Overall, GeneRow, SourceRow };
 }
 
 const geneOf = v => {
@@ -99,7 +121,7 @@ const geneOf = v => {
     return Array.isArray(context) ? context[context.length - 1] : undefined;
 };
 
-export function rebuild(popup, h, { Overall, GeneRow, SourceRow }) {
+export function rebuild(popup, h, { ColorRow, Overall, GeneRow, SourceRow }) {
     const left = find(popup, LEFT);
     const [, , panel, certificate] = childrenOf(left);
     const kids = childrenOf(panel);
@@ -108,9 +130,10 @@ export function rebuild(popup, h, { Overall, GeneRow, SourceRow }) {
     const { source, rewardTier } = attributesOf(certificate);
     if (childrenOf(left).length !== 4 || !('source' in attributesOf(certificate)) || kids.length !== 5 || drawn !== GENES.join()) return false;
     const genetics = attributesOf(fertility).context.slice(0, -1);
-    const group = (...genes) => h('div', { className: 'GeneLensMaster_genes' }, genes.map(gene => h(GeneRow, { gene, context: genetics.concat(gene) })));
+    const group = (...genes) => h('div', { className: 'GeneLensMaster_genes' }, genes.map(gene => (gene === 'color' ? h(ColorRow, { context: [...genetics.slice(0, -1), 'genelens'] })
+        : h(GeneRow, { gene, context: genetics.concat(gene) }))));
     // all of it made before the game's popup is touched, so an error leaves that whole
-    const genes = [h(Overall, { context: genetics }), line1, group('longevity', 'size'), line2, group('fertility', 'immunity')];
+    const genes = [h(Overall, { context: genetics }), line1, group('longevity', 'size'), line2, group('fertility', 'immunity', 'color')];
     const sourceRow = h(SourceRow, { source, rewardTier });
     panel.children = genes;
     left.children = [...left.children.slice(0, 3), sourceRow];

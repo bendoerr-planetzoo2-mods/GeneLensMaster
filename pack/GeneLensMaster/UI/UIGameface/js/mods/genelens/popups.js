@@ -20,7 +20,7 @@ const MOD = 'GeneLensMaster';
 const h = preact.h;
 const say = (status, text) => report(MOD, status, text);
 
-const rows = createRows({ preact, DataStoreComponent, bindDSPropsToState, InnerPanel, ListItem, NeedsBarListItem, NeedsBarListItemDS, StatItem, getRewardColourMod, stringLiteral });
+const rows = createRows({ preact, DataStoreComponent, bindDSPropsToState, InnerPanel, ListItem, NeedsBarListItem, NeedsBarListItemDS, StatItem, getRewardColourMod, stringLiteral, translate });
 addComponentHook({ mod: MOD, id: 'genealogy', root: POPUP_ROOT, after: createGenealogy({ h, rows, report: say }).after });
 
 const parts = createCompareParts({ preact, DataStoreComponent, bindDSPropsToState, ColourModifier, EAnimalGender, GenderIndicator, IconBadge, ListItem, NeedsBarListItem, StatItem, TooltipContainer, TooltipPosition,
