@@ -12,6 +12,7 @@ The logo is called Genetic Focus: a DNA double helix in the corner marks of a ca
 | [glm-wordmark-text.svg](glm-wordmark-text.svg) | Editing the wordmark. The letters are live text and need Montserrat and Inter installed |
 | [glm-icon.svg](glm-icon.svg) | Small square spots: an avatar, a favicon, an app icon |
 | [glm-icon-transparent.svg](glm-icon-transparent.svg) | The icon on a dark background of your own |
+| [nexus/](nexus) | The headings on the mod's Nexus page. The page loads them, and some of [docs/images](../images), from `main`: don't rename or move them |
 
 ## Colours
 
