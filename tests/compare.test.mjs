@@ -12,7 +12,7 @@ const [ListItem, StatItem, GenderIndicator, TooltipContainer, NeedsBarListItem, 
 const COLORS = { Negative: 'neg', Warning: 'warn', Positive: 'pos' };
 const parts = createCompareParts({
     preact: { h, Component }, DataStoreComponent: { decorate: c => c }, ColourModifier: COLORS, EAnimalGender: { Male: 'male', Female: 'female' }, GenderIndicator, IconBadge, ListItem, NeedsBarListItem, StatItem,
-    TooltipContainer, TooltipPosition: { Bottom: 'bottom' }, percentage_prop_floor: v => `${Math.floor(v * 100)}%`, stringLiteral: s => `<${s}>`, translate: s => s,
+    TooltipContainer, TooltipPosition: { Bottom: 'bottom' }, percentage_prop_floor: v => `${Math.floor(v * 100)}%`, stringLiteral: s => `<${s}>`, translate: s => MORPH_TEXTS[s] || s,
     bindDSPropsToState: (component, context, helper, fields) => { for (const f of fields) helper.addPropertyListener(context, f, v => component.setState({ [f]: v })); },
 });
 function mount(Type, props, store) {
@@ -66,6 +66,23 @@ test('a parent\'s row: its two strands; red are C and D for Longevity and Vitali
     assert.deepEqual(of('mother', 'immunity'), ['A(D)CA(C)D', 'D(D)AB(C)C']);
 });
 
+const MORPH_TEXTS = { '[m0]': 'Albino: White coat', '[m1]': 'Erythristic: Golden coat' };
+const morphs = { 'compareMates/genelens/morph0': '[m0]', 'compareMates/genelens/morph1': '[m1]' };
+const colors = (mother, father) => ({ ...morphs, [at('mother', 'color')]: mother, [at('father', 'color')]: father });
+
+test('under a parent\'s coat: each morph of its species with the parent\'s pair', () => {
+    const coat = mount(parts.Morphs, { context: ['compareMates', 'genelens'], who: 'father' }, colors('ADCCCBBADBCD', 'BBBCDBBACBDC'));
+    const boxes = () => all(coat.draw(), n => n.nodeName === StatItem).map(({ children: [name, pair] }) => `${name.children[0]}${has('GeneLensMaster_idle')(name) ? ' (faint)' : ''} ${
+        pair.children.map(x => (has('GeneLensMaster_good')(x) ? `(${x.children[0]})` : x.children[0])).join('')}`);
+    assert.deepEqual(boxes(), ['Albino (faint) BB', 'Erythristic B(A)']);
+    coat.change({ [at('father', 'color')]: 'ADCCCBBADBCD' });
+    assert.deepEqual(boxes(), ['Albino (A)B', 'Erythristic D(A)']);
+    for (const none of ['', null]) {
+        coat.change({ [at('father', 'color')]: none });
+        assert.deepEqual(coat.draw(), h('div', { className: 'GeneLensMaster_noColor' }), 'unknown letters');
+    }
+});
+
 const youngColumn = (genes = ['longevity', 'size', 'fertility', 'immunity']) => mount(parts.Young, { context: ['compareMates', 'genelens'], rows: genes.map(gameRow) }, store());
 const results = v => all(v, n => n.nodeName === ListItem).map(n => n.attributes.rightInternalChildren.map(r => `${r.attributes.label} ${r.attributes.status}`).join(', '));
 
@@ -99,6 +116,34 @@ test('the matrix shows for the gene pointed at, under all rows, titled with the 
     assert.deepEqual(on(), ['immunity'], 'the row left after the next was entered closes nothing');
     young.c.onHover(false, 'immunity');
     assert.equal(tip().length, 0);
+});
+
+test('a pair\'s odds of each morph are rows of their own under the genes, and the four young show when one is pointed at', () => {
+    const young = youngColumn();
+    const colorRows = () => all(young.draw(), n => n.nodeName === ListItem && n.attributes.userData === 'color')
+        .map(n => [n.attributes.label, n.attributes.rightInternalChildren.attributes.label, n.attributes.rightInternalChildren.attributes.status]);
+    assert.deepEqual(colorRows(), [], 'without the letters');
+    young.change(colors('ADCCCBBADBCD', 'BBBCDBBACBDC'));
+    assert.equal(young.draw().children.length, 5);
+    assert.deepEqual(colorRows(), [['<Erythristic>', '25%', 'pos']]);
+    young.c.onHover(true, 'color');
+    const [tip] = all(young.draw(), n => n.nodeName === TooltipContainer);
+    assert.equal(tip.attributes.tooltipHeader, '[Zoopedia_Filter_Colourmorph]');
+    const good = v => all(v, has('GeneLensMaster_letter')).map(x => (has('GeneLensMaster_good')(x) ? `(${x.children[0]})` : x.children[0])).join('');
+    const words = v => [...all(v, n => n.nodeName === StatItem).map(s => s.attributes.label), ...all(v, has('GeneLensMaster_carried')).map(c => c.children[0])].join(' ');
+    assert.deepEqual(all(tip, has('GeneLensMaster_young')).map(y => `${all(y, has('GeneLensMaster_strand')).map(good).join('/')} ${words(y)}`),
+        ['(A)DCCCB/BBBCDB Carrier: Albino', '(A)DCCCB/B(A)CBDC Carrier: Albino, Erythristic', 'B(A)DBCD/BBBCDB Carrier: Erythristic', 'B(A)DBCD/B(A)CBDC <Erythristic>']);
+    assert.deepEqual(all(tip, has('GeneLensMaster_named')).map(s => `${good(s)} ${words(s)}`), ['BBBCDB –', 'B(A)CBDC Erythristic', '(A)DCCCB Albino', 'B(A)DBCD Erythristic'], 'each parent\'s strand names its morphs');
+    young.change(colors('AABBBBBBBBBB', 'AABBBBBBBBBB'));
+    assert.deepEqual(all(young.draw(), has('GeneLensMaster_young')).map(words), ['<Albino> Carrier: Erythristic', 'Carrier: Albino, Erythristic', 'Carrier: Albino, Erythristic', 'None'], 'a young that shows one and carries another');
+    young.change(colors('ABBBBBBABBBB', 'ABBBBBBABBBB'));
+    assert.deepEqual(colorRows(), [['<Albino>', '25%', 'pos'], ['<Erythristic>', '25%', 'pos']], 'two possible morphs');
+    young.change(colors('BBBBBBBBBBBB', 'ABBBBBBABBBB'));
+    assert.deepEqual(colorRows(), [['[Zoopedia_Filter_Colourmorph]', '0%', undefined]], 'none possible');
+    young.change({ ...colors('', 'ABBBBBBABBBB') });
+    assert.deepEqual(colorRows(), [], 'one parent unknown');
+    young.change({ ...colors('ABBBBBABBBBB', 'ABBBBBBABBBB'), 'compareMates/genelens/morph0': '', 'compareMates/genelens/morph1': '' });
+    assert.deepEqual(colorRows(), [], 'a species without morphs');
 });
 
 function matrixOf(gene) {
@@ -160,6 +205,10 @@ test('a parent\'s details: its strands on each gene row, for the right parent, a
         assert.deepEqual(rows.map(r => r.children.map(c => `${c.nodeName === parts.Strands} ${c.attributes.who} ${c.attributes.gene}`)),
             [[], [`true ${who} longevity`], [`true ${who} size`], [`true ${who} fertility`], [`true ${who} immunity`], []]);
     }
+    const coat = details();
+    addStrands(coat, of('fathers'), h, parts);
+    const [text, morphsRow] = all(coat, has('SelectedParentDetails_genes'))[0].children.slice(-2);
+    assert.deepEqual([text.attributes.icon, morphsRow.nodeName === parts.Morphs, morphsRow.attributes.who], ['img/icons/Icon_ColourVariant.svg', true, 'father'], 'the morphs go under the coat');
     const two = details(['longevity', 'fertility']);
     assert.equal(addStrands(two, of('mothers'), h, parts), true);
     assert.equal(all(two, n => n.nodeName === parts.Strands).length, 2, 'an exhibit animal\'s two');
@@ -223,6 +272,8 @@ test('a mate: the game\'s row, its average in its color, and an outline for the 
         const average = all(v, has('GeneLensMaster_mateAverage'))[0];
         return [all(v, has('GeneLensMaster_best')).map(b => b.attributes.className.split(' ')[1]).join(), average && average.children[1].children[0], average && average.children[0].attributes.modifiers.split(' ').pop(), !!average && has('exhibit')(average)];
     };
+    const odds = more => all(mount(parts.Mate, { context, row }, grades(more)).draw(), has('GeneLensMaster_mateMorph')).map(m => m.children[1].children[0]);
+    assert.deepEqual([odds({ genelensMorph: 25 }), odds({ genelensMorph: 0 }), odds({})], [['[PERCENTAGE:Value=(25)]'], [], []], 'the odds of a morph, if there are any');
     assert.deepEqual(mate({ genelensRank: 1 }), ['first', '[PERCENTAGE:Value=(73)]', 'positive', false]);
     assert.deepEqual(mate({ genelensRank: 2, longevity: 0.5 }), ['second', '[PERCENTAGE:Value=(60)]', 'warning', false]);
     assert.deepEqual(mate({ genelensRank: 0, longevity: 0, size: 0, fertility: 0.01 }), ['', '[PERCENTAGE:Value=(13)]', 'negative', false], 'the game sends 1% for a fertility of 0');

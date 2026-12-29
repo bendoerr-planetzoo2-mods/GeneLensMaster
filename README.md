@@ -26,7 +26,8 @@ A Planet Zoo 2 mod that shows you animals' genes where the game hides them.
 </p>
 
 - **Compare Mates:** the best mates outlined, average genetics you can sort by, both parents' gene strands, and the young they can have.
-- **Genealogy**, in your zoo: an overall gene score, the letters for every gene, and what keeps each one from 100%.
+- **Genealogy**, in your zoo: an overall gene score, the letters for all four genes, and what keeps each one from 100%.
+- **[Colormorphs](docs/player-guide.md#colormorphs):** which animals carry one without showing it, and the chance that a pair's young will show it.
 - **Trading and Storage:** a badge on every animal with its gene score, and on Trading a star on the best value for money.
 
 ## BEAST Ecosystem
@@ -68,6 +69,7 @@ A Planet Zoo 2 mod that shows you animals' genes where the game hides them.
 - **There are no badges, or a message says BEAST's mods are off.** The line at the bottom left of the main menu names the mods that loaded, and says why any were skipped. Another mod may have replaced the same screens, or the game was updated and you need a newer BEAST.
 - **There's no star.** It appears only if an animal on the page you're looking at has a gene score of 60 or more.
 - **Genealogy or Compare Mates looks like the game's own.** A game update has probably changed that screen. Look for a newer version of Gene Lens Master.
+- **There are no colormorphs.** Not every species has them, and on the Market they're only read in Franchise. If they're missing for a species that has them, your antivirus may have removed [the DLL](#faq), or a game update has changed what it reads.
 - **Found a bug?** You can also [open an issue](https://github.com/bendoerr-planetzoo2-mods/GeneLensMaster/issues) or talk to me on [Discord](https://discord.gg/xZvnJqwAX9).
 
 ## FAQ
@@ -96,6 +98,9 @@ Whatever keeps a gene from 100%. For Fertility and Immunity, that's the same let
 **Where did the Birth Certificate go?**<br>
 It's one row now, to make room. The name and species are at the top of the screen anyway.
 
+**Why is there a DLL in it?**<br>
+The game keeps the colormorph gene to itself. Gene Lens Master's DLL, `native\genelensmaster.dll`, reads it from the game's memory and changes nothing there. If your antivirus removes it, only the colormorphs go missing.
+
 **Does it change my save?**<br>
 No, it only shows you things. The dim level is kept in your player profile.
 
@@ -111,12 +116,14 @@ Gene Lens Master is a BEAST mod: a Lua entry that registers it, and JavaScript a
 |---|---|
 | `pack/GeneLensMaster/Main/database.genelensmasterluadatabase.lua` | Registers the mod with BEAST |
 | `pack/GeneLensMaster/Main/genelens.comparemates.lua` | Sends the Compare Mates screen the letters of both parents and the best mates, and sorts its lists by average |
+| `pack/GeneLensMaster/Main/genelens.color.lua`, `genelens.colorgene.lua` | Send both screens the colormorph gene, and read it with the DLL |
+| `pack/GeneLensMaster/native/genelensmaster.pas` | The DLL's source, in Pascal |
 | `pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/` | The scores, the badge, the star and the dim, the Genealogy and Compare Mates screens, and the wiring to BEAST |
 | `pack/GeneLensMaster/UI/UIGameface/css/mods/genelens.css` | The look of the badge and of what the Genealogy and Compare Mates screens gain |
 | `tests/` | Node tests, and Lua tests in `tests/lua/` |
 | `docs/brand/` | The logo, colours and typefaces |
 
-**Build:** use BEAST's `tools/build_pack.py` from a BEAST checkout, with `--src` pointing at `pack/GeneLensMaster`. [AGENTS.md](AGENTS.md) has the full command.
+**Build:** use BEAST's `tools/build_pack.py` from a BEAST checkout, with `--src` pointing at `pack/GeneLensMaster`. The DLL needs [Free Pascal](https://www.freepascal.org) 3.2.2. [AGENTS.md](AGENTS.md) has the full command.
 
 **Test** (Node 22 or later):
 

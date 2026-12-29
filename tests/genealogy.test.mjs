@@ -12,11 +12,11 @@ class Component {
 }
 const [Divider, GeneticIdentity, NeedsBarListItemDS, NeedsBarListItem, StatItem, InnerPanel, ListItem, AnimalCertificate] = Array.from({ length: 8 }, () => () => null);
 const rows = createRows({
-    preact: { h, Component }, DataStoreComponent: { decorate: c => c }, InnerPanel, ListItem, NeedsBarListItem, NeedsBarListItemDS, StatItem, stringLiteral: lit,
+    preact: { h, Component }, DataStoreComponent: { decorate: c => c }, InnerPanel, ListItem, NeedsBarListItem, NeedsBarListItemDS, StatItem, stringLiteral: lit, translate: s => ({ '[m0]': 'Albino: White coat', '[m1]': 'Erythristic: Golden coat' })[s],
     getRewardColourMod: tier => ['bronze', 'silver', 'gold'][tier] || '',
     bindDSPropsToState: (component, context, helper, fields) => { for (const f of fields) helper.addPropertyListener(context, f, v => component.setState({ [f]: v })); },
 });
-const { Overall, GeneRow, SourceRow } = rows;
+const { ColorRow, Overall, GeneRow, SourceRow } = rows;
 
 function mount(Type, props, store) {
     const c = new Type();
@@ -65,7 +65,7 @@ test('Overall is the badges\' gene score; this screen\'s 1% for a fertility of 0
     assert.equal(overallOf({ longevity: null, size: null, fertility: null, immunity: null }), null, 'before the values come');
 });
 
-test('the left column: Overall, line, Longevity and Vitality, line, Fertility and Immunity; then the source', () => {
+test('the left column: Overall, line, Longevity and Vitality, line, Fertility, Immunity and the color; then the source', () => {
     const p = popup(gamePanel());
     const left = p.children[0].children[1];
     const [button, status, panel] = left.children;
@@ -78,10 +78,33 @@ test('the left column: Overall, line, Longevity and Vitality, line, Fertility an
     assert.ok(a === line1 && b === line2, 'the game\'s own two lines, and no third');
     assert.deepEqual([first, second].map(g => g.children.map(r => [r.nodeName === GeneRow, r.attributes.gene, r.attributes.context.join('/')])), [
         [[true, 'longevity', 'genealogy/genetics/longevity'], [true, 'size', 'genealogy/genetics/size']],
-        [[true, 'fertility', 'genealogy/genetics/fertility'], [true, 'immunity', 'genealogy/genetics/immunity']],
+        [[true, 'fertility', 'genealogy/genetics/fertility'], [true, 'immunity', 'genealogy/genetics/immunity'], [false, undefined, 'genealogy/genelens']],
     ]);
+    assert.equal(second.children[2].nodeName, ColorRow);
     assert.ok(left.children[0] === button && left.children[1] === status && left.children[2] === panel);
     assert.deepEqual(left.children.slice(3).map(c => [c.nodeName === SourceRow, c.attributes]), [[true, { source: lit('City Zoo'), rewardTier: 0 }]], 'in the certificate\'s place');
+});
+
+test('the color row: whether the animal shows or carries a morph, and each of its species\' morphs with its pair', () => {
+    const at = 'genealogy/genelens/';
+    const row = mount(ColorRow, { context: ['genealogy', 'genelens'] }, { [`${at}color`]: 'ADCCCBBADBCD', [`${at}morph0`]: '[m0]', [`${at}morph1`]: '[m1]' });
+    const head = () => { const { label, value, noTranslateValue } = all(row.draw(), n => n.nodeName === ListItem)[0].attributes; return [label, value, noTranslateValue]; };
+    assert.deepEqual(head(), ['[Zoopedia_Filter_Colourmorph]', 'Carrier', true]);
+    const letter = x => (x.attributes.className.includes('GeneLensMaster_good') ? `(${x.children[0]})` : x.children[0]);
+    const boxes = () => all(row.draw(), n => n.nodeName === StatItem).map(t => {
+        const [name, pair] = t.children;
+        return `${name.children[0]}${name.attributes.className.includes('idle') ? ' (faint)' : ''} ${pair.children.map(letter).join('')}`;
+    });
+    assert.deepEqual(boxes(), ['Albino (A)B', 'Erythristic D(A)']);
+    row.change({ [`${at}color`]: 'BABBBBBABBBB' });
+    assert.deepEqual([head()[1], ...boxes()], ['Erythristic', 'Albino (faint) BB', 'Erythristic (A)(A)']);
+    row.change({ [`${at}color`]: 'BBAAAABBAAAA' });
+    assert.deepEqual([head()[1], ...boxes()], ['None', 'Albino (faint) BB', 'Erythristic (faint) BB']);
+    const nothing = h('div', { className: 'GeneLensMaster_noColor' });
+    row.change({ [`${at}color`]: '' });
+    assert.deepEqual(row.draw(), nothing, 'unknown letters');
+    row.change({ [`${at}color`]: 'ADCCCBBADBCD', [`${at}morph0`]: '', [`${at}morph1`]: '' });
+    assert.deepEqual(row.draw(), nothing, 'a species without morphs');
 });
 
 test('a left column this wasn\'t written for stays the game\'s', () => {

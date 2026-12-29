@@ -146,6 +146,17 @@
 .GeneLensMaster_letters { display: flex; flex-direction: row; align-items: center; }
 .GeneLensMaster_letter { display: flex; }
 .GeneLensMaster_letter.GeneLensMaster_bad { color: var(--negative); }
+/* the color morph gene: an A that counts, and the letters that do nothing */
+.GeneLensMaster_letter.GeneLensMaster_good, .GeneLensMaster_strand .GeneLensMaster_letter.GeneLensMaster_good { color: var(--positive); }
+.GeneLensMaster_letter.GeneLensMaster_idle, .GeneLensMaster_strand .GeneLensMaster_letter.GeneLensMaster_idle { opacity: 0.45; }
+.GeneLensMaster_genes > div + .GeneLensMaster_noColor, .SelectedParentDetails_genes > div + .GeneLensMaster_noColor { margin-top: 0rem; }
+/* a row of boxes, a morph's name and its pair in each, which wraps where there is room */
+.GeneLensMaster_morphs { display: flex; flex-direction: row; flex-wrap: wrap; margin-left: -0.1388888889rem; margin-right: -0.1388888889rem; }
+.StatItem_root.GeneLensMaster_morphBox { flex: 1 1 auto; justify-content: space-between; height: 2.3333333333rem; margin: 0rem 0.1388888889rem 0.2777777778rem 0.1388888889rem; padding: 0rem 0.3888888889rem; }
+.GeneticIdentity_content .GeneLensMaster_morphs { flex-wrap: nowrap; }
+.GeneticIdentity_content .StatItem_root.GeneLensMaster_morphBox { margin-bottom: 0rem; }
+.StatItem_label.GeneLensMaster_morphName { font-size: 0.8888888889rem; margin-right: 0.3333333333rem; white-space: nowrap; }
+.GeneLensMaster_morphName.GeneLensMaster_idle { opacity: 0.45; }
 .AnimalCertificate_medal.GeneLensMaster_medal { width: 1.7777777778rem; height: 1.7777777778rem; margin-left: 0.5555555556rem; }
 .GeneLensMaster_source .ListItem_value { max-width: 17.7777777778rem; }
 
@@ -212,6 +223,18 @@
   border-radius: 0.2777777778rem;
 }
 
+.GeneLensMaster_colorRow .StatItem_root.GeneLensMaster_result { flex-shrink: 0; }
+/* the game's column has a set height, too low for one more gene */
+.OffspringDisplay_root { align-self: flex-start; height: auto; min-height: 26.7777777778rem; }
+.GeneLensMaster_colorMatrix { display: flex; }
+.GeneLensMaster_colorMatrix .GeneLensMaster_father, .GeneLensMaster_colorMatrix .GeneLensMaster_young { width: 16.6666666667rem; }
+.GeneLensMaster_colorMatrix .GeneLensMaster_mother, .GeneLensMaster_colorMatrix .GeneLensMaster_father { align-items: flex-start; }
+.GeneLensMaster_named, .GeneLensMaster_morph { display: flex; flex-direction: column; align-items: center; }
+.GeneLensMaster_named { width: 7.6666666667rem; }
+.GeneLensMaster_morph { width: 7.2222222222rem; }
+.GeneLensMaster_morph .StatItem_root { height: auto; min-height: 1.7777777778rem; padding: 0rem 0.4444444444rem; }
+.GeneLensMaster_carried { display: flex; font-size: 0.8888888889rem; text-align: center; color: var(--brown); }
+
 /* The list to choose a parent from: the average's column takes its room from the name's heading. A column is 3.5rem and the
    space between two 0.5555555556rem, the game's. */
 .ParentDisplay_tab.nameTab.GeneLensMaster_nameTab { width: 9.9444444444rem; }
@@ -220,6 +243,9 @@
 .GeneLensMaster_mate { position: relative; display: flex; flex-direction: column; flex-shrink: 0; }
 .ParentListItem_gene.GeneLensMaster_mateAverage { position: absolute; top: 0rem; bottom: 0rem; right: 16.75rem; color: var(--brown); pointer-events: none; }
 .ParentListItem_gene.GeneLensMaster_mateAverage.exhibit { right: 9.0555555556rem; }
+/* the odds of a colormorph, right of the mate's sex */
+.GeneLensMaster_mateMorph { position: absolute; display: flex; flex-direction: row; align-items: center; left: 10.2222222222rem; bottom: 0.4444444444rem; color: var(--brown); font-weight: bold; pointer-events: none; }
+.GeneLensMaster_mateMorphChance { display: flex; margin-left: 0.2222222222rem; }
 /* the best mates: an outline just inside the row's own edge (0.1111111111rem), which the game turns pink under the pointer or
    the gamepad's focus */
 .GeneLensMaster_best {
