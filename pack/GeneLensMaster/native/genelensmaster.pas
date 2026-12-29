@@ -57,6 +57,7 @@ const HEX = '0123456789ABCDEF';
 var i, k: LongInt; same: Boolean;
 begin
   if last > SizeOf(code) - Length(bytes) div 2 then last := SizeOf(code) - Length(bytes) div 2;
+  if first < 0 then first := 0;
   for i := first to last do
   begin
     same := True; k := 0;
