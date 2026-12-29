@@ -50,7 +50,7 @@ A Planet Zoo 2 mod that shows you animals' genes where the game hides them.
 > [!CAUTION]
 > **Compatibility:** Don't use it with other mods that change the game's interface, unless they're BEAST mods too. Those mods take over a whole game screen, and Gene Lens Master won't show up on a screen another mod has taken.
 
-1. Install [BEAST](https://github.com/bendoerr-planetzoo2-mods/BEAST) 1.0 or newer first.
+1. Install [BEAST](https://github.com/bendoerr-planetzoo2-mods/BEAST) first: 1.0 or a newer 1.x.
 2. Close the game.
 3. Open the game's folder. In Steam, right-click Planet Zoo 2, then **Manage** > **Browse local files**.
 4. Put the `GeneLensMaster` folder in `Win64\ovldata`, next to the `BEAST` folder.
