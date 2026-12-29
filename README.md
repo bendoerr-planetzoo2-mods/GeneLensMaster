@@ -26,7 +26,8 @@ A Planet Zoo 2 mod that shows you animals' genes where the game hides them.
 </p>
 
 - **Compare Mates:** the best mates outlined, average genetics you can sort by, both parents' gene strands, and the young they can have.
-- **Genealogy**, in your zoo: an overall gene score, the letters for every gene, and what keeps each one from 100%.
+- **Genealogy**, in your zoo: an overall gene score, the letters for all four genes, and what keeps each one from 100%.
+- **[Colormorphs](docs/player-guide.md#colormorphs):** which animals carry one without showing it, and the chance that a pair's young will show it.
 - **Trading and Storage:** a badge on every animal with its gene score, and on Trading a star on the best value for money.
 
 ## BEAST Ecosystem
@@ -68,6 +69,7 @@ A Planet Zoo 2 mod that shows you animals' genes where the game hides them.
 - **There are no badges, or a message says BEAST's mods are off.** The line at the bottom left of the main menu names the mods that loaded, and says why any were skipped. Another mod may have replaced the same screens, or the game was updated and you need a newer BEAST.
 - **There's no star.** It appears only if an animal on the page you're looking at has a gene score of 60 or more.
 - **Genealogy or Compare Mates looks like the game's own.** A game update has probably changed that screen. Look for a newer version of Gene Lens Master.
+- **There are no colormorphs.** Not every species has them, and on the Market they're only read in Franchise. If they're missing for a species that has them, your antivirus may have removed [the DLL](#faq), or a game update has changed what it reads.
 - **Found a bug?** You can also [open an issue](https://github.com/bendoerr-planetzoo2-mods/GeneLensMaster/issues) or talk to me on [Discord](https://discord.gg/xZvnJqwAX9).
 
 ## FAQ

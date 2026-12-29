@@ -232,7 +232,7 @@
 .GeneLensMaster_named, .GeneLensMaster_morph { display: flex; flex-direction: column; align-items: center; }
 .GeneLensMaster_named { width: 7.6666666667rem; }
 .GeneLensMaster_morph { width: 7.2222222222rem; }
-.GeneLensMaster_morph .StatItem_root { height: 1.7777777778rem; padding: 0rem 0.4444444444rem; }
+.GeneLensMaster_morph .StatItem_root { height: auto; min-height: 1.7777777778rem; padding: 0rem 0.4444444444rem; }
 .GeneLensMaster_carried { display: flex; font-size: 0.8888888889rem; text-align: center; color: var(--brown); }
 
 /* The list to choose a parent from: the average's column takes its room from the name's heading. A column is 3.5rem and the

@@ -43,11 +43,10 @@ local function lettersOf(tGene)
 end
 
 local function colorOf(popup, tAnimal)
-	local nEntityID = require("Helpers.CompareMatesUIUtils").nEntityID
-	if not popup.bHabitatSpecies or type(tAnimal) ~= "table" or tAnimal.nIDType ~= nEntityID then
+	if not popup.bHabitatSpecies or type(tAnimal) ~= "table" then
 		return ""
 	end
-	return require("GeneLens.Color").Letters(tAnimal.nID, popup.animalsAPI)
+	return require("GeneLens.Color").Letters(tAnimal.nID, popup.animalsAPI, tAnimal.nIDType)
 end
 
 local function ask(popup, sHelper, tAnimal)

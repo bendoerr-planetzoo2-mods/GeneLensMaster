@@ -2,12 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { carriedBy, namesOf, oddsOf, onStrand, placesOf, shownBy } from '../pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/color.js';
 
-const TEXTS = { '[m4]': 'Golden Morph: Pale orange coat with brown stripes', '[m0]': 'Albino: White coat', '[m1]': 'Erythristic：Golden coat', '[m3]': 'White fur coat with grey mottling' };
+const TEXTS = { '[m4]': 'Golden Morph: Pale orange coat with brown stripes', '[m0]': 'Albino: White coat', '[m1]': 'Erythristic：Golden coat', '[m3]': 'White fur coat with grey mottling', '[m5]': 'King springbok: White pied coat' };
 const NAMES = ['Albino', 'Erythristic', '', '', '', ''];
 
 test('a morph\'s name is the game\'s text before the colon, or all of it', () => {
-    assert.deepEqual(namesOf({ morph0: '[m0]', morph1: '[m1]', morph2: '', morph3: '[m3]', morph4: '[m4]', morph5: null }, s => TEXTS[s]),
-        ['Albino', 'Erythristic', '', 'White fur coat with grey mottling', 'Golden', '']);
+    assert.deepEqual(namesOf({ morph0: '[m0]', morph1: '[m1]', morph2: '', morph3: '[m3]', morph4: '[m4]', morph5: '[m5]' }, s => TEXTS[s]),
+        ['Albino', 'Erythristic', '', 'White fur coat with grey mottling', 'Golden', 'King']);
 });
 
 test('a morph that the game only describes has a short name of the mod\'s, whatever its shade', () => {
@@ -15,12 +15,27 @@ test('a morph that the game only describes has a short name of the mod\'s, whate
     assert.deepEqual(namesOf(wolf, s => (s.includes('morph1') ? 'Melanistic: Black fur coat' : 'White fur coat with grey mottling')), ['White', 'Melanistic', 'Red', '', '', '']);
 });
 
-test('a morph shows with an A at its place on both strands, the first place first', () => {
-    assert.equal(shownBy(NAMES, ['ABBBBB', 'ACCCCC']), 0);
-    assert.equal(shownBy(NAMES, ['BABBBB', 'CACCCC']), 1);
-    assert.equal(shownBy(NAMES, ['AABBBB', 'AACCCC']), 0, 'two at once');
-    assert.equal(shownBy(NAMES, ['ABBBBB', 'BACCCC']), -1, 'one A of each');
-    assert.equal(shownBy(NAMES, ['BBABBB', 'BBABBB']), -1, 'a place without a morph for the species');
+const KING = ['White', 'Coffee', 'Ivory', 'Black', 'Copper', 'King'];
+
+test('a morph shows with an A at its place on both strands, the first of several', () => {
+    assert.deepEqual(shownBy(NAMES, ['ABBBBB', 'ACCCCC']), [0]);
+    assert.deepEqual(shownBy(NAMES, ['BABBBB', 'CACCCC']), [1]);
+    assert.deepEqual(shownBy(NAMES, ['AABBBB', 'AACCCC']), [0], 'two at once');
+    assert.deepEqual(shownBy(NAMES, ['ABBBBB', 'BACCCC']), [], 'one A of each');
+    assert.deepEqual(shownBy(NAMES, ['BBABBB', 'BBABBB']), [], 'a place without a morph for the species');
+});
+
+test('the sixth place shows over the first of the others, but in three species not over the first place', () => {
+    const wildebeest = namesOf({ morph0: '[Wildebeest_Blue_Variation_ColourMorph0]', morph1: '[Wildebeest_Blue_Variation_ColourMorph1_Value000]', morph5: '[Wildebeest_Blue_Variation_ColourMorph5]' },
+        s => ({ 0: 'Albino: White fur', 1: 'Erythristic: Red-gold fur', 5: 'King Wildebeest: White patch' })[/Morph(\d)/.exec(s)[1]]);
+    assert.deepEqual(shownBy(KING, ['BBBACA', 'BBBACA']), [3, 5]);
+    assert.deepEqual(shownBy(KING, ['ABBACA', 'ABBACA']), [0, 5]);
+    assert.deepEqual(shownBy(KING, ['BBBBBA', 'BBBBBA']), [5]);
+    assert.deepEqual(shownBy(KING, ['BBBABA', 'BBBABB']), [3]);
+    assert.deepEqual(shownBy(wildebeest, ['ABBBBA', 'ABBBBA']), [0]);
+    assert.deepEqual(shownBy(wildebeest, ['BABBBA', 'BABBBA']), [1, 5]);
+    assert.deepEqual(carriedBy(KING, ['BAABBA', 'BAABBA']), ['Ivory']);
+    assert.deepEqual(oddsOf(KING, ['BBBABA', 'BBBBBB'], ['BBBABA', 'BBBABB']).map(o => `${o.name} ${o.chance}`), ['Black 0.5', 'King 0.25']);
 });
 
 test('it carries what it doesn\'t show', () => {

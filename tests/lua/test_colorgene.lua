@@ -33,19 +33,37 @@ local function letters(sGene)
 	return t
 end
 
-local tGame, tAnimals, nLoads, nMorph, sLog
+local tGame, tAnimals, nLoads, nReads, nMorph, sShown, sLog
 local function newAnimals(fnGetGenes)
-	return { GetGenes = fnGetGenes, GetColourMorphInt = function() return nMorph end }
+	return { GetGenes = fnGetGenes, GetColourMorphInt = function() return nMorph end,
+		GetMarketAnimalGenes = function(_, _, nIDType) return nIDType == 2 and tGame or nil end,
+		GetMarketAnimalCompareMatesData = function(_, _, nIDType) return nIDType == 2 and { sVariationString = sShown } or nil end }
 end
 local function load(sPath, sName)
 	nLoads = nLoads + 1
 	check(sPath == ".\\Win64\\ovldata\\GeneLensMaster\\native\\genelensmaster.dll" and sName == "ReadGenes", "its own DLL: " .. tostring(sPath))
-	return function(fn, nEntity)
-		assert(fn == tAnimals.GetGenes, "the DLL needs the GetGenes of the zoo's animals")
-		if nEntity == 7 then
+	return function(fn, xID)
+		nReads = nReads + 1
+		local fnGame = xID == "stored" and tAnimals.GetMarketAnimalGenes or xID == "listed" and api.planetHub.GetMarketListingAnimalGenes or tAnimals.GetGenes
+		assert(fn == fnGame, "the DLL needs the game's own function for this kind of animal")
+		if xID == 7 or xID == "stored" or xID == "listed" then
 			return pack(COLOR), pack(GENES:sub(1, 30)), pack(GENES:sub(31))
 		end
 	end
+end
+api = { planetHub = {
+	GetMarketListingAnimalGenes = function() return tGame end,
+	GetMarketListingCompareMatesData = function() return { sVariationString = sShown } end,
+} }
+package.preload["Helpers.CompareMatesUIUtils"] = function()
+	return { nEntityID = 0, nListingID = 1, nGUID = 2, nMarketsGUID = 7, GetGenes = function(xID, nIDType, oAnimals)
+		if nIDType == 0 then
+			return oAnimals:GetGenes(xID)
+		elseif nIDType == 7 then
+			return api.planetHub.GetMarketListingAnimalGenes(xID)
+		end
+		return oAnimals:GetMarketAnimalGenes(xID, nIDType)
+	end }
 end
 package.preload["BEAST.Log"] = function()
 	return { Append = function(sLevel, sMod, sText) sLog = sLog .. sLevel .. " " .. sMod .. " " .. sText end }
@@ -57,7 +75,7 @@ function module()
 	return tModule
 end
 local function start(fnLoad)
-	tGame, nLoads, nMorph, sLog = {}, 0, 99, ""
+	tGame, nLoads, nReads, nMorph, sShown, sLog = {}, 0, 0, 99, "[Gemsbok_Variation0_Value333]", ""
 	for sGene in pairs(FIRST) do
 		tGame[sGene] = letters(sGene)
 	end
@@ -99,6 +117,27 @@ for sGene in pairs(FIRST) do
 	tGame[sGene] = letters(sGene)
 	check(M.Read(7, tAnimals) == nil, "and it stays off")
 end
+
+for sID, nIDType in pairs({ stored = 2, listed = 7 }) do
+	M = start(load)
+	check(M.Read(sID, tAnimals, nIDType) == COLOR and M.Read(sID, tAnimals, nIDType) == COLOR and nReads == 1, sID .. ": the 12 letters, read once")
+	s, sWhy = M.Read("unknown", tAnimals, nIDType)
+	check(s == nil and sWhy == "no genes for this animal", sID .. ", one the DLL doesn't know: " .. tostring(sWhy))
+	M = start(load)
+	sShown = "[Gemsbok_Variation_ColourMorph0]"
+	check(M.Read(sID, tAnimals, nIDType) == COLOR, sID .. ": the game shows the morph that the letters give")
+	M = start(load)
+	sShown = "[Gemsbok_Variation_ColourMorph1]"
+	s, sWhy = M.Read(sID, tAnimals, nIDType)
+	check(s == nil and sWhy:find("don't match the morph", 1, true) ~= nil, sID .. ": the game shows another morph")
+	check(M.Read(sID, tAnimals, nIDType) == nil and M.Read(7, tAnimals) == COLOR, sID .. ": off for these, still on for the zoo")
+	M = start(load)
+	tGame.tSize[1] = tGame.tSize[1] == "A" and "B" or "A"
+	s, sWhy = M.Read(sID, tAnimals, nIDType)
+	check(s == nil and sWhy:find("don't match the game's", 1, true) ~= nil, sID .. ": one letter differs")
+end
+M = start(load)
+check(M.Read(5, tAnimals, 1) == nil and nReads == 0 and sLog == "", "a kind of id it can't read")
 
 M = start(function() return nil, "blocked", "open" end)
 s, sWhy = M.Read(7, tAnimals)

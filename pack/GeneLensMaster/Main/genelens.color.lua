@@ -1,14 +1,13 @@
 -- The color morph gene, for compare.js and genealogy.js:
 -- <screen>/genelens/color, or mother_color and father_color on Compare Mates
---     12 letters, the first strand then the second. "" if unknown: the animal isn't in the zoo, or the DLL doesn't
---     load or doesn't know this version of the game
+--     12 letters, the first strand then the second. "" if unknown: the DLL doesn't load or doesn't know this version
+--     of the game
 -- <screen>/genelens/morph0 to morph5
 --     the game's text for the species' morph at each of a strand's 6 places, "" for none
 
 local global     = _G
 local api        = global.api
 local pcall      = global.pcall
-local type       = global.type
 local tostring   = global.tostring
 local ipairs     = global.ipairs
 local string     = global.string
@@ -43,8 +42,8 @@ local function morphsOf(sSpecies)
 end
 
 -- only from hooks on the game's own screens, with the animals that the screen reads at that moment
-function Color.Letters(nEntity, animalsAPI)
-	return type(nEntity) == "number" and require("GeneLens.ColorGene").Read(nEntity, animalsAPI) or ""
+function Color.Letters(xID, animalsAPI, nIDType)
+	return xID ~= nil and require("GeneLens.ColorGene").Read(xID, animalsAPI, nIDType) or ""
 end
 
 function Color.SendNames(context, sSpecies, nGender, animalsAPI)

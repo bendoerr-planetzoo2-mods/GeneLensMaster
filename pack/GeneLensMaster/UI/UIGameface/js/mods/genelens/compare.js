@@ -106,9 +106,9 @@ export function createCompareParts(game) {
     const chance = value => h(StatItem, value > 0 ? { rootClassName: 'GeneLensMaster_result', label: percentage_prop_floor(value), status: ColourModifier.Positive }
         : { rootClassName: 'GeneLensMaster_result', label: percentage_prop_floor(value), modifiers: 'faded labelColor brown' });
     const colorResult = (names, strands) => {
-        const shown = names[shownBy(names, strands)], carried = carriedBy(names, strands);
-        return h('div', { className: 'GeneLensMaster_morph' }, shown && h(StatItem, { label: stringLiteral(shown), status: ColourModifier.Positive }),
-            (carried.length > 0 || !shown) && h('div', { className: 'GeneLensMaster_carried' }, carried.length ? `Carrier: ${carried.join(', ')}` : 'None'));
+        const shown = shownBy(names, strands), carried = carriedBy(names, strands);
+        return h('div', { className: 'GeneLensMaster_morph' }, shown.map(i => h(StatItem, { label: stringLiteral(names[i]), status: ColourModifier.Positive })),
+            (carried.length > 0 || !shown.length) && h('div', { className: 'GeneLensMaster_carried' }, carried.length ? `Carrier: ${carried.join(', ')}` : 'None'));
     };
     // a parent's strand, and under it the morphs it passes on
     const namedStrand = (names, letters, who) => h('div', { className: 'GeneLensMaster_named' }, colorStrand(names, letters, who),

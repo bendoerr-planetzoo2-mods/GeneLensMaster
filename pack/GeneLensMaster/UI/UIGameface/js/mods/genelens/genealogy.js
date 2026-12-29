@@ -98,7 +98,7 @@ export function createRows(game) {
             const strands = [letters.slice(0, 6), letters.slice(6)], boxes = morphBoxes(names, strands, BOXES);
             return h('div', { className: 'GeneticIdentity_root' },
                 h(ListItem, { rootClassName: 'GeneticIdentity_needsBar GeneLensMaster_colorHead', modifiers: 'dimFill', focusable: false, icon: COLOR_ICON, label: COLOR_LABEL,
-                    value: names[shownBy(names, strands)] || (carriedBy(names, strands).length ? 'Carrier' : 'None'), noTranslateValue: true }),
+                    value: shownBy(names, strands).map(i => names[i]).join(', ') || (carriedBy(names, strands).length ? 'Carrier' : 'None'), noTranslateValue: true }),
                 boxes.length > 0 && h('div', { className: 'GeneticIdentity_content' }, h('div', { className: 'GeneLensMaster_morphs' }, boxes)));
         }
     });

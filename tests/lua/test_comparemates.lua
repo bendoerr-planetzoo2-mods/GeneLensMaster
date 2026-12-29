@@ -39,7 +39,9 @@ end
 -- The DLL's reader: letters by entity. A species' morphs by place, as the game's table gives them
 local tColors, nTableReads = {}, 0
 local animals
-local tReader = { Read = function(nEntity, animalsAPI)
+local tKinds = {}
+local tReader = { Read = function(nEntity, animalsAPI, nIDType)
+	tKinds[nEntity] = nIDType
 	assert(animalsAPI == animals, "behind Trading & Storage only the screen's own animals are the zoo's")
 	if tColors[nEntity] == nil then
 		return nil, "no genes for this animal"
@@ -93,7 +95,8 @@ eq(table.concat(tAsked, " "), "7/0/animals/exhibits guid-1/2/animals/exhibits", 
 tColors = { [7] = "ADCCCBBADBCD", ["guid-1"] = "AAAAAAAAAAAA" }
 send({ nID = 7, nIDType = 0 }, { nID = "guid-1", nIDType = 2 })
 eq(at("mother_color"), "ADCCCBBADBCD", "the color gene")
-eq(at("father_color"), "", "not for an animal in storage")
+eq(at("father_color"), "AAAAAAAAAAAA", "in storage or on the Market too")
+eq(tKinds[7] .. "/" .. tKinds["guid-1"], "0/2", "with the game's kind of id")
 eq(at("morph0") .. at("morph1") .. at("morph2") .. at("morph5"), "[Gemsbok_0_1_0][Gemsbok_1_1_0]", "the species' morphs by the game's own names, nothing for the other places")
 tColors = {}
 
@@ -211,17 +214,11 @@ local tMales = { { "carrier", AA, AA, BB, AA }, { "none", AA, AA, BB, AA }, { "s
 herd = popupOf(tMothers, tMales)
 herd.tMother = herd.tAdults.tMother[1]
 tColors = { allA = "ABBBBBCBBBBB", carrier = "CBBBBBABBBBB", none = "CBBBBBCBBBBB", shows = "ABBBBBABBBBB", old = "ABBBBBABBBBB" }
-local function rank(p)      -- entities are numbers in the game, names here
-	local fnLetters = Color.Letters
-	Color.Letters = function(nEntity) return tColors[nEntity] or "" end
-	M.Rank(p)
-	Color.Letters = fnLetters
-end
-rank(herd)
+M.Rank(herd)
 eq(morphs(herd, "fathers"), "carrier=25 none=0 shows=50 old=0", "each mate's odds with the chosen mother; none for the infertile")
 eq(morphs(herd, "mothers"), "allA=0 other=0", "no father chosen: no odds")
 herd.bHabitatSpecies = false
-rank(herd)
+M.Rank(herd)
 eq(morphs(herd, "fathers"), "carrier=0 none=0 shows=0 old=0", "not for exhibit animals")
 
 tStore, tColors = {}, { [7] = "ADCCCBBADBCD" }

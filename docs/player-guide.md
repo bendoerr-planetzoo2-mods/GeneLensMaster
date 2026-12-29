@@ -2,7 +2,7 @@
 
 Gene Lens Master shows animals' genes on Compare Mates, Genealogy, Trading and Storage. To install it, see the [README](../README.md#install).
 
-[Genes](#genes) · [Compare Mates](#compare-mates) · [Genealogy](#genealogy) · [Trading and Storage](#trading-and-storage) · [Colors](#colors)
+[Genes](#genes) · [Colormorphs](#colormorphs) · [Compare Mates](#compare-mates) · [Genealogy](#genealogy) · [Trading and Storage](#trading-and-storage) · [Colors](#colors)
 
 ## Genes
 
@@ -21,6 +21,28 @@ Longevity here has three red letters: 9 of 12, 75%. Fertility has one double, th
 
 An offspring gets one strand of each gene from each parent, so each gene has four equally likely results. Each letter passed on has about a 1 in 100 chance of mutating into another. More: [Genetics and Inheritance](https://www.reddit.com/r/PlanetZoo/comments/1yphxg6/bendos_weekend_enrichment_genetics_and_inheritance/).
 
+## Colormorphs
+
+Some species have colormorphs, such as the Melanistic African Leopard. They come from one more gene, which the game doesn't show. It also has two strands of six letters, but only the letter A counts, and only at the places where the species has a colormorph.
+
+| Letters at a colormorph's place | The animal |
+|---|---|
+| A on both strands | Shows the colormorph |
+| A on one strand | Is a carrier: it doesn't show the colormorph, but can pass it on |
+| No A | Doesn't have it |
+
+An animal with two A's for several colormorphs shows the one that comes first on the strand, and carries the others. But the one in sixth place, Piebald or King, shows on top of the first. The exceptions are the Albino Blue Wildebeest, the Yellow Blackspotted Puffer and the Leucistic Blacktip Reef Shark, which hide it.
+
+An offspring gets one whole strand from each parent. For a single colormorph:
+
+| Parents | Chance that an offspring shows it |
+|---|---|
+| Two carriers | 25% |
+| A carrier and one that shows it | 50% |
+| Two that show it | 100% |
+
+[Compare Mates](#compare-mates) works out the chances for a pair, and [Genealogy](#genealogy) shows what an animal carries. Compare Mates also reads this gene for animals in storage and, in Franchise, on the Market.
+
 ## Compare Mates
 
 In a zoo, press **Compare Mates** on an animal's Genetics tab (the DNA icon). In Trading or Storage, select an animal and press **Compare Animals**.
@@ -31,27 +53,34 @@ In a zoo, press **Compare Mates** on an animal's Genetics tab (the DNA icon). In
 |---|---|
 | Average Genetics | The average of the parent's genes |
 | Letters | The parent's two strands. Red letters lower the gene |
-| Middle column | The four possible results for each gene, lowest first |
+| Boxes under the coat | The parent's two letters for each colormorph of its species. An A is colored |
+| Middle column | The four possible results for each gene, lowest first. Below them, the chance of each colormorph the offspring can show |
 
 Point at a gene in the middle column to see the four offspring: the father's strands across, the mother's down. Doubles in Fertility and Immunity are outlined.
 
 <img src="images/offspring.png" width="560" alt="The four possible offspring for Immunity, with their doubles outlined.">
 
+Point at a colormorph to see the colormorphs on each strand, and what each offspring shows or carries.
+
+<img src="images/colormorph-offspring.png" width="560" alt="The colormorph table for a Melanistic mother and a carrier: two of the four offspring are Melanistic, two are carriers.">
+
 The list of mates has a column for average genetics. Click its heading to sort.
 
-<img src="images/best-mates.png" width="520" alt="The list of mates for a female gemsbok. Ali is outlined as the best mate, Ade as the second best.">
+<img src="images/best-mates.png" width="520" alt="The list of mates for a Melanistic female African Leopard. Talib is outlined as the best mate, Ehioze as the second best. Two black males show 100%, two carriers 50%.">
 
-The best and second-best mates for the chosen parent are outlined. Ties share an outline. Mates that can have offspring with 100% in every gene rank first, by the chance of it. The rest rank by their offspring's expected average. A mate's own average doesn't count: Ade (71%) ranks above Ishaq (85%).
+The best and second-best mates for the chosen parent are outlined. Ties share an outline. Mates that can have offspring with 100% in every gene rank first, by the chance of it. The rest rank by their offspring's expected average. A mate's own average doesn't count: Talib (71%) ranks above Ngozi (100%).
 
 Animals the game calls infertile are left out. Relatives aren't. The game's **Inbreeding** warning covers only parent and offspring, and animals that share a parent.
 
-Results and ranks ignore mutation. In habitat animals, it spoils about 1 in 5 offspring that would have had 100% in every gene. Not every mutated letter lowers a gene.
+A percentage next to a mate's sex is the chance that an offspring with the chosen parent shows a colormorph. It's left out at 0%, and doesn't count for the ranks.
+
+Results, chances and ranks ignore mutation. In habitat animals, it spoils about 1 in 5 offspring that would have had 100% in every gene. Not every mutated letter lowers a gene.
 
 ## Genealogy
 
 Habitat animals only. Press **View Genealogy** on an animal's Studbook tab (the family tree icon). Or open **Management** > **Animals**, tick an animal and press the round button with the same icon, at the bottom left.
 
-<img src="images/genealogy.png" width="400" alt="Genes on the Genealogy screen: Overall, the letters of four genes with red letters and outlined doubles, and Source.">
+<img src="images/genealogy.png" width="400" alt="Genes on the Genealogy screen: Overall, the letters of four genes with red letters and outlined doubles, Colormorph, and Source.">
 
 | Part | Meaning |
 |---|---|
@@ -59,6 +88,7 @@ Habitat animals only. Press **View Genealogy** on an animal's Studbook tab (the 
 | Letter pairs | First letter from the mother's strand, second from the father's |
 | Red letter | C or D, in Longevity or Vitality |
 | Outlined pair | A double in Fertility or Immunity |
+| Colormorph | The one the animal shows, **Carrier** or **None**. Below it, the animal's letter pair for each colormorph of its species. If the species has more than three, only those the animal has an A for |
 | Source | Where the animal came from, and its medal. Replaces the Birth Certificate |
 
 ## Trading and Storage
@@ -95,6 +125,6 @@ Compare Mates and Genealogy use the game's colors, set under **Settings** > **Ac
 
 | Setting | Marks |
 |---|---|
-| Positive Color | Best mates, results from 66% |
+| Positive Color | Best mates, results from 66%, colormorph letters and chances |
 | Warning Color | Second-best mates, results from 33% |
 | Negative Color | Red letters, outlined doubles, results below 33% |
