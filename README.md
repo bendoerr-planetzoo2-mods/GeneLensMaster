@@ -70,6 +70,10 @@ A Planet Zoo 2 mod that shows you animals' genes where the game hides them.
 - **There are no colormorphs.** Not every species has them, and on the Market they're only read in Franchise. If they're missing for a species that has them, your antivirus may have removed [the DLL](#faq), or a game update has changed what it reads.
 - **Found a bug?** You can also [open an issue](https://github.com/bendoerr-planetzoo2-mods/GeneLensMaster/issues) or talk to me on [Discord](https://discord.gg/xZvnJqwAX9).
 
+## Maintenance Commitment
+
+I am committing to maintain BEAST and its four mods for a minimum of 12 months (all of 2027), even if I stop playing. That means I'll make sure they continue to work with each game release, and I'll address issues and help troubleshoot.
+
 ## FAQ
 
 **What's on the badge?**
