@@ -14,7 +14,7 @@ local BEASTEntry = {
 	AddBEASTMod = function(fnAdd)
 		fnAdd({
 			name = "GeneLensMaster",
-			version = "0.2.0",
+			version = "1.0.0",
 			needsBEAST = "1.0",
 			store = { budget = 100, version = 1 },
 			overlay = "GeneLensMaster/UI/GeneLensMasterUI",
