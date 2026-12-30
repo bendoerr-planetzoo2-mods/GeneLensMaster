@@ -14,8 +14,8 @@ local BEASTEntry = {
 	AddBEASTMod = function(fnAdd)
 		fnAdd({
 			name = "GeneLensMaster",
-			version = "1.0.0",
-			needsBEAST = "1.0",
+			version = "1.1.0",
+			needsBEAST = "1.1",
 			store = { budget = 100, version = 1 },
 			overlay = "GeneLensMaster/UI/GeneLensMasterUI",
 			hub = { css = { "css/mods/genelens.css" }, scripts = { "js/mods/genelens/badges.js", "js/mods/genelens/popups.js" } },
