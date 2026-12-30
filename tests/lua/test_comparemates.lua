@@ -279,6 +279,7 @@ tCall[1].AddBEASTHooks(function(t)
 		tHook = t
 	end
 end)
+eq(tMod.needsBEAST, "1.1", "the first BEAST with addComponentHook's change")
 eq(table.concat(tMod.hub.scripts, " "), "js/mods/genelens/badges.js js/mods/genelens/popups.js", "the hub page's scripts")
 eq(table.concat(tMod.park.scripts, " "), "js/mods/genelens/popups.js", "the zoo page's script")
 eq(tHook.module .. "." .. tHook.func, "Editors.Animal.CompareMatesPopup._SetOffspringData", "the hook")
