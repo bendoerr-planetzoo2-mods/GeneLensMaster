@@ -3,7 +3,7 @@
 // letters are unknown. Then the color morph gene isn't shown, since the game has no row for it.
 import { COLOR_ICON, COLOR_LABEL, MORPHS, carriedBy, counts, createMorphBoxes, namesOf, oddsOf, onStrand, shownBy } from './color.js';
 import { isBadLetter, isBadPair, overallOf } from './genealogy.js';
-import { attributesOf, childrenOf, find } from './nodes.js';
+import { attributesOf, childrenOf, find, hasClass } from './nodes.js';
 
 const LETTERS = ['compareMates', 'genelens'];
 const PARENT_GENES = 'SelectedParentDetails_genes';
@@ -223,7 +223,7 @@ export function addStrands(details, component, h, { Morphs, Strands, averageRow 
 // true without genes too: the game draws the column so until both parents are chosen
 export function replaceYoung(column, h, { Young }) {
     const box = find(column, YOUNG_GENES);
-    if (!box) return !childrenOf(column).some(c => attributesOf(c).className === 'OffspringDisplay_content');
+    if (!box) return !childrenOf(column).some(c => hasClass(c, 'OffspringDisplay_content'));
     const rows = childrenOf(box).filter(geneOf);
     if (!rows.length) return false;
     const young = h(Young, { context: LETTERS, rows });

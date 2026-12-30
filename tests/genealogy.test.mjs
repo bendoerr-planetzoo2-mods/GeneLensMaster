@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BEAST, runHooks } from './helpers/hooks.mjs';
 import { createRows, genealogyHook, isBadLetter, isBadPair, overallOf, pairOf, rebuild } from '../pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/genealogy.js';
+import { find } from '../pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/nodes.js';
 
 const lit = s => `[STRING_LITERAL:Value=|${s}|]`;
 
@@ -57,6 +58,12 @@ test('Longevity and Vitality: a C or a D is a bad letter; no pair is bad', () =>
         assert.deepEqual([...'ABCD?'].map(l => isBadLetter(gene, l)), [false, false, true, true, false], gene);
         for (const p of ['AA', 'CC', 'CD', null]) assert.equal(isBadPair(gene, p), false, `${gene} ${p}`);
     }
+});
+
+test('a part of the game is found by one of its classes, not by a longer one', () => {
+    const part = h('div', { className: 'other GenealogyPopup_left' });
+    assert.ok(find(h('div', null, h('div', { className: 'GenealogyPopup_leftSide' }), part), 'GenealogyPopup_left') === part);
+    assert.equal(find(h('div', { className: 'GenealogyPopup_leftSide' }), 'GenealogyPopup_left'), null);
 });
 
 test('Overall is the badges\' gene score; this screen\'s 1% for a fertility of 0 counts as 0', () => {
