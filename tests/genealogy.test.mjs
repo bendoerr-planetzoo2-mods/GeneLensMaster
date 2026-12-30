@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createGenealogy, createRows, isBadLetter, isBadPair, overallOf, pairOf, rebuild } from '../pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/genealogy.js';
+import { BEAST, runHooks } from './helpers/hooks.mjs';
+import { createRows, genealogyHook, isBadLetter, isBadPair, overallOf, pairOf, rebuild } from '../pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/genealogy.js';
 
 const lit = s => `[STRING_LITERAL:Value=|${s}|]`;
 
@@ -177,57 +178,23 @@ test('the Source row: the certificate\'s source, and its medal when there is one
     assert.equal(item({ source: lit('City Zoo'), rewardTier: undefined }).rightInternalChildren, undefined);
 });
 
-function popupClass(panel) {
-    return class {
-        constructor() { this._geneticsContext = G; this.redraws = 0; }
-        render() { return popup(panel()); }
+test('through BEAST: the open popup and later ones get the genes, and the modal around it stays the game\'s', { skip: BEAST.skip }, async () => {
+    const { update, reports } = await runHooks([genealogyHook(h, rows)]);
+    class Modal { render() { return h('div', { className: 'GenealogyPopup_root' }); } }
+    class Popup {
+        _geneticsContext = G;
+        redraws = 0;
+        render() { return popup(gamePanel()); }
         enqueueForceUpdate() { this.redraws += 1; }
-    };
-}
-const isOurs = p => all(p, n => n.nodeName === Overall).length === 1;
-
-test('the hook changes the popup\'s class once, redraws the open one, and later popups open changed', () => {
-    const Popup = popupClass(gamePanel);
-    const reports = [];
-    const g = createGenealogy({ h, rows, report: (...a) => reports.push(a) });
-    const modal = { render() {} };
-    g.after({}, modal);
-    g.after({}, null);
-    const first = new Popup();
-    assert.equal(isOurs(first.render()), false);
-    g.after({}, first);
-    g.after({}, first);
+    }
+    const isOurs = p => all(p.render(), n => n.nodeName === Overall).length === 1;
+    const modal = new Modal(), first = new Popup();
+    update(modal, 'GenealogyPopup_root');
+    update(first, 'GenealogyPopup_root');
+    update(first, 'GenealogyPopup_root');
     assert.equal(first.redraws, 1);
-    assert.equal(isOurs(first.render()), true);
-    const next = new Popup();
-    assert.equal(isOurs(next.render()), true, 'changed from its first draw');
-    g.after({}, next);
-    assert.equal(next.redraws, 0);
+    assert.ok(isOurs(first));
+    assert.ok(isOurs(new Popup()), 'changed from its first draw');
+    assert.deepEqual(modal.render(), h('div', { className: 'GenealogyPopup_root' }));
     assert.deepEqual(reports, []);
-});
-
-test('a changed screen: said once, and the game\'s own popup from then on', () => {
-    let panel = () => h(InnerPanel, null);
-    const Popup = popupClass(() => panel());
-    const reports = [];
-    const g = createGenealogy({ h, rows, report: (...a) => reports.push(a) });
-    const p = new Popup();
-    g.after({}, p);
-    assert.equal(isOurs(p.render()), false);
-    panel = gamePanel;
-    assert.equal(isOurs(p.render()), false);
-    assert.deepEqual(reports, [['error', 'the Genealogy screen stays the game\'s own: it has changed']]);
-});
-
-test('an error while changing it: the popup still opens, the game\'s own', () => {
-    const Popup = popupClass(gamePanel);
-    const reports = [];
-    // the last node made for the change fails, so a half-changed popup would show
-    const g = createGenealogy({ h: (type, ...rest) => { if (type === SourceRow) throw new Error('no'); return h(type, ...rest); }, rows, report: (...a) => reports.push(a) });
-    const p = new Popup();
-    g.after({}, p);
-    const drawn = p.render();
-    assert.equal(JSON.stringify(drawn), JSON.stringify(popup(gamePanel())));
-    assert.equal(isOurs(drawn), false);
-    assert.deepEqual(reports, [['error', 'the Genealogy screen stays the game\'s own: no']]);
 });

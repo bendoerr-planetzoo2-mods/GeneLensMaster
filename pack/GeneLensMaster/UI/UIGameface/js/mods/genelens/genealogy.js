@@ -1,10 +1,9 @@
 // The game sends the letters of all four genes but draws only Fertility's and Immunity's:
 // genealogy/genetics/<gene>/genes/gene0..gene5, each "AB", one letter from each strand.
 import { COLOR_ICON, COLOR_LABEL, MORPHS, carriedBy, createMorphBoxes, namesOf, shownBy } from './color.js';
-import { attributesOf, childrenOf, find, redraw } from './redraw.js';
+import { attributesOf, childrenOf, find } from './nodes.js';
 import { geneScore } from './scores.js';
 
-export const POPUP_ROOT = 'GenealogyPopup_root';
 const LEFT = 'GenealogyPopup_left';
 const GENES = ['longevity', 'size', 'fertility', 'immunity'];    // "size" is the game's Vitality
 const PLACES = ['gene0', 'gene1', 'gene2', 'gene3', 'gene4', 'gene5'];
@@ -132,7 +131,6 @@ export function rebuild(popup, h, { ColorRow, Overall, GeneRow, SourceRow }) {
     const genetics = attributesOf(fertility).context.slice(0, -1);
     const group = (...genes) => h('div', { className: 'GeneLensMaster_genes' }, genes.map(gene => (gene === 'color' ? h(ColorRow, { context: [...genetics.slice(0, -1), 'genelens'] })
         : h(GeneRow, { gene, context: genetics.concat(gene) }))));
-    // all of it made before the game's popup is touched, so an error leaves that whole
     const genes = [h(Overall, { context: genetics }), line1, group('longevity', 'size'), line2, group('fertility', 'immunity', 'color')];
     const sourceRow = h(SourceRow, { source, rewardTier });
     panel.children = genes;
@@ -140,14 +138,8 @@ export function rebuild(popup, h, { ColorRow, Overall, GeneRow, SourceRow }) {
     return true;
 }
 
-// env: { h, rows (createRows'), report(status, text) }. after is BEAST's component hook on the popup's root element. Other
-// components share that element (the game's focus wrapper and modal): only the popup has the genes
-export function createGenealogy(env) {
-    return {
-        after: redraw({
-            name: 'the Genealogy screen', report: env.report,
-            sees: component => !!component._geneticsContext,
-            change: popup => rebuild(popup, env.h, env.rows),
-        }),
-    };
+// for BEAST's addComponentHook. rows: createRows'. The game's focus wrapper and modal share the popup's root element: only
+// the popup has the genes
+export function genealogyHook(h, rows) {
+    return { id: 'genealogy', root: 'GenealogyPopup_root', sees: component => !!component._geneticsContext, change: popup => rebuild(popup, h, rows) };
 }

@@ -11,21 +11,13 @@ import { TooltipContainer, TooltipPosition } from '/js/project/components/Toolti
 import { ColourModifier, EAnimalGender, getRewardColourMod } from '/js/project/data/GameTypes.js';
 import { ListItem, NeedsBarListItem } from '/js/project/modules/ListItems/ListItem.js';
 import { NeedsBarListItemDS } from '/js/project/modules/ListItems/ListItemDS.js';
-import { report } from '/js/beast/beast.js';
 import { addComponentHook } from '/js/beast/hooks.js';
-import { LIST_ROOT, PARENT_ROOT, YOUNG_ROOT, createCompare, createCompareParts } from './compare.js';
-import { POPUP_ROOT, createGenealogy, createRows } from './genealogy.js';
+import { compareHooks, createCompareParts } from './compare.js';
+import { createRows, genealogyHook } from './genealogy.js';
 
-const MOD = 'GeneLensMaster';
-const h = preact.h;
-const say = (status, text) => report(MOD, status, text);
+const { h } = preact;
 
 const rows = createRows({ preact, DataStoreComponent, bindDSPropsToState, InnerPanel, ListItem, NeedsBarListItem, NeedsBarListItemDS, StatItem, getRewardColourMod, stringLiteral, translate });
-addComponentHook({ mod: MOD, id: 'genealogy', root: POPUP_ROOT, after: createGenealogy({ h, rows, report: say }).after });
-
 const parts = createCompareParts({ preact, DataStoreComponent, bindDSPropsToState, ColourModifier, EAnimalGender, GenderIndicator, IconBadge, ListItem, NeedsBarListItem, StatItem, TooltipContainer, TooltipPosition,
     percentage_prop_floor, stringLiteral, translate });
-const compare = createCompare({ h, parts, report: say });
-addComponentHook({ mod: MOD, id: 'compareList', root: LIST_ROOT, after: compare.list });
-addComponentHook({ mod: MOD, id: 'compareParent', root: PARENT_ROOT, after: compare.parent });
-addComponentHook({ mod: MOD, id: 'compareYoung', root: YOUNG_ROOT, after: compare.young });
+for (const hook of [genealogyHook(h, rows), ...compareHooks(h, parts)]) addComponentHook({ mod: 'GeneLensMaster', ...hook });

@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { addAverages, addStrands, createCompare, createCompareParts, replaceYoung, statusOf, strandsOf, youngOf } from '../pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/compare.js';
+import { BEAST, runHooks } from './helpers/hooks.mjs';
+import { addAverages, addStrands, compareHooks, createCompareParts, replaceYoung, statusOf, strandsOf, youngOf } from '../pack/GeneLensMaster/UI/UIGameface/js/mods/genelens/compare.js';
 
 const h = (nodeName, attributes, ...children) => ({ nodeName, attributes: attributes || undefined, children: children.flat(3).filter(c => c != null && c !== false) });
 class Component {
@@ -308,33 +309,17 @@ test('columns this wasn\'t written for stay the game\'s', () => {
     }
 });
 
-test('the hooks take each column\'s own component, and change it once', () => {
-    const reports = [];
-    const hooks = createCompare({ h, parts, report: (...a) => reports.push(a) });
-    const make = (fields, render) => class { constructor() { Object.assign(this, { props: of('mothers').props, state: GRADES }, fields); this.redraws = 0; } render() { return render(); } enqueueForceUpdate() { this.redraws += 1; } };
-    const Parent = make({ _dsCollection: {}, _offspringContext: [] }, details), Young = make({ _offspringContext: [] }, () => column(genesBox('longevity')));
+test('through BEAST: each column\'s own component is changed, and what shares its root element stays the game\'s', { skip: BEAST.skip }, async () => {
+    const { update, reports } = await runHooks(compareHooks(h, parts));
+    const make = (fields, render) => class { constructor() { Object.assign(this, { props: of('mothers').props, state: GRADES }, fields); } render() { return render(); } enqueueForceUpdate() { this.redraws = (this.redraws || 0) + 1; } };
+    const Parent = make({ _offspringContext: [] }, details), Young = make({ _offspringContext: [] }, () => column(genesBox('longevity')));
     const List = make({ _collection: null, getTabData: () => HEADINGS, ...choosing({}) }, () => mates());
     const Wrapper = make({}, () => h('div', null));
-    const parent = new Parent(), young = new Young(), list = new List(), wrapper = new Wrapper();
-    for (const c of [wrapper, list, list]) hooks.list({}, c);
-    for (const c of [wrapper, parent, parent]) hooks.parent({}, c);
-    for (const c of [wrapper, young, young]) hooks.young({}, c);
-    assert.deepEqual([wrapper.redraws, list.redraws, parent.redraws, young.redraws], [0, 1, 1, 1]);
-    assert.equal(all(list.render(), n => n.nodeName === parts.Mate).length, 3);
-    assert.equal(all(parent.render(), n => n.nodeName === parts.Strands).length, 4);
-    assert.equal(all(new Young().render(), n => n.nodeName === parts.Young).length, 1, 'later ones from their first draw');
+    const count = (c, part) => all(c.render(), n => n.nodeName === part).length;
+    for (const [Type, root, part, n] of [[List, 'ParentDisplay_root', parts.Mate, 3], [Parent, 'SelectedParentDetails_root', parts.Strands, 4], [Young, 'OffspringDisplay_root', parts.Young, 1]]) {
+        const wrapper = new Wrapper(), own = new Type();
+        for (const component of [wrapper, own, own]) update(component, root);
+        assert.deepEqual([wrapper.redraws, own.redraws, count(own, part)], [undefined, 1, n], root);
+    }
     assert.deepEqual(reports, []);
-});
-
-test('a column that has changed stays the game\'s from then on, says so once, and leaves the other column alone', () => {
-    const reports = [];
-    const hooks = createCompare({ h, parts, report: (...a) => reports.push(a) });
-    const make = render => class { constructor() { this._offspringContext = []; this.props = of('mothers').props; } render() { return render(); } enqueueForceUpdate() {} };
-    const Changed = make(() => column(genesBox('longevity'))), Young = make(() => column(genesBox('longevity')));
-    const changed = new Changed(), young = new Young();
-    hooks.parent({}, changed);
-    hooks.young({}, young);
-    for (let i = 0; i < 3; i++) assert.deepEqual(changed.render(), column(genesBox('longevity')));
-    assert.deepEqual(reports, [['error', 'a parent on Compare Mates stays the game\'s own: it has changed']]);
-    assert.equal(all(young.render(), n => n.nodeName === parts.Young).length, 1);
 });

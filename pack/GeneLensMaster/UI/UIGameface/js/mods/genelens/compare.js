@@ -3,11 +3,8 @@
 // letters are unknown. Then the color morph gene isn't shown, since the game has no row for it.
 import { COLOR_ICON, COLOR_LABEL, MORPHS, carriedBy, counts, createMorphBoxes, namesOf, oddsOf, onStrand, shownBy } from './color.js';
 import { isBadLetter, isBadPair, overallOf } from './genealogy.js';
-import { attributesOf, childrenOf, find, redraw } from './redraw.js';
+import { attributesOf, childrenOf, find } from './nodes.js';
 
-export const PARENT_ROOT = 'SelectedParentDetails_root';
-export const YOUNG_ROOT = 'OffspringDisplay_root';
-export const LIST_ROOT = 'ParentDisplay_root';
 const LETTERS = ['compareMates', 'genelens'];
 const PARENT_GENES = 'SelectedParentDetails_genes';
 const YOUNG_GENES = 'OffspringDisplay_genes';
@@ -235,23 +232,13 @@ export function replaceYoung(column, h, { Young }) {
     return true;
 }
 
-// env: { h, parts (createCompareParts'), report(status, text) }: BEAST's component hooks for the lists and the columns
-export function createCompare(env) {
-    return {
-        list: redraw({
-            name: 'the list of mates on Compare Mates', report: env.report,
-            sees: component => typeof component.getTabData === 'function' && '_collection' in component,
-            change: (drawn, component) => addAverages(drawn, component, env.h, env.parts),
-        }),
-        parent: redraw({
-            name: 'a parent on Compare Mates', report: env.report,
-            sees: component => !!component._offspringContext,
-            change: (drawn, component) => addStrands(drawn, component, env.h, env.parts),
-        }),
-        young: redraw({
-            name: 'the young on Compare Mates', report: env.report,
-            sees: component => !!component._offspringContext,
-            change: drawn => replaceYoung(drawn, env.h, env.parts),
-        }),
-    };
+// for BEAST's addComponentHook. parts: createCompareParts'
+export function compareHooks(h, parts) {
+    const sees = component => !!component._offspringContext;
+    return [
+        { id: 'compareList', root: 'ParentDisplay_root', sees: component => typeof component.getTabData === 'function' && '_collection' in component,
+            change: (display, component) => addAverages(display, component, h, parts) },
+        { id: 'compareParent', root: 'SelectedParentDetails_root', sees, change: (details, component) => addStrands(details, component, h, parts) },
+        { id: 'compareYoung', root: 'OffspringDisplay_root', sees, change: column => replaceYoung(column, h, parts) },
+    ];
 }
