@@ -292,9 +292,11 @@ test('the young\'s column: the gene rows are this mod\'s, the rest stays; before
     assert.equal(content.children[0].nodeName, parts.Young);
     assert.deepEqual(content.children[0].attributes.rows.map(r => r.attributes.icon), [ICON.longevity, ICON.fertility]);
     assert.ok(content.children[1] === issues);
+    assert.ok(has('GeneLensMaster_youngColumn')(c) && has('OffspringDisplay_root')(c), 'the class that lets the column grow');
     const empty = h('div', { className: 'OffspringDisplay_root empty' }, h('noContent', null));
     assert.equal(replaceYoung(empty, h, parts), true);
     assert.equal(all(empty, n => n.nodeName === parts.Young).length, 0);
+    assert.equal(empty.attributes.className, 'OffspringDisplay_root empty');
 });
 
 test('columns this wasn\'t written for stay the game\'s', () => {
