@@ -229,6 +229,7 @@ export function replaceYoung(column, h, { Young }) {
     const young = h(Young, { context: LETTERS, rows });
     const content = find(column, 'OffspringDisplay_content');
     content.children = content.children.map(c => (c === box ? young : c));
+    column.attributes.className += ' GeneLensMaster_youngColumn';
     return true;
 }
 

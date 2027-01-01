@@ -225,7 +225,7 @@
 
 .GeneLensMaster_colorRow .StatItem_root.GeneLensMaster_result { flex-shrink: 0; }
 /* the game's column has a set height, too low for one more gene */
-.OffspringDisplay_root { align-self: flex-start; height: auto; min-height: 26.7777777778rem; }
+.OffspringDisplay_root.GeneLensMaster_youngColumn { align-self: flex-start; height: auto; min-height: 26.7777777778rem; }
 .GeneLensMaster_colorMatrix { display: flex; }
 .GeneLensMaster_colorMatrix .GeneLensMaster_father, .GeneLensMaster_colorMatrix .GeneLensMaster_young { width: 16.6666666667rem; }
 .GeneLensMaster_colorMatrix .GeneLensMaster_mother, .GeneLensMaster_colorMatrix .GeneLensMaster_father { align-items: flex-start; }

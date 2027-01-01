@@ -13,6 +13,12 @@ test('no var() fallback', () => {
     assert.deepEqual(declarations.filter(d => /var\(\s*--[\w-]+\s*,/.test(d)), []);
 });
 
+test('no style reaches what the mod didn\'t make or mark: every selector names a class of the mod', () => {
+    const selectors = [...css.matchAll(/(?:^|})\s*([^{}]+?)\s*\{/g)].flatMap(m => m[1].split(',')).map(s => s.trim());
+    assert.ok(selectors.length > 50);
+    assert.deepEqual(selectors.filter(s => s !== ':root' && !s.includes('.GeneLensMaster_')), []);
+});
+
 test('no variable inside a shorthand', () => {
     const shorthand = /^(border|border-color|border-(top|right|bottom|left)|background|font|margin|padding|outline)\s*:/;
     assert.deepEqual(declarations.filter(d => shorthand.test(d) && d.includes('var(')), []);
